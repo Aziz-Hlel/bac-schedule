@@ -25,8 +25,7 @@ services:
     restart : no
 
   minio:
-    image: quay.io/minio/minio:latest
-
+    image: minio/minio:latest
     ports:
       - ${MINIO_PORT:?MINIO_PORT is required}:9000
       - ${MINIO_UI_PORT:?MINIO_UI_PORT is required}:9001 # Web UI
@@ -42,7 +41,7 @@ services:
     restart : no
 
   minio-init:
-    image: minio/mc
+    image: minio/mc:latest
     depends_on:
       minio:
         condition: service_started
