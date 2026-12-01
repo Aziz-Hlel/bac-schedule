@@ -28,20 +28,20 @@ export class CacheService {
     }
   }
 
-  async hget(key: string): Promise<string | null> {
-    try {
-      const value = await redis.hget(key);
-      if (value) {
-        this.cacheMetrics.recordHit();
-        return value;
-      }
-      this.cacheMetrics.recordMiss();
-      return null;
-    } catch (error) {
-      console.error('Cache get error:', error);
-      return null;
-    }
-  }
+  // async hget(key: string): Promise<string | null> {
+  //   try {
+  //     const value = await redis.hget(key);
+  //     if (value) {
+  //       this.cacheMetrics.recordHit();
+  //       return value;
+  //     }
+  //     this.cacheMetrics.recordMiss();
+  //     return null;
+  //   } catch (error) {
+  //     console.error('Cache get error:', error);
+  //     return null;
+  //   }
+  // }
 
   async set<T>(props: setParams<T>): Promise<void> {
     const key = props.key;

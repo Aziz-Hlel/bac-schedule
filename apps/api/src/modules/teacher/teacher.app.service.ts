@@ -92,13 +92,12 @@ export class TeacherAppService {
     return teacherResponse;
   };
 
-  delete = async (id: string) => {
+  delete = async (_: string) => {
     throw new Error('Not implemented');
     // return await this.teacherService.delete(id);
   };
 
   getBySchoolId = async (schoolId: string, claims: Claims) => {
-    const isSuperAdmin = claims.role === Role.SUPER_ADMIN;
     const school = await this.schoolService.findById(schoolId);
     if (!school) {
       throw new NotFoundError('School not found');

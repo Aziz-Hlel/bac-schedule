@@ -1,6 +1,6 @@
 import { prisma } from '@/bootstrap/db.init';
 import { TX } from '@/types/prisma/PrismaTransaction';
-import { CreateSchoolCapStatRequest } from '@bac/contracts/src/schemas/schoolCapacityStats/createSchoolCapStatRequest';
+import { CreateSchoolCapStatRequest } from '@bac/contracts/schemas/schoolCapacityStats/createSchoolCapStatRequest';
 import { CapacityTypeEnum } from '@bac/db/prisma/enums';
 
 export class SchoolCapacityStatRepo {
@@ -21,7 +21,7 @@ export class SchoolCapacityStatRepo {
   };
 
   deleteMany = async (params: { schoolId: string; input: CreateSchoolCapStatRequest[] }, tx?: TX) => {
-    const { schoolId, input } = params;
+    const { schoolId } = params;
 
     const client = tx || prisma;
 

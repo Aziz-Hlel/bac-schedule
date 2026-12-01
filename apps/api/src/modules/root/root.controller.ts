@@ -3,11 +3,11 @@ import { Request, Response } from 'express';
 import { HealthzResponseDto } from './schemas/healthzResponse.dto';
 
 export class RootController {
-  getHealth = async (req: Request, res: Response<SimpleApiResponse>) => {
+  getHealth = async (_: Request, res: Response<SimpleApiResponse>) => {
     res.json({ message: 'i feel good !' });
   };
 
-  getHealthz = async (req: Request, res: Response<HealthzResponseDto>) => {
+  getHealthz = async (_: Request, res: Response<HealthzResponseDto>) => {
     res.json({
       success: true,
       message: 'i feel good !',

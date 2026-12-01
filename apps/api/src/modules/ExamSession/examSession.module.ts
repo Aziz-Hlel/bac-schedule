@@ -20,7 +20,7 @@ export const ExamSessionModule = ({ examRepo, classRepo }: { examRepo: ExamRepo;
     assignExamToClassesUseCase,
   );
   const examSessionService = new ExamSessionService(examSessionRepo);
-  const examSessionController = new ExamSessionController(examSessionService, assignOrchestrator);
+  const examSessionController = new ExamSessionController(assignOrchestrator);
   const examSessionRouter = createRoute(examSessionController);
   return {
     examSessionRouter,

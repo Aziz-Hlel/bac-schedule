@@ -7,7 +7,7 @@ export class SystemSettingCache {
   }
 
   async set(settings: SystemSettingResponse) {
-    await cacheService.set('system_settings', settings);
+    await cacheService.set({ key: 'system_settings', value: settings, ttlSeconds: 60 * 60 * 24 });
   }
 
   async del() {

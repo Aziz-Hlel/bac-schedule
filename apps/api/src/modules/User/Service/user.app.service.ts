@@ -17,8 +17,8 @@ import { UserProfileRowResponse } from '@bac/contracts/schemas/user/UserRowRespo
 import { Page } from '@bac/contracts/types/page/Page';
 import PERMISSION_SCORE from '@bac/contracts/utils/PermissionScore';
 import { Role } from '@bac/db/prisma/enums';
+import { UserOrderByWithRelationInput, UserWhereInput } from '@bac/db/prisma/models';
 import { prisma } from '../../../bootstrap/db.init';
-import { UserOrderByWithRelationInput, UserWhereInput } from '../../../generated/prisma/models';
 import UserMapper from '../mapper/user.mapper';
 import { UserRepo } from '../repo/user.repo';
 
@@ -37,7 +37,7 @@ export class UserAppService implements IUserAppService {
   constructor(private readonly userRepo: UserRepo) {}
   async getUserPage(queryParams: UserPageQuery): Promise<Page<UserProfileRowResponse>> {
     const cachedKey = RedisKeys.usersPage.genKey(queryParams);
-    const cachedResult = await cacheService.get<Page<UserProfileRowResponse>>({ key: cachedKey });
+    const cachedResult = await cacheService.get<Page<UserProfileRowResponse>>(cachedKey);
     if (cachedResult) {
       logger.debug('[Cache hit:UserService] Returning cached user page');
       return cachedResult;
@@ -111,7 +111,7 @@ export class UserAppService implements IUserAppService {
 
     const user = await this.userRepo.createUserProfile(schema, userRecord.uid);
 
-    const userProfileResponse = UserMapper.toLoginResponse(user, null);
+    const userProfileResponse = UserMapper.toLoginResponse({ ...user, school: null }, null);
     return userProfileResponse;
   }
 
@@ -131,7 +131,7 @@ export class UserAppService implements IUserAppService {
     }
 
     const updatedUser = await this.userRepo.updateUserProfile(id, data);
-    const userProfileResponse = UserMapper.toLoginResponse(updatedUser, null);
+    const userProfileResponse = UserMapper.toLoginResponse({ ...updatedUser, school: null }, null);
     return userProfileResponse;
   }
 

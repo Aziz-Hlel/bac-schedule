@@ -15,7 +15,7 @@ export class MajorController {
     res.json(major);
   };
 
-  findAll = async (req: Request, res: Response) => {
+  findAll = async (_: Request, res: Response) => {
     const majors = await this.majorAppService.findAll();
     res.json(majors);
   };

@@ -1,8 +1,8 @@
 import Emailtransporter from '@/bootstrap/email.init';
 import { logger } from '@/bootstrap/logger.init';
-import { sesErrorExplanations, SES_ErrorCode } from '@/err/infra/ses.errors';
-import { Mailpit_ErrorCode, mailpitErrorExplanations } from '@/err/infra/mailpit.errors';
 import ENV from '@/config/env';
+import { Mailpit_ErrorCode, mailpitErrorExplanations } from '@/err/infra/mailpit.errors';
+import { SES_ErrorCode, sesErrorExplanations } from '@/err/infra/ses.errors';
 
 class TransporterError extends Error {
   constructor(message: string) {
@@ -55,7 +55,7 @@ class EmailProvider {
     options: { throwable: boolean } = { throwable: true },
   ) {
     try {
-      const info = await Emailtransporter.sendMail({
+      await Emailtransporter.sendMail({
         from: payload.from,
         to: payload.to,
         subject: payload.subject,

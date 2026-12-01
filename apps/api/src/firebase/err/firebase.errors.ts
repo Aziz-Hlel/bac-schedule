@@ -1,6 +1,6 @@
-import { FirebaseError } from 'firebase-admin/lib/utils/error';
-import { ConflictError, UnauthorizedError } from '../../err/customErrors';
 import { logger } from '@/bootstrap/logger.init';
+import { FirebaseError } from 'firebase-admin/app';
+import { ConflictError, UnauthorizedError } from '../../err/customErrors';
 
 export const isFirebaseError = (err: unknown): err is FirebaseError => {
   return typeof err === 'object' && err !== null && 'code' in err && typeof (err as any).code === 'string';

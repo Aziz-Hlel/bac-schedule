@@ -13,7 +13,7 @@ export class AssignElectiveExamToClassUseCase {
   execute = async (params: { classId: string; electiveExamId: string }) => {
     const { classId, electiveExamId } = params;
 
-    return await prisma.$transaction(async (tx) => {
+    return await prisma.$transaction(async (_) => {
       const electiveExam = await this.examRepo.findElectiveExamByIdAndCurrentTerm({ id: electiveExamId }, {});
       if (!electiveExam) throw new NotFoundError('Elective exam not found');
       const currentExamSession = await this.examSessionRepo.findByClassIdAndElectiveExamIdAndTime({

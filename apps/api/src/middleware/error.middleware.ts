@@ -27,7 +27,7 @@ export const handleZodError = (error: ZodError<unknown>, req: Request) => {
   return apiResponse;
 };
 
-export const globalErrorHandler = (error: Error, req: Request, res: Response<ApiError>, next: NextFunction) => {
+export const globalErrorHandler = (error: Error, req: Request, res: Response<ApiError>, _: NextFunction) => {
   const path = req.originalUrl;
   // Zod validation errors
   if (error instanceof ZodError) {

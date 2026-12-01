@@ -1,7 +1,7 @@
 import { SchoolResponse } from '@bac/contracts/schemas/school/schoolResponse';
 import { SchoolResponseWithDetails } from '@bac/contracts/schemas/school/SchoolResponseWithDetails';
 import { SchoolWithUserResponse } from '@bac/contracts/schemas/school/schoolWithUserResponse';
-import { ElectiveExamEnum_V2 } from '@bac/contracts/types/enums/meta/selectiveExamsEnum';
+import { ElectiveExamEnum_V2 } from '@bac/contracts/types/enums/selectiveExams';
 import { School, User } from '@bac/db/prisma/client';
 import { SchoolGetPayload } from '@bac/db/prisma/models';
 import UserMapper from '../User/mapper/user.mapper';
@@ -36,11 +36,14 @@ export class SchoolMapper {
         name: major.major.name,
         nbrClasses: major.nbrClasses,
       })),
-      electiveExams: school.electiveExams.map((electiveExam) => ({
-        id: electiveExam.id,
-        name: electiveExam.exam.subject as ElectiveExamEnum_V2,
-        nbrClasses: electiveExam.nbrClasses,
-      })),
+      electiveExams: school.electiveExams
+        // ! idk added filter just for now cuz .exam is possibly null so i put this condition
+        .filter((electiveExam) => electiveExam.exam !== null)
+        .map((electiveExam) => ({
+          id: electiveExam.id,
+          name: electiveExam.exam!.subject as ElectiveExamEnum_V2,
+          nbrClasses: electiveExam.nbrClasses,
+        })),
     };
   }
 }

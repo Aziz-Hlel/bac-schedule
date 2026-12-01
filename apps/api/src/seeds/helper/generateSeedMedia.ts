@@ -15,8 +15,8 @@ const generateSeedMedia = (props: { prefix: string; baseName: string } | { key: 
     return {
       baseName: key,
       key,
-      fileType: key.split('.')[1],
-      mimeType: key.split('.')[1],
+      fileType: key.split('.')[1]!,
+      mimeType: key.split('.')[1]!,
       fileSize: 1024 * 500,
       status: MediaStatus.CONFIRMED,
     };
@@ -31,8 +31,8 @@ const generateSeedMedia = (props: { prefix: string; baseName: string } | { key: 
   return {
     baseName,
     key: `${prefix}/${baseName}`,
-    fileType: baseName.split('.')[1],
-    mimeType: baseName.split('.')[1],
+    fileType: baseName.split('.')[1]!,
+    mimeType: baseName.split('.')[1]!,
     fileSize: 1024 * 500,
     status: MediaStatus.CONFIRMED,
   };

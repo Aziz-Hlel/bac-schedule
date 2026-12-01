@@ -1,9 +1,9 @@
-import express, { Response, Request, NextFunction } from 'express';
+import { pinoHttpMiddleware } from '@/config/pinoHttp';
+import { compressionMiddleware } from '@/middleware/compression.middleware';
+import express, { NextFunction, Request, Response } from 'express';
 import { configureCors } from '../config/cors';
 import { configureSecurity } from '../config/security';
 import { globalErrorHandler } from '../middleware/error.middleware';
-import { pinoHttpMiddleware } from '@/config/pinoHttp';
-import { compressionMiddleware } from '@/middleware/compression.middleware';
 import { AppRouter } from './routes';
 
 export function createExpressApp() {
@@ -25,7 +25,7 @@ export function createExpressApp() {
 
   app.use('/api', AppRouter);
 
-  app.use((req: Request, res: Response, next: NextFunction) => {
+  app.use((req: Request, res: Response, _: NextFunction) => {
     res.status(404).json({
       success: false,
       message: `Route ${req.method} ${req.originalUrl} not found`,
