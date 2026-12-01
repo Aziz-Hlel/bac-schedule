@@ -10,7 +10,7 @@
     "format": "pnpm -r exec prettier --write .",
     "dev": "pnpm -r dev",
     "build": "pnpm -r build",
-    "check-types": "pnpm -r check-types",
+    "type-check": "pnpm -r type-check",
     "db:push": "pnpm --filter @bac/db db:push",
     "db:build": "pnpm --filter @bac/db db:build",
     "db:studio": "pnpm --filter @bac/db db:studio",

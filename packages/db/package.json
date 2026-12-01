@@ -10,7 +10,8 @@
     }
   },
   "scripts": {
-    "db:build": "prisma generate && tsc",
+    "type-check": "tsc --noEmit",
+    "db:build": "prisma generate",
     "db:push": "prisma db push",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",

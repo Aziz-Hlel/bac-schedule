@@ -1,13 +1,6 @@
 {
   "extends": "@bac/config/tsconfig.base.json",
   "compilerOptions": {
-    "incremental": true,
-    "declaration": true,
-    "declarationMap": true,
-    "sourceMap": true,
-    "rootDir": "src",
-    "outDir": "dist",
-    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo"
-  },
-  "include": ["src/**/*"]
+    "noEmit": true
+  }
 }
