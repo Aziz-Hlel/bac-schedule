@@ -5,24 +5,37 @@
     {
       "label": "local:docker",
       "type": "shell",
-      "command": "node scripts/docker-up.js local",
-      "presentation": { "panel": "new" },
+      "command": "pnpm docker:local; pwsh",
+      "presentation": {
+        "group": "dev",
+        "reveal": "always",
+        "panel": "dedicated"
+      },
       "problemMatcher": []
     },
     {
       "label": "dev:api",
       "type": "shell",
-      "command": "pnpm dev:api",
-      "presentation": { "panel": "new" },
+      "command": "pnpm dev:api; pwsh",
+      "presentation": {
+        "group": "dev",
+        "reveal": "always",
+        "panel": "dedicated"
+      },
       "problemMatcher": []
     },
     {
       "label": "dev:admin",
       "type": "shell",
-      "command": "pnpm dev:admin",
-      "presentation": { "panel": "new" },
+      "command": "pnpm dev:admin; pwsh",
+      "presentation": {
+        "group": "dev",
+        "reveal": "always",
+        "panel": "dedicated"
+      },
       "problemMatcher": []
     },
+
     // {
     //   "label": "dev:worker",
     //   "type": "shell",
@@ -33,48 +46,9 @@
     {
       "label": " LOCAL — All Services",
       "detail": "Run all services locally",
-      "dependsOn": ["local:docker", "dev:api", "dev:admin"],
+      "dependsOn": ["local:docker", "dev:admin", "dev:api"],
       "icon": {
         "color": "terminal.ansiGreen",
-        "id": "debug-alt"
-      },
-      "dependsOrder": "parallel"
-    },
-
-    // DOCKER:DEV
-    {
-      "label": " DOCKER DEV",
-      "detail": "Run all services in docker in dev mode",
-      "type": "shell",
-      "command": "pnpm docker:dev",
-      "presentation": { "panel": "new" },
-      "icon": {
-        "color": "terminal.ansiYellow",
-        "id": "debug-alt"
-      }
-    },
-
-    // BUILD
-    {
-      "label": "DOCKER BUILD",
-      "detail": "Run docker build",
-      "type": "shell",
-      "command": "pnpm docker:build",
-      "icon": {
-        "color": "terminal.ansiMagenta",
-        "id": "debug-alt"
-      },
-      "dependsOrder": "parallel"
-    },
-
-    // STAGE
-    {
-      "label": "DOCKER STAGE",
-      "detail": "Run docker stage",
-      "type": "shell",
-      "command": "pnpm docker:stage",
-      "icon": {
-        "color": "terminal.ansiRed",
         "id": "debug-alt"
       },
       "dependsOrder": "parallel"

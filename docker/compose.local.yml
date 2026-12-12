@@ -52,8 +52,8 @@ services:
       MINIO_BUCKET: ${MINIO_BUCKET:?MINIO_BUCKET is required}
 
     volumes:
-      - ${PROJECT_ROOT}/scripts/init_minio.sh:/init_minio.sh:ro
-      - ${PROJECT_ROOT}/seed/minio:/seed:ro
+      - ../scripts/init_minio.sh:/init_minio.sh:ro
+      - ../seed/minio:/seed:ro
 
     entrypoint: ['/bin/sh', '/init_minio.sh']
     restart : no
