@@ -1,0 +1,3 @@
+[install]
+# Only install package versions published at least 24h ago (was pnpm minimumReleaseAge: 1440 min)
+minimumReleaseAge = 86400

@@ -5,7 +5,7 @@
     {
       "label": "local:docker",
       "type": "shell",
-      "command": "pnpm docker:local; pwsh",
+      "command": "bun run docker:local; pwsh",
       "presentation": {
         "group": "dev",
         "reveal": "always",
@@ -16,7 +16,7 @@
     {
       "label": "dev:api",
       "type": "shell",
-      "command": "pnpm dev:api; pwsh",
+      "command": "bun run dev:api; pwsh",
       "presentation": {
         "group": "dev",
         "reveal": "always",
@@ -27,7 +27,7 @@
     {
       "label": "dev:admin",
       "type": "shell",
-      "command": "pnpm dev:admin; pwsh",
+      "command": "bun run dev:admin; pwsh",
       "presentation": {
         "group": "dev",
         "reveal": "always",
@@ -39,7 +39,7 @@
     // {
     //   "label": "dev:worker",
     //   "type": "shell",
-    //   "command": "pnpm dev:worker",
+    //   "command": "bun run dev:worker",
     //   "presentation": { "panel": "new" },
     //   "problemMatcher": []
     // },
