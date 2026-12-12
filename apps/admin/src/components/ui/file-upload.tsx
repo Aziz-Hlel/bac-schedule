@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { useDropzone, type DropzoneState, type FileRejection, type DropzoneOptions } from 'react-dropzone';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 import { Trash2 as RemoveIcon } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 
@@ -67,6 +68,7 @@ export const FileUploader = forwardRef<HTMLDivElement, FileUploaderProps & React
     },
     ref,
   ) => {
+    const { t } = useTranslation();
     const [isFileTooBig, setIsFileTooBig] = useState(false);
     const [isLOF, _] = useState(false);
     const [activeIndex, setActiveIndex] = useState(-1);
@@ -91,7 +93,7 @@ export const FileUploader = forwardRef<HTMLDivElement, FileUploaderProps & React
         const files = acceptedFiles;
 
         if (!files) {
-          toast.error('file error , probably too big');
+          toast.error(t('upload.fileError'));
           return;
         }
 
@@ -100,7 +102,7 @@ export const FileUploader = forwardRef<HTMLDivElement, FileUploaderProps & React
         if (rejectedFiles.length > 0) {
           for (let i = 0; i < rejectedFiles.length; i++) {
             if (rejectedFiles[i].errors[0]?.code === 'file-too-large') {
-              toast.error(`File is too large. Max size is ${maxSize / 1024 / 1024}MB`);
+              toast.error(t('upload.fileTooLarge', { maxSize: maxSize / 1024 / 1024 }));
               break;
             }
             if (rejectedFiles[i].errors[0]?.message) {
@@ -111,7 +113,7 @@ export const FileUploader = forwardRef<HTMLDivElement, FileUploaderProps & React
         }
       },
       // eslint-disable-next-line react-hooks/exhaustive-deps
-      [reSelectAll, value],
+      [reSelectAll, value, t],
     );
 
     const opts = dropzoneOptions ? dropzoneOptions : { accept, maxFiles, maxSize, multiple };
@@ -183,6 +185,7 @@ FileUploaderContent.displayName = 'FileUploaderContent';
 export const FileUploaderItem = forwardRef<HTMLDivElement, { index: number } & React.HTMLAttributes<HTMLDivElement>>(
   ({ className, index, children, ...props }, ref) => {
     const { removeFileFromSet, activeIndex, direction } = useFileUpload();
+    const { t } = useTranslation();
     const isSelected = index === activeIndex;
     return (
       <div
@@ -203,7 +206,7 @@ export const FileUploaderItem = forwardRef<HTMLDivElement, { index: number } & R
           className={cn('absolute', direction === 'rtl' ? 'top-1 left-1' : 'top-1 right-1')}
           onClick={() => removeFileFromSet(index)}
         >
-          <span className='sr-only'>remove item {index}</span>
+          <span className='sr-only'>{t('upload.removeItem', { index })}</span>
           <RemoveIcon className='hover:stroke-destructive h-4 w-4 duration-200 ease-in-out' />
         </button>
       </div>

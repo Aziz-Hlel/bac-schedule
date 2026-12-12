@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Area, Point } from 'react-easy-crop';
 import { toast } from 'sonner';
+import i18n from '@/i18n';
 import getCroppedImg from './cropImg.func';
 import prepareImageForUpload from './prepareImageForUpload';
 import { uploadImage as uploadImage } from './getSignedUrlUpload';
@@ -82,10 +83,10 @@ const useImageUpload = ({ media, handleMediaUpload, clearErrors }: IUseImageUplo
       clearErrors();
     } catch (e) {
       console.error(e);
-      toast('Something Went Wrong', {
-        description: 'Unable to upload image, if the issue persists please contact support',
+      toast(i18n.t('common:upload.errorTitle'), {
+        description: i18n.t('common:upload.errorDescription'),
         action: {
-          label: 'Ok',
+          label: i18n.t('common:actions.ok'),
           onClick: () => {},
         },
       });

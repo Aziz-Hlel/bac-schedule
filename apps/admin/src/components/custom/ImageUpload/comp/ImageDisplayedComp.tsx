@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { FileInput, FileUploader } from '@/components/ui/file-upload';
 import { cn } from '@/lib/utils';
 import type { DropzoneOptions } from 'react-dropzone';
+import { useTranslation } from 'react-i18next';
 
 type ImageDisplayedCompProps = {
   img: string | null;
@@ -20,10 +21,14 @@ export default function ImageDisplayedComp({
   rollBackToInitImage,
   hasErrors,
 }: ImageDisplayedCompProps) {
+  const { t } = useTranslation();
+
   return (
     <div className='relative flex h-full w-full flex-col justify-start'>
-      <div className={cn('mb-1 w-full text-left text-sm font-semibold', hasErrors && 'text-red-500')}>Thumbnail</div>
-      <div className='mb-4 w-full text-left text-sm font-light text-gray-600'>Uploaded Image</div>
+      <div className={cn('mb-1 w-full text-left text-sm font-semibold', hasErrors && 'text-red-500')}>
+        {t('upload.thumbnail')}
+      </div>
+      <div className='mb-4 w-full text-left text-sm font-light text-gray-600'>{t('upload.uploaded')}</div>
 
       <div
         className={cn('h-full w-full rounded-lg border border-dashed border-black p-2', hasErrors && 'border-red-500')}
@@ -32,7 +37,7 @@ export default function ImageDisplayedComp({
 
         <div className='flex justify-end gap-4 px-4 pt-4'>
           <Button onClick={rollBackToInitImage} type='button' variant='outline' className='cursor-pointer'>
-            Cancel
+            {t('actions.cancel')}
           </Button>
           <FileUploader
             value={null}
@@ -43,7 +48,7 @@ export default function ImageDisplayedComp({
           >
             <FileInput>
               <Button type='button' variant='default' className='cursor-pointer'>
-                Change
+                {t('actions.change')}
               </Button>
             </FileInput>
           </FileUploader>

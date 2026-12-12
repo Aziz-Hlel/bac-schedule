@@ -2,6 +2,7 @@ import React from 'react';
 import { differenceInDays, format } from 'date-fns';
 import { ArrowRight, CalendarRange, Clock, Check, AlertTriangle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { useTranslation } from 'react-i18next';
 
 interface SystemSettingsTimelineProps {
   principalStartDate: string | null;
@@ -23,6 +24,7 @@ export const SystemSettingsTimeline: React.FC<SystemSettingsTimelineProps> = ({
   retakeStartDate,
   retakeEndDate,
 }) => {
+  const { t } = useTranslation('system-settings');
   const pStart = parseYMD(principalStartDate);
   const pEnd = parseYMD(principalEndDate);
   const rStart = parseYMD(retakeStartDate);
@@ -44,11 +46,9 @@ export const SystemSettingsTimeline: React.FC<SystemSettingsTimelineProps> = ({
       <CardHeader className='pb-4'>
         <div className='flex items-center gap-2'>
           <CalendarRange className='text-primary h-5 w-5' />
-          <CardTitle className='text-base font-semibold'>Examination Calendar Sequence</CardTitle>
+          <CardTitle className='text-base font-semibold'>{t('timeline.title')}</CardTitle>
         </div>
-        <CardDescription className='text-xs'>
-          Overall academic examination timeline spanning {totalSpan} calendar days from start to finish.
-        </CardDescription>
+        <CardDescription className='text-xs'>{t('timeline.description', { count: totalSpan })}</CardDescription>
       </CardHeader>
 
       <CardContent className='space-y-4'>
@@ -56,12 +56,14 @@ export const SystemSettingsTimeline: React.FC<SystemSettingsTimelineProps> = ({
           {/* Phase 1: Principal Session */}
           <div className='bg-primary/5 border-primary/20 space-y-2 rounded-xl border p-4'>
             <div className='flex items-center justify-between text-xs'>
-              <span className='text-primary text-[11px] font-semibold tracking-wider uppercase'>Stage 1</span>
+              <span className='text-primary text-[11px] font-semibold tracking-wider uppercase'>
+                {t('sessions.principal.stage')}
+              </span>
               <span className='text-foreground bg-primary/10 rounded-full px-2 py-0.5 font-medium'>
-                {pDuration} days
+                {t('timeline.days', { count: pDuration })}
               </span>
             </div>
-            <h4 className='text-foreground text-sm font-semibold'>Principal Session</h4>
+            <h4 className='text-foreground text-sm font-semibold'>{t('sessions.principal.title')}</h4>
             <div className='text-muted-foreground flex items-center gap-1.5 text-xs'>
               <Clock className='h-3.5 w-3.5 shrink-0' />
               <span>
@@ -73,26 +75,28 @@ export const SystemSettingsTimeline: React.FC<SystemSettingsTimelineProps> = ({
           {/* Transition / Interval Phase */}
           <div className='bg-muted/40 space-y-2 rounded-xl border border-dashed p-4 text-center md:text-left'>
             <div className='flex items-center justify-between text-xs'>
-              <span className='text-muted-foreground text-[11px] font-semibold tracking-wider uppercase'>Interval</span>
+              <span className='text-muted-foreground text-[11px] font-semibold tracking-wider uppercase'>
+                {t('timeline.interval')}
+              </span>
               <span className='text-muted-foreground bg-muted rounded-full px-2 py-0.5 font-medium'>
-                {gapDuration >= 0 ? `${gapDuration} days` : 'Overlap warning'}
+                {gapDuration >= 0 ? t('timeline.days', { count: gapDuration }) : t('timeline.overlapWarning')}
               </span>
             </div>
-            <h4 className='text-foreground text-sm font-medium'>Deliberation & Results</h4>
-            <p className='text-muted-foreground text-xs'>Grading window & retake candidate announcements</p>
+            <h4 className='text-foreground text-sm font-medium'>{t('timeline.intervalTitle')}</h4>
+            <p className='text-muted-foreground text-xs'>{t('timeline.intervalDescription')}</p>
           </div>
 
           {/* Phase 2: Retake Session */}
           <div className='space-y-2 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4'>
             <div className='flex items-center justify-between text-xs'>
               <span className='text-[11px] font-semibold tracking-wider text-amber-600 uppercase dark:text-amber-400'>
-                Stage 2
+                {t('sessions.retake.stage')}
               </span>
               <span className='text-foreground rounded-full bg-amber-500/10 px-2 py-0.5 font-medium'>
-                {rDuration} days
+                {t('timeline.days', { count: rDuration })}
               </span>
             </div>
-            <h4 className='text-foreground text-sm font-semibold'>Retake Session</h4>
+            <h4 className='text-foreground text-sm font-semibold'>{t('sessions.retake.title')}</h4>
             <div className='text-muted-foreground flex items-center gap-1.5 text-xs'>
               <Clock className='h-3.5 w-3.5 shrink-0' />
               <span>
@@ -105,7 +109,7 @@ export const SystemSettingsTimeline: React.FC<SystemSettingsTimelineProps> = ({
         {/* Validation reminder */}
         <div className='text-muted-foreground bg-accent/30 flex items-center gap-2 rounded-lg px-3 py-2 text-xs'>
           <Check className='h-4 w-4 shrink-0 text-emerald-500' />
-          <span>Chronological order confirmed: Principal session completes before the retake session commences.</span>
+          <span>{t('timeline.orderConfirmed')}</span>
         </div>
       </CardContent>
     </Card>

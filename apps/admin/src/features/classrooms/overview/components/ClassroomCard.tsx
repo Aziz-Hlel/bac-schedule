@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import type { ClassResponse } from '@bac/contracts/schemas/class/classResponse';
 import { Card, CardContent } from '@/components/ui/card';
@@ -19,6 +20,7 @@ interface ClassroomCardProps {
 }
 
 export const ClassroomCard: React.FC<ClassroomCardProps> = ({ classroom, onEdit, onDelete }) => {
+  const { t } = useTranslation(['classrooms', 'common']);
   const navigate = useNavigate();
   const setCurrentClassroom = useClassroomStore((state) => state.setCurrentClassroom);
 
@@ -51,7 +53,7 @@ export const ClassroomCard: React.FC<ClassroomCardProps> = ({ classroom, onEdit,
             </h3>
             <div className='text-muted-foreground flex items-center gap-1.5 pt-1 text-xs'>
               <Calendar className='h-3.5 w-3.5 shrink-0 opacity-70' />
-              <span className='truncate'>Created {formattedDate}</span>
+              <span className='truncate'>{t('overview.card.created', { date: formattedDate })}</span>
             </div>
           </div>
         </div>
@@ -63,7 +65,7 @@ export const ClassroomCard: React.FC<ClassroomCardProps> = ({ classroom, onEdit,
                 variant='ghost'
                 size='icon'
                 className='text-muted-foreground hover:bg-muted hover:text-foreground h-8 w-8 transition-colors'
-                aria-label='Classroom actions'
+                aria-label={t('overview.card.actions')}
               >
                 <MoreVertical className='h-4 w-4' />
               </Button>
@@ -77,7 +79,7 @@ export const ClassroomCard: React.FC<ClassroomCardProps> = ({ classroom, onEdit,
                 }}
               >
                 <Pencil className='mr-2 h-4 w-4' />
-                Edit
+                {t('common:actions.edit')}
               </DropdownMenuItem>
               <DropdownMenuItem
                 className='text-destructive focus:bg-destructive/10 focus:text-destructive cursor-pointer text-sm font-medium'
@@ -87,7 +89,7 @@ export const ClassroomCard: React.FC<ClassroomCardProps> = ({ classroom, onEdit,
                 }}
               >
                 <Trash2 className='mr-2 h-4 w-4' />
-                Delete
+                {t('common:actions.delete')}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

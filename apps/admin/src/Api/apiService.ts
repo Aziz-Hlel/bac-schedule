@@ -5,6 +5,7 @@ import { jwtTokenManager } from './token/JwtTokenManager.class';
 import { apiErrorResponseSchema, type ApiErrorResponse, type ApiResponse } from '../types/api/ApiResponse';
 import toastWrapper from '@/utils/toastWrapper';
 import { ApiError } from './ApiError';
+import i18n from '@/i18n';
 
 const createAxiosInstance = (): AxiosInstance => {
   return axios.create({
@@ -149,7 +150,7 @@ class ApiService {
     if (typeof error !== 'object' && error === null) {
       toastWrapper.dev.Critical('Unknown error, error is not an object or is null');
       const apiError: ApiError = new ApiError({
-        message: 'Unknown error occurred',
+        message: i18n.t('common:errors.unknown'),
         status: 0,
         timestamp: new Date(),
         path: '',
@@ -163,7 +164,7 @@ class ApiService {
     if (isAxiosError && error.response) {
       this.validateApiErrorSchema(error.response.data);
       const apiError: ApiError = new ApiError({
-        message: error.response.data.message || 'API Error',
+        message: error.response.data.message || i18n.t('common:errors.api'),
         status: error.response.status,
         details: error.response.data.details,
         timestamp: new Date(),
@@ -175,7 +176,7 @@ class ApiService {
       // ⚠️ No response received — network error or timeout
       this.displayDevAlert(NaN, 'No response received from server — network error or timeout');
       const apiError: ApiError = new ApiError({
-        message: 'No response received from server',
+        message: i18n.t('common:errors.noResponse'),
         status: 0,
         timestamp: new Date(),
         isBackendError: false,
@@ -188,7 +189,7 @@ class ApiService {
     // ⚠️ Something else went wrong setting up the request
     toastWrapper.dev.Critical('Something else went wrong setting up the request');
     return new ApiError({
-      message: 'Request setup error',
+      message: i18n.t('common:errors.requestSetup'),
       timestamp: new Date(),
       path: '',
       status: 0,

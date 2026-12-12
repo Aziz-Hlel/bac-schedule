@@ -2,6 +2,7 @@ import { CloudUpload } from 'lucide-react';
 import type { DropzoneOptions } from 'react-dropzone';
 import { FileInput, FileUploader } from '@/components/ui/file-upload';
 import { cn } from '@/lib/utils';
+import { Trans, useTranslation } from 'react-i18next';
 import { useFile } from '../context/fileProvider';
 
 type FileUploadCompProps = {
@@ -12,6 +13,7 @@ type FileUploadCompProps = {
 
 export default function FileUploadComp({ maxSizeInBytes, dropZoneConfig, hasErrors }: FileUploadCompProps) {
   const { handleFileChange } = useFile();
+  const { t } = useTranslation();
   return (
     <div className='relative flex h-full w-full flex-col justify-start'>
       <FileUploader
@@ -25,10 +27,9 @@ export default function FileUploadComp({ maxSizeInBytes, dropZoneConfig, hasErro
           <div className='flex w-full flex-col items-center justify-center p-8'>
             <CloudUpload className='size-16 min-h-56 text-gray-500' />
             <p className='mb-1 text-sm text-gray-500 dark:text-gray-400'>
-              <span className='font-semibold'>Click to upload</span>
-              &nbsp; or drag and drop
+              <Trans t={t} i18nKey='upload.dropzone' components={{ bold: <span className='font-semibold' /> }} />
             </p>
-            <p className='text-xs text-gray-500 dark:text-gray-400'>SVG, PNG, JPG or GIF</p>
+            <p className='text-xs text-gray-500 dark:text-gray-400'>{t('upload.acceptedFormats')}</p>
           </div>
         </FileInput>
       </FileUploader>

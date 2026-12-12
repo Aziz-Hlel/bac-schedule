@@ -24,7 +24,7 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { useUser } from '@/contexts/UserContext';
+import { useUser } from '@/contexts/user-sessions-context';
 import RolesTextMapping from '@/EnumTextMapping/RolesTextMapping';
 import {
   updateUserProfileRequestSchema,

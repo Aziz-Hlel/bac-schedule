@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+import type { ParseKeys } from 'i18next';
 import type { TeacherResponse } from '@bac/contracts/schemas/teacher/teacherResponse';
 import type { SupervisorRole } from '@bac/contracts/types/enums/enums';
 
@@ -14,10 +15,11 @@ export const ROLE_ORDER: Record<SupervisorRole, number> = {
   SECONDARY: 3,
 };
 
-export const ROLE_LABELS: Record<SupervisorRole, string> = {
-  PRIMARY_MALE: 'Primary Male',
-  PRIMARY_FEMALE: 'Primary Female',
-  SECONDARY: 'Secondary',
+/** `classrooms` namespace keys for each role's label. */
+export const ROLE_LABELS: Record<SupervisorRole, ParseKeys<'classrooms'>> = {
+  PRIMARY_MALE: 'calendar.roles.primaryMale',
+  PRIMARY_FEMALE: 'calendar.roles.primaryFemale',
+  SECONDARY: 'calendar.roles.secondary',
 };
 
 export const ROLE_COLORS: Record<SupervisorRole, { badge: string; text: string; dot: string }> = {

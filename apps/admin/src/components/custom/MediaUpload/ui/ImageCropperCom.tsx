@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { useMemo } from 'react';
 import Cropper from 'react-easy-crop';
+import { useTranslation } from 'react-i18next';
 import { useFile } from '../context/fileProvider';
 import { useCrop } from '../hooks/use-crop';
 import { useGetAspect } from '../hooks/use-get-aspect';
@@ -11,6 +12,7 @@ type ImageCropperComProps = {
 
 export default function ImageCropperCom({ aspect: aspectProp }: ImageCropperComProps) {
   const { file, handleFileChange } = useFile();
+  const { t } = useTranslation();
   const { crop, zoom, onCropChange, onZoomChange, process_upload_File, onCropComplete } = useCrop();
 
   const { aspect } = useGetAspect({ aspectProp: aspectProp });
@@ -52,10 +54,10 @@ export default function ImageCropperCom({ aspect: aspectProp }: ImageCropperComP
         </div>
         <div className='mr-auto flex w-full justify-end gap-4'>
           <Button onClick={handleCancel} variant='outline' className='cursor-pointer'>
-            Cancel
+            {t('actions.cancel')}
           </Button>
           <Button onClick={process_upload_File} variant='default' className='cursor-pointer'>
-            Confirm
+            {t('actions.confirm')}
           </Button>
         </div>
       </div>

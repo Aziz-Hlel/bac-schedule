@@ -1,5 +1,6 @@
 import { forwardRef } from 'react';
 import { DateInput, DateSegment, TimeField } from 'react-aria-components';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/utils';
 
@@ -17,6 +18,8 @@ type TTimeInputProps = Omit<TimeFieldProps<TimeValue>, 'isDisabled' | 'isInvalid
 
 const TimeInput = forwardRef<TTimeInputRef, TTimeInputProps>(
   ({ className, dateInputClassName, segmentClassName, disabled, 'data-invalid': dataInvalid, ...props }, ref) => {
+    const { t } = useTranslation();
+
     return (
       <TimeField
         ref={ref}
@@ -24,7 +27,7 @@ const TimeInput = forwardRef<TTimeInputRef, TTimeInputProps>(
         isDisabled={disabled}
         isInvalid={dataInvalid}
         {...props}
-        aria-label='Time'
+        aria-label={t('inputs.time')}
         shouldForceLeadingZeros
       >
         <DateInput

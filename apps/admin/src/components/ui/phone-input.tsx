@@ -2,6 +2,7 @@ import * as React from 'react';
 import { CheckIcon, ChevronsUpDown } from 'lucide-react';
 import * as RPNInput from 'react-phone-number-input';
 import flags from 'react-phone-number-input/flags';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
@@ -64,6 +65,7 @@ const CountrySelect = ({ disabled, value: selectedCountry, options: countryList,
   const scrollAreaRef = React.useRef<HTMLDivElement>(null);
   const [searchValue, setSearchValue] = React.useState('');
   const [isOpen, setIsOpen] = React.useState(false);
+  const { t } = useTranslation();
 
   return (
     <Popover
@@ -100,11 +102,11 @@ const CountrySelect = ({ disabled, value: selectedCountry, options: countryList,
                 }
               }, 0);
             }}
-            placeholder='Search country...'
+            placeholder={t('inputs.phone.searchCountry')}
           />
           <CommandList>
             <ScrollArea ref={scrollAreaRef} className='h-72'>
-              <CommandEmpty>No country found.</CommandEmpty>
+              <CommandEmpty>{t('inputs.phone.noCountry')}</CommandEmpty>
               <CommandGroup>
                 {countryList.map(({ value, label }) =>
                   value ? (

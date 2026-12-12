@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Plus, Search, X, School } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface ClassroomHeaderProps {
   search: string;
@@ -21,6 +22,8 @@ export const ClassroomHeader: React.FC<ClassroomHeaderProps> = ({
   totalClassrooms,
   onAdd,
 }) => {
+  const { t } = useTranslation('classrooms');
+
   return (
     <div className='flex flex-col gap-5'>
       {/* Top row: Title and Add button */}
@@ -30,16 +33,16 @@ export const ClassroomHeader: React.FC<ClassroomHeaderProps> = ({
             <div className='bg-primary/10 text-primary flex h-9 w-9 items-center justify-center rounded-lg'>
               <School className='h-5 w-5' />
             </div>
-            <h1 className='text-foreground text-2xl font-bold tracking-tight sm:text-3xl'>Classrooms</h1>
+            <h1 className='text-foreground text-2xl font-bold tracking-tight sm:text-3xl'>
+              {t('overview.header.title')}
+            </h1>
             {totalClassrooms !== undefined && (
               <span className='bg-muted text-muted-foreground rounded-full px-2.5 py-0.5 text-xs font-semibold'>
                 {totalClassrooms}
               </span>
             )}
           </div>
-          <p className='text-muted-foreground mt-1 text-sm'>
-            Manage and view all your school classrooms and schedules.
-          </p>
+          <p className='text-muted-foreground mt-1 text-sm'>{t('overview.header.description')}</p>
         </div>
 
         <Button
@@ -48,7 +51,7 @@ export const ClassroomHeader: React.FC<ClassroomHeaderProps> = ({
           onClick={onAdd}
         >
           <Plus className='h-4 w-4' />
-          <span>Add Classroom</span>
+          <span>{t('overview.header.add')}</span>
         </Button>
       </div>
 
@@ -58,7 +61,7 @@ export const ClassroomHeader: React.FC<ClassroomHeaderProps> = ({
           <Search className='text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2' />
           <Input
             type='text'
-            placeholder='Search classrooms by name...'
+            placeholder={t('overview.header.searchPlaceholder')}
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             className='bg-background/70 h-9 pr-8 pl-9 text-sm'
@@ -68,7 +71,7 @@ export const ClassroomHeader: React.FC<ClassroomHeaderProps> = ({
               type='button'
               onClick={() => onSearchChange('')}
               className='text-muted-foreground hover:text-foreground absolute top-1/2 right-2.5 -translate-y-1/2 rounded-sm p-0.5'
-              aria-label='Clear search'
+              aria-label={t('overview.header.clearSearch')}
             >
               <X className='h-3.5 w-3.5' />
             </button>
@@ -76,7 +79,9 @@ export const ClassroomHeader: React.FC<ClassroomHeaderProps> = ({
         </div>
 
         <div className='flex items-center gap-2.5 self-end sm:self-auto'>
-          <span className='text-muted-foreground text-xs font-medium whitespace-nowrap'>Cards per page:</span>
+          <span className='text-muted-foreground text-xs font-medium whitespace-nowrap'>
+            {t('overview.header.cardsPerPage')}
+          </span>
           <Select value={pageSize.toString()} onValueChange={(val) => onPageSizeChange(Number(val))}>
             <SelectTrigger className='bg-background/70 h-9 w-19 text-xs'>
               <SelectValue placeholder={pageSize.toString()} />

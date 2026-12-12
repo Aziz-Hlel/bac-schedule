@@ -1,5 +1,6 @@
 import type { DropzoneOptions } from 'react-dropzone';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import useImageUpload from '../use-Image-Upload';
 import CircularProgressBar from '../CircularProgressBar ';
 import FileUploadComp from './FileUploadComp';
@@ -14,6 +15,7 @@ type ImageUploadProps = {
 };
 
 const ImageUpload = ({ initMedia, mediaErrors, handleMediaUpload, clearMediaErrors }: ImageUploadProps) => {
+  const { t } = useTranslation();
   const maxSizeInMB = 4;
 
   const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
@@ -78,10 +80,10 @@ const ImageUpload = ({ initMedia, mediaErrors, handleMediaUpload, clearMediaErro
 
         {currentDisplayed === 'loading' && (
           <div className='relative flex h-full w-full flex-col justify-start'>
-            <div className='mb-1 w-full text-left text-sm font-semibold'>Thumbnail</div>
-            <div className='mb-4 w-full text-left text-sm font-light text-gray-600'>Loading ...</div>
+            <div className='mb-1 w-full text-left text-sm font-semibold'>{t('upload.thumbnail')}</div>
+            <div className='mb-4 w-full text-left text-sm font-light text-gray-600'>{t('states.loading')}</div>
             <div className='mx-auto flex h-full items-center justify-center gap-2'>
-              <span className='-translate-y-0.5'>Loading</span>
+              <span className='-translate-y-0.5'>{t('states.loading')}</span>
               <CircularProgressBar progress={progress} />
             </div>
           </div>

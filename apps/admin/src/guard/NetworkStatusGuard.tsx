@@ -1,5 +1,6 @@
 import apiRoutes from '@/Api/routes/routes';
 import ENV from '@/config/env.variables';
+import i18n from '@/i18n';
 import toastWrapper from '@/utils/toastWrapper';
 import axios from 'axios';
 import { useEffect } from 'react';
@@ -9,7 +10,7 @@ const NetworkStatusGuard = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     // const handleOnline = () => setIsOnline(true);
     const handleOffline = () =>
-      toast.error('You are currently offline. Please check your internet connection.', {
+      toast.error(i18n.t('common:toast.offline'), {
         // icon: "⚠️",
         classNames: {
           toast: 'cursor-default',

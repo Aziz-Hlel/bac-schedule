@@ -1,4 +1,5 @@
 import ENV from '@/config/env.variables';
+import i18n from '@/i18n';
 import type { ReactNode } from 'react';
 import { toast, type ToastT } from 'sonner';
 
@@ -12,7 +13,7 @@ const toastWrapper = {
   error: (message: titleT | React.ReactNode, data?: ExternalToast): string | number | undefined => {
     if (ENV.VITE_NODE_ENV in ['development', 'staging']) return;
 
-    const defaultMessage = 'An unexpected error occurred.';
+    const defaultMessage = i18n.t('common:states.unexpectedError');
     const defaultOptions: ExternalToast = {
       classNames: {
         toast: 'cursor-default',

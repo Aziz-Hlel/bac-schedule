@@ -2,12 +2,14 @@ import React from 'react';
 import type { ExamSessionRes } from '@bac/contracts/schemas/examSession/response';
 import { computeEventPosition, formatSubject, ROLE_COLORS, ROLE_LABELS, sortSupervisors } from '../utils/calendarUtils';
 import { Clock, AlertCircle, UserCheck } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface ExamCardProps {
   session: ExamSessionRes;
 }
 
 export const ExamCard: React.FC<ExamCardProps> = ({ session }) => {
+  const { t } = useTranslation('classrooms');
   const { exam, supervisors } = session;
   const { topPct, heightPct } = computeEventPosition(exam.startTime, exam.endTime);
   const sortedSupervisors = sortSupervisors(supervisors as any);
@@ -52,23 +54,24 @@ export const ExamCard: React.FC<ExamCardProps> = ({ session }) => {
 
         {exam.isOptional && (
           <span className='shrink-0 rounded-md border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-600 dark:text-amber-400'>
-            Optional
+            {t('calendar.examCard.optional')}
           </span>
         )}
       </div>
 
       {/* Supervisors section */}
-      <div className='scrollbar-thin scrollbar-thumb-muted/40 mt-3 flex-1 space-y-2 overflow-y-auto pr-0.5 pl-1.5'>
+      <div className='scrollbar-thumb-muted/40 mt-3 flex-1 scrollbar-thin space-y-2 overflow-y-auto pr-0.5 pl-1.5'>
         <div className='text-muted-foreground flex items-center gap-1.5 text-[11px] font-semibold'>
           <UserCheck className='text-primary/70 h-3.5 w-3.5 shrink-0' />
-          <span>Supervisors ({sortedSupervisors.length}):</span>
+          <span>{t('calendar.examCard.supervisors', { count: sortedSupervisors.length })}</span>
         </div>
 
         {hasSupervisors ? (
           <div className='space-y-1.5'>
             {sortedSupervisors.map((supervisor) => {
               const roleMeta = ROLE_COLORS[supervisor.role] ?? ROLE_COLORS.SECONDARY;
-              const roleLabel = ROLE_LABELS[supervisor.role] ?? supervisor.role;
+              const roleKey = ROLE_LABELS[supervisor.role];
+              const roleLabel = roleKey ? t(roleKey) : supervisor.role;
 
               return (
                 <div
@@ -94,7 +97,7 @@ export const ExamCard: React.FC<ExamCardProps> = ({ session }) => {
         ) : (
           <div className='inline-flex items-center gap-2 rounded-lg border border-amber-500/20 bg-amber-500/10 px-2.5 py-1.5 text-xs font-medium text-amber-600 dark:text-amber-400'>
             <AlertCircle className='h-4 w-4 shrink-0' />
-            <span>No supervisors assigned yet</span>
+            <span>{t('calendar.examCard.noSupervisors')}</span>
           </div>
         )}
       </div>

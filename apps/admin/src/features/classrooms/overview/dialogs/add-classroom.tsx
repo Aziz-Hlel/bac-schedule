@@ -2,6 +2,7 @@ import React from 'react';
 import { Controller, useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import classroomService from '@/Api/service/classroomService';
@@ -26,6 +27,7 @@ interface AddClassroomProps {
 }
 
 export const AddClassroomDialog: React.FC<AddClassroomProps> = ({ onClose }) => {
+  const { t } = useTranslation(['classrooms', 'common']);
   const schoolId = useCurrentSchool();
   const queryClient = useQueryClient();
 
@@ -46,12 +48,12 @@ export const AddClassroomDialog: React.FC<AddClassroomProps> = ({ onClose }) => 
       queryClient.invalidateQueries({
         queryKey: ['classrooms'],
       });
-      toast.success('Classroom created successfully');
+      toast.success(t('dialogs.add.success'));
       form.reset();
       onClose();
     },
     onError: (error: any) => {
-      toast.error(error?.message || 'Failed to create classroom');
+      toast.error(error?.message || t('dialogs.add.error'));
     },
   });
 
@@ -68,8 +70,8 @@ export const AddClassroomDialog: React.FC<AddClassroomProps> = ({ onClose }) => 
       <DialogContent className='sm:max-w-md'>
         <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-6'>
           <DialogHeader>
-            <DialogTitle>Add Classroom</DialogTitle>
-            <DialogDescription>Create a new classroom to organize exams and manage schedules.</DialogDescription>
+            <DialogTitle>{t('dialogs.add.title')}</DialogTitle>
+            <DialogDescription>{t('dialogs.add.description')}</DialogDescription>
           </DialogHeader>
 
           <FieldGroup>
@@ -78,12 +80,12 @@ export const AddClassroomDialog: React.FC<AddClassroomProps> = ({ onClose }) => 
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor='classroom-name-input'>Classroom Name</FieldLabel>
+                  <FieldLabel htmlFor='classroom-name-input'>{t('dialogs.add.nameLabel')}</FieldLabel>
                   <Input
                     {...field}
                     id='classroom-name-input'
                     aria-invalid={fieldState.invalid}
-                    placeholder='e.g. Grade 12 - Section A'
+                    placeholder={t('dialogs.add.namePlaceholder')}
                     autoFocus
                   />
                   {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -95,11 +97,11 @@ export const AddClassroomDialog: React.FC<AddClassroomProps> = ({ onClose }) => 
           <DialogFooter className='flex flex-row items-center justify-end gap-2'>
             <DialogClose asChild>
               <Button type='button' variant='outline' onClick={onClose} disabled={isPending}>
-                Cancel
+                {t('common:actions.cancel')}
               </Button>
             </DialogClose>
             <Button type='submit' disabled={isPending} className='min-w-28 gap-2'>
-              {isPending ? <Spinner className='h-4 w-4' /> : 'Create'}
+              {isPending ? <Spinner className='h-4 w-4' /> : t('dialogs.add.submit')}
             </Button>
           </DialogFooter>
         </form>

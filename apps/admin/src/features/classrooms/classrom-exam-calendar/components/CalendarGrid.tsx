@@ -1,6 +1,7 @@
 import type { ExamSessionRes } from '@bac/contracts/schemas/examSession/response';
 import dayjs from 'dayjs';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { CALENDAR_END_HOUR, CALENDAR_START_HOUR } from '../utils/calendarUtils';
 import { ExamCard } from './ExamCard';
 
@@ -10,6 +11,8 @@ interface CalendarGridProps {
 }
 
 export const CalendarGrid: React.FC<CalendarGridProps> = ({ weekDays, examSessions }) => {
+  const { t } = useTranslation('classrooms');
+
   // 9 hour slots (8:00-9:00, ..., 16:00-17:00)
   const timeSlots = Array.from({ length: CALENDAR_END_HOUR - CALENDAR_START_HOUR }, (_, i) => CALENDAR_START_HOUR + i);
 
@@ -35,7 +38,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({ weekDays, examSessio
         <div className='border-border bg-muted/40 sticky top-0 z-20 grid grid-cols-[80px_repeat(6,1fr)] border-b text-xs font-medium backdrop-blur'>
           {/* Time column header */}
           <div className='border-border/60 text-muted-foreground flex items-center justify-center border-r py-3.5 font-semibold'>
-            Time
+            {t('calendar.grid.time')}
           </div>
 
           {/* 6 Day Column Headers (Mon to Sat) */}

@@ -2,6 +2,7 @@ import type { MediaResponse } from '@bac/contracts/schemas/media/MediaResponse';
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { FieldValues, Path, UseFormReturn } from 'react-hook-form';
 import { toast } from 'sonner';
+import i18n from '@/i18n';
 import { uploadImage } from '../helper/getSignedUrlUpload';
 
 type FileContextType = {
@@ -74,10 +75,10 @@ export function FileProvider<T extends FieldValues>({ children, initMedia, form,
       //   clearErrors();
     } catch (e) {
       console.error(e);
-      toast('Something Went Wrong', {
-        description: 'Unable to upload image, if the issue persists please contact support',
+      toast(i18n.t('common:upload.errorTitle'), {
+        description: i18n.t('common:upload.errorDescription'),
         action: {
-          label: 'Ok',
+          label: i18n.t('common:actions.ok'),
           onClick: () => {},
         },
       });

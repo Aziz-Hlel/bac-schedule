@@ -1,0 +1,87 @@
+{
+  "actions": {
+    "cancel": "إلغاء",
+    "save": "حفظ التغييرات",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "close": "إغلاق",
+    "confirm": "تأكيد",
+    "change": "تغيير",
+    "ok": "حسنًا",
+    "logOut": "تسجيل الخروج"
+  },
+  "states": {
+    "loading": "جارٍ التحميل...",
+    "noResults": "لا توجد نتائج.",
+    "loadFailed": "تعذّر تحميل البيانات.",
+    "retry": "إعادة المحاولة",
+    "unexpectedError": "حدث خطأ غير متوقع."
+  },
+  "errors": {
+    "unknown": "حدث خطأ غير معروف",
+    "api": "خطأ في الخادم",
+    "noResponse": "لم يتم تلقي أي رد من الخادم",
+    "requestSetup": "خطأ في إعداد الطلب"
+  },
+  "table": {
+    "search": "بحث",
+    "searchPlaceholder": "ابحث...",
+    "rowsPerPage": "عدد الصفوف في الصفحة",
+    "pageOf": "الصفحة {{page}} من {{totalPages}}",
+    "firstPage": "الانتقال إلى الصفحة الأولى",
+    "previousPage": "الانتقال إلى الصفحة السابقة",
+    "nextPage": "الانتقال إلى الصفحة التالية",
+    "lastPage": "الانتقال إلى الصفحة الأخيرة",
+    "goToPage": "الانتقال إلى الصفحة {{page}}",
+    "resetFilters": "إعادة تعيين",
+    "clearFilters": "مسح عوامل التصفية",
+    "noFilterResults": "لم يتم العثور على نتائج.",
+    "view": "عرض",
+    "toggleColumns": "إظهار/إخفاء الأعمدة"
+  },
+  "validation": {
+    "invalidEmail": "بريد إلكتروني غير صالح",
+    "invalidPassword": "كلمة مرور غير صالحة",
+    "emailTooLong": "البريد الإلكتروني طويل جدًا، الحد الأقصى {{max}} حرفًا",
+    "passwordTooShort": "كلمة المرور قصيرة جدًا، الحد الأدنى {{min}} أحرف",
+    "passwordTooLong": "كلمة المرور طويلة جدًا، الحد الأقصى {{max}} حرفًا",
+    "passwordsMismatch": "كلمتا المرور غير متطابقتين",
+    "minLengthOrEmpty": "يجب أن يحتوي على {{min}} أحرف على الأقل أو اتركه فارغًا",
+    "maxLength": "يجب ألا يتجاوز {{max}} حرفًا",
+    "urlInvalidOrEmpty": "يرجى إدخال رابط صالح أو تركه فارغًا",
+    "urlMinLength": "يجب أن يحتوي الرابط على {{min}} أحرف على الأقل",
+    "urlMaxLength": "يجب ألا يتجاوز الرابط {{max}} حرفًا"
+  },
+  "toast": {
+    "offline": "أنت غير متصل بالإنترنت حاليًا. يرجى التحقق من اتصالك."
+  },
+  "dialog": {
+    "confirmTitle": "هل أنت متأكد تمامًا؟",
+    "commandPalette": {
+      "title": "لوحة الأوامر",
+      "description": "ابحث عن أمر لتنفيذه..."
+    }
+  },
+  "upload": {
+    "thumbnail": "الصورة المصغّرة",
+    "selectImage": "اختر صورة لرفعها.",
+    "cropImage": "قص الصورة بنسبة 9:16",
+    "uploading": "جارٍ رفع الوسائط...",
+    "uploaded": "الصورة المرفوعة",
+    "dropzone": "<bold>انقر للرفع</bold> أو اسحب الملف وأفلته هنا",
+    "acceptedFormats": "SVG أو PNG أو JPG أو GIF",
+    "removeItem": "إزالة العنصر {{index}}",
+    "fileError": "خطأ في الملف، ربما حجمه كبير جدًا",
+    "fileTooLarge": "الملف كبير جدًا. الحجم الأقصى {{maxSize}} ميغابايت",
+    "failed": "فشل رفع الصورة. يرجى المحاولة مرة أخرى.",
+    "errorTitle": "حدث خطأ ما",
+    "errorDescription": "تعذّر رفع الصورة، إذا استمرت المشكلة يرجى التواصل مع الدعم"
+  },
+  "inputs": {
+    "time": "الوقت",
+    "phone": {
+      "searchCountry": "ابحث عن دولة...",
+      "noCountry": "لم يتم العثور على أي دولة."
+    }
+  }
+}

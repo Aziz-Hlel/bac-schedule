@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import classroomService from '@/Api/service/classroomService';
 import { useCurrentSchool } from '@/contexts/CurrentSchoolContext';
 import type { ClassResponse } from '@bac/contracts/schemas/class/classResponse';
-import BreadcrumbHeader from '@/pages/Header';
 import { ClassroomCard } from './components/ClassroomCard';
 import { ClassroomHeader } from './components/ClassroomHeader';
 import { ClassroomPagination } from './components/ClassroomPagination';
@@ -14,6 +14,7 @@ import { EditClassroomDialog } from './dialogs/edit-classroom';
 import { DeleteClassroomDialog } from './dialogs/delete-classroom';
 
 const ClassroomOverview: React.FC = () => {
+  const { t } = useTranslation('classrooms');
   const schoolId = useCurrentSchool();
 
   const [page, setPage] = useState<number>(1);
@@ -68,8 +69,6 @@ const ClassroomOverview: React.FC = () => {
 
   return (
     <div className='bg-background flex min-h-screen flex-col'>
-      <BreadcrumbHeader breadcrumbs={[{ title: 'Classrooms', href: '/classrooms' }]} />
-
       <main className='w-full flex-1 space-y-6 p-4 md:p-6 lg:p-8'>
         {/* Top Header Controls */}
         <ClassroomHeader
@@ -86,10 +85,8 @@ const ClassroomOverview: React.FC = () => {
           <ClassroomSkeletons count={pageSize} />
         ) : isError ? (
           <div className='border-destructive/30 bg-destructive/5 text-destructive rounded-xl border p-6 text-center text-sm'>
-            <p className='font-semibold'>Failed to load classrooms</p>
-            <p className='mt-1 text-xs opacity-80'>
-              {(error as Error)?.message || 'An unexpected error occurred while fetching classroom data.'}
-            </p>
+            <p className='font-semibold'>{t('overview.error.title')}</p>
+            <p className='mt-1 text-xs opacity-80'>{(error as Error)?.message || t('overview.error.fallback')}</p>
           </div>
         ) : classrooms.length === 0 ? (
           <ClassroomEmptyState isSearchActive={Boolean(debouncedSearch)} onClearSearch={handleClearSearch} />

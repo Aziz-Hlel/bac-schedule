@@ -1,0 +1,36 @@
+{
+  "groupLabel": "المنصة",
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "overview": "نظرة عامة",
+    "stats": "الإحصائيات",
+    "users": "المستخدمون",
+    "teachers": "الأساتذة",
+    "classroom": "القاعات",
+    "products": "المنتجات",
+    "notification": "الإشعارات",
+    "products2": "المنتجات 2",
+    "settings": "الإعدادات",
+    "profile": "الملف الشخصي",
+    "systemSettings": "إعدادات النظام"
+  },
+  "breadcrumbs": {
+    "label": "مسار التنقل",
+    "more": "المزيد",
+    "teachers": "الأساتذة",
+    "classrooms": "القاعات",
+    "examCalendar": "رزنامة الامتحانات"
+  },
+  "language": {
+    "switchTo": "تغيير اللغة إلى {{language}}",
+    "current": "اللغة: {{language}}"
+  },
+  "user": {
+    "avatarAlt": "صورة المستخدم"
+  },
+  "toggle": "إظهار/إخفاء الشريط الجانبي",
+  "mobile": {
+    "title": "الشريط الجانبي",
+    "description": "يعرض الشريط الجانبي على الهاتف."
+  }
+}

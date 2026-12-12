@@ -3,6 +3,7 @@ import type { IMimeType } from '@bac/contracts/schemas/media/IMimeType';
 
 import axios from 'axios';
 import { toast } from 'sonner';
+import i18n from '@/i18n';
 
 type getSignedUrlUploadParams = {
   fileName: string;
@@ -60,7 +61,7 @@ export const uploadImage = async ({
     setTimeout(() => setProgress(null), 500); // Reset after complete
   } catch (err) {
     setProgress(null);
-    toast.error('Image upload failed. Please try again.');
+    toast.error(i18n.t('common:upload.failed'));
   } finally {
     // setUploading(false);
   }

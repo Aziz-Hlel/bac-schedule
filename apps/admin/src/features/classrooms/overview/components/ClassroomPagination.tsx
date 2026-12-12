@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
+import { Trans, useTranslation } from 'react-i18next';
 
 interface ClassroomPaginationProps {
   currentPage: number;
@@ -17,13 +18,15 @@ export const ClassroomPagination: React.FC<ClassroomPaginationProps> = ({
   pageSize,
   onPageChange,
 }) => {
+  const { t } = useTranslation(['classrooms', 'common']);
+  const bold = <span className='text-foreground font-medium' />;
+
   if (totalElements === 0 || totalPages <= 1) {
     if (totalElements > 0) {
       return (
         <div className='border-border/50 text-muted-foreground flex items-center justify-between border-t pt-4 text-xs'>
           <span>
-            Showing <span className='text-foreground font-medium'>{totalElements}</span>{' '}
-            {totalElements === 1 ? 'classroom' : 'classrooms'}
+            <Trans t={t} i18nKey='overview.pagination.showingAll' count={totalElements} components={{ bold }} />
           </span>
         </div>
       );
@@ -58,9 +61,12 @@ export const ClassroomPagination: React.FC<ClassroomPaginationProps> = ({
   return (
     <div className='border-border/50 flex flex-col items-center justify-between gap-4 border-t pt-4 sm:flex-row'>
       <div className='text-muted-foreground text-xs'>
-        Showing <span className='text-foreground font-medium'>{startItem}</span> to{' '}
-        <span className='text-foreground font-medium'>{endItem}</span> of{' '}
-        <span className='text-foreground font-medium'>{totalElements}</span> classrooms
+        <Trans
+          t={t}
+          i18nKey='overview.pagination.showingRange'
+          values={{ start: startItem, end: endItem, total: totalElements }}
+          components={{ bold }}
+        />
       </div>
 
       <div className='flex items-center gap-1.5'>
@@ -71,7 +77,7 @@ export const ClassroomPagination: React.FC<ClassroomPaginationProps> = ({
           className='h-8 w-8 text-xs'
           onClick={() => onPageChange(1)}
           disabled={currentPage <= 1}
-          aria-label='First page'
+          aria-label={t('common:table.firstPage')}
         >
           <ChevronsLeft className='h-4 w-4' />
         </Button>
@@ -83,7 +89,7 @@ export const ClassroomPagination: React.FC<ClassroomPaginationProps> = ({
           className='h-8 w-8 text-xs'
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1}
-          aria-label='Previous page'
+          aria-label={t('common:table.previousPage')}
         >
           <ChevronLeft className='h-4 w-4' />
         </Button>
@@ -123,7 +129,7 @@ export const ClassroomPagination: React.FC<ClassroomPaginationProps> = ({
           className='h-8 w-8 text-xs'
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage >= totalPages}
-          aria-label='Next page'
+          aria-label={t('common:table.nextPage')}
         >
           <ChevronRight className='h-4 w-4' />
         </Button>
@@ -135,7 +141,7 @@ export const ClassroomPagination: React.FC<ClassroomPaginationProps> = ({
           className='h-8 w-8 text-xs'
           onClick={() => onPageChange(totalPages)}
           disabled={currentPage >= totalPages}
-          aria-label='Last page'
+          aria-label={t('common:table.lastPage')}
         >
           <ChevronsRight className='h-4 w-4' />
         </Button>

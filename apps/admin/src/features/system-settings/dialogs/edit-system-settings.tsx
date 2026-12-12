@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, Calendar, CalendarRange, Clock } from 'lucide-react';
 import React from 'react';
 import { Controller, useForm, type SubmitHandler } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import systemSettingService from '@/Api/service/systemSettingService';
@@ -34,6 +35,7 @@ interface EditSystemSettingsDialogProps {
 }
 
 export const EditSystemSettingsDialog: React.FC<EditSystemSettingsDialogProps> = ({ settings, onClose }) => {
+  const { t } = useTranslation(['system-settings', 'common']);
   const queryClient = useQueryClient();
 
   const form = useForm<UpdateSystemSettingInput>({
@@ -52,11 +54,11 @@ export const EditSystemSettingsDialog: React.FC<EditSystemSettingsDialogProps> =
       queryClient.invalidateQueries({
         queryKey: ['system-settings'],
       });
-      toast.success('System settings updated successfully');
+      toast.success(t('dialog.success'));
       onClose();
     },
     onError: (error: any) => {
-      toast.error(error?.message || 'Failed to update system settings');
+      toast.error(error?.message || t('dialog.error'));
     },
   });
 
@@ -77,11 +79,9 @@ export const EditSystemSettingsDialog: React.FC<EditSystemSettingsDialogProps> =
           <DialogHeader>
             <div className='text-primary flex items-center gap-2'>
               <CalendarRange className='h-5 w-5' />
-              <DialogTitle className='text-lg'>Edit System Settings</DialogTitle>
+              <DialogTitle className='text-lg'>{t('dialog.title')}</DialogTitle>
             </div>
-            <DialogDescription className='text-xs'>
-              Configure official start and end dates for both the Principal and Retake examination sessions.
-            </DialogDescription>
+            <DialogDescription className='text-xs'>{t('dialog.description')}</DialogDescription>
           </DialogHeader>
 
           {/* Root/Refinement Business Rule Error Banner */}
@@ -89,7 +89,7 @@ export const EditSystemSettingsDialog: React.FC<EditSystemSettingsDialogProps> =
             <div className='border-destructive/30 bg-destructive/10 text-destructive animate-in fade-in flex items-start gap-2.5 rounded-lg border p-3 text-xs'>
               <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0' />
               <div>
-                <p className='font-semibold'>Date Sequence Constraint</p>
+                <p className='font-semibold'>{t('dialog.constraintTitle')}</p>
                 <p className='mt-0.5 opacity-90'>{rootError}</p>
               </div>
             </div>
@@ -104,8 +104,8 @@ export const EditSystemSettingsDialog: React.FC<EditSystemSettingsDialogProps> =
                     <Calendar className='h-4 w-4' />
                   </div>
                   <div>
-                    <h4 className='text-foreground text-sm font-semibold'>Principal Session</h4>
-                    <p className='text-muted-foreground text-[11px]'>Primary examination schedule</p>
+                    <h4 className='text-foreground text-sm font-semibold'>{t('sessions.principal.title')}</h4>
+                    <p className='text-muted-foreground text-[11px]'>{t('sessions.principal.dialogSubtitle')}</p>
                   </div>
                 </div>
               </div>
@@ -116,8 +116,8 @@ export const EditSystemSettingsDialog: React.FC<EditSystemSettingsDialogProps> =
                   name='principalStartDate'
                   render={({ field, fieldState }) => (
                     <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor='principalStartDate'>Start Date</FieldLabel>
-                      <SingleDatePicker fieldProps={field} placeholder='Select start date' />
+                      <FieldLabel htmlFor='principalStartDate'>{t('fields.startDate')}</FieldLabel>
+                      <SingleDatePicker fieldProps={field} placeholder={t('fields.startDatePlaceholder')} />
                       {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                     </Field>
                   )}
@@ -128,12 +128,12 @@ export const EditSystemSettingsDialog: React.FC<EditSystemSettingsDialogProps> =
                   control={form.control}
                   render={({ field, fieldState }) => (
                     <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor='principalEndDate'>End Date</FieldLabel>
+                      <FieldLabel htmlFor='principalEndDate'>{t('fields.endDate')}</FieldLabel>
                       <SingleDayPicker
                         id='principalEndDate'
                         value={parseCalendarDate(field.value)}
                         onSelect={(date) => field.onChange(toCalendarDate(date ?? null))}
-                        placeholder='Select end date'
+                        placeholder={t('fields.endDatePlaceholder')}
                         className='w-full'
                       />
                       {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -151,8 +151,8 @@ export const EditSystemSettingsDialog: React.FC<EditSystemSettingsDialogProps> =
                     <Clock className='h-4 w-4' />
                   </div>
                   <div>
-                    <h4 className='text-foreground text-sm font-semibold'>Retake Session</h4>
-                    <p className='text-muted-foreground text-[11px]'>Make-up examination schedule</p>
+                    <h4 className='text-foreground text-sm font-semibold'>{t('sessions.retake.title')}</h4>
+                    <p className='text-muted-foreground text-[11px]'>{t('sessions.retake.dialogSubtitle')}</p>
                   </div>
                 </div>
               </div>
@@ -163,12 +163,12 @@ export const EditSystemSettingsDialog: React.FC<EditSystemSettingsDialogProps> =
                   control={form.control}
                   render={({ field, fieldState }) => (
                     <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor='retakeStartDate'>Start Date</FieldLabel>
+                      <FieldLabel htmlFor='retakeStartDate'>{t('fields.startDate')}</FieldLabel>
                       <SingleDayPicker
                         id='retakeStartDate'
                         value={parseCalendarDate(field.value)}
                         onSelect={(date) => field.onChange(toCalendarDate(date ?? null))}
-                        placeholder='Select start date'
+                        placeholder={t('fields.startDatePlaceholder')}
                         className='w-full'
                       />
                       {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -181,12 +181,12 @@ export const EditSystemSettingsDialog: React.FC<EditSystemSettingsDialogProps> =
                   control={form.control}
                   render={({ field, fieldState }) => (
                     <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor='retakeEndDate'>End Date</FieldLabel>
+                      <FieldLabel htmlFor='retakeEndDate'>{t('fields.endDate')}</FieldLabel>
                       <SingleDayPicker
                         id='retakeEndDate'
                         value={parseCalendarDate(field.value)}
                         onSelect={(date) => field.onChange(toCalendarDate(date ?? null))}
-                        placeholder='Select end date'
+                        placeholder={t('fields.endDatePlaceholder')}
                         className='w-full'
                       />
                       {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -200,11 +200,11 @@ export const EditSystemSettingsDialog: React.FC<EditSystemSettingsDialogProps> =
           <DialogFooter className='flex flex-row items-center justify-end gap-2 pt-2'>
             <DialogClose asChild>
               <Button type='button' variant='outline' onClick={onClose} disabled={isPending}>
-                Cancel
+                {t('common:actions.cancel')}
               </Button>
             </DialogClose>
             <Button type='submit' disabled={isPending} className='min-w-28 gap-2'>
-              {isPending ? <Spinner className='h-4 w-4' /> : 'Save Changes'}
+              {isPending ? <Spinner className='h-4 w-4' /> : t('common:actions.save')}
             </Button>
           </DialogFooter>
         </form>

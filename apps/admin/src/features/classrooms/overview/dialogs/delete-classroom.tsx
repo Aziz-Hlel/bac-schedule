@@ -1,5 +1,6 @@
 import React from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { Trans, useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import classroomService from '@/Api/service/classroomService';
@@ -23,6 +24,7 @@ interface DeleteClassroomProps {
 }
 
 export const DeleteClassroomDialog: React.FC<DeleteClassroomProps> = ({ classroom, onClose }) => {
+  const { t } = useTranslation(['classrooms', 'common']);
   const schoolId = useCurrentSchool();
   const queryClient = useQueryClient();
 
@@ -36,11 +38,11 @@ export const DeleteClassroomDialog: React.FC<DeleteClassroomProps> = ({ classroo
       queryClient.invalidateQueries({
         queryKey: ['classrooms'],
       });
-      toast.success('Classroom deleted successfully');
+      toast.success(t('dialogs.delete.success'));
       onClose();
     },
     onError: (error: any) => {
-      toast.error(error?.message || 'Failed to delete classroom');
+      toast.error(error?.message || t('dialogs.delete.error'));
     },
   });
 
@@ -56,15 +58,19 @@ export const DeleteClassroomDialog: React.FC<DeleteClassroomProps> = ({ classroo
     <AlertDialog open={true} onOpenChange={(open) => !open && onClose()}>
       <AlertDialogContent className='sm:max-w-md'>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Classroom</AlertDialogTitle>
+          <AlertDialogTitle>{t('dialogs.delete.title')}</AlertDialogTitle>
           <AlertDialogDescription>
-            Are you sure you want to delete <span className='text-foreground font-semibold'>{classroom.name}</span>?
-            This action cannot be undone and will permanently remove associated schedules and records.
+            <Trans
+              t={t}
+              i18nKey='dialogs.delete.description'
+              values={{ name: classroom.name }}
+              components={{ bold: <span className='text-foreground font-semibold' /> }}
+            />
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter className='flex flex-row items-center justify-end gap-2'>
           <AlertDialogCancel onClick={onClose} disabled={isPending}>
-            Cancel
+            {t('common:actions.cancel')}
           </AlertDialogCancel>
           <Button
             type='button'
@@ -73,7 +79,7 @@ export const DeleteClassroomDialog: React.FC<DeleteClassroomProps> = ({ classroo
             disabled={isPending}
             className='min-w-24 gap-2'
           >
-            {isPending ? <Spinner className='h-4 w-4' /> : 'Delete'}
+            {isPending ? <Spinner className='h-4 w-4' /> : t('common:actions.delete')}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

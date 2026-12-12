@@ -4,6 +4,7 @@ import { Calendar, Clock, Sparkles } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 interface SessionDetailCardProps {
   title: string;
@@ -31,13 +32,14 @@ export const SessionDetailCard: React.FC<SessionDetailCardProps> = ({
   icon: Icon,
   accentColor = 'primary',
 }) => {
+  const { t } = useTranslation('system-settings');
   const start = parseYMD(startDate);
   const end = parseYMD(endDate);
   const now = new Date();
   now.setHours(0, 0, 0, 0);
 
   let statusBadge: { text: string; variant: 'default' | 'secondary' | 'outline'; className?: string } = {
-    text: 'Not Configured',
+    text: t('card.status.notConfigured'),
     variant: 'outline',
     className: 'text-muted-foreground border-dashed',
   };
@@ -50,19 +52,19 @@ export const SessionDetailCard: React.FC<SessionDetailCardProps> = ({
     if (now < start) {
       const daysUntil = differenceInDays(start, now);
       statusBadge = {
-        text: daysUntil === 1 ? 'Starts Tomorrow' : `Upcoming in ${daysUntil} days`,
+        text: t('card.status.upcoming', { count: daysUntil }),
         variant: 'outline',
         className: 'border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium',
       };
     } else if (now > end) {
       statusBadge = {
-        text: 'Completed',
+        text: t('card.status.completed'),
         variant: 'secondary',
         className: 'text-muted-foreground font-medium',
       };
     } else {
       statusBadge = {
-        text: 'In Progress',
+        text: t('card.status.inProgress'),
         variant: 'outline',
         className:
           'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium animate-pulse',
@@ -112,13 +114,13 @@ export const SessionDetailCard: React.FC<SessionDetailCardProps> = ({
           <div className='bg-muted/30 rounded-lg border p-3.5 transition-colors'>
             <div className='text-muted-foreground flex items-center gap-1.5 text-xs font-medium'>
               <Calendar className='h-3.5 w-3.5' />
-              <span>Start Date</span>
+              <span>{t('fields.startDate')}</span>
             </div>
             <div className='text-foreground mt-1.5 text-sm font-semibold'>
               {start ? (
                 format(start, 'EEEE, MMMM d, yyyy')
               ) : (
-                <span className='text-muted-foreground font-normal italic'>Not set</span>
+                <span className='text-muted-foreground font-normal italic'>{t('card.notSet')}</span>
               )}
             </div>
             <div className='text-muted-foreground mt-0.5 text-[11px]'>{startDate ?? '—'}</div>
@@ -128,13 +130,13 @@ export const SessionDetailCard: React.FC<SessionDetailCardProps> = ({
           <div className='bg-muted/30 rounded-lg border p-3.5 transition-colors'>
             <div className='text-muted-foreground flex items-center gap-1.5 text-xs font-medium'>
               <Calendar className='h-3.5 w-3.5' />
-              <span>End Date</span>
+              <span>{t('fields.endDate')}</span>
             </div>
             <div className='text-foreground mt-1.5 text-sm font-semibold'>
               {end ? (
                 format(end, 'EEEE, MMMM d, yyyy')
               ) : (
-                <span className='text-muted-foreground font-normal italic'>Not set</span>
+                <span className='text-muted-foreground font-normal italic'>{t('card.notSet')}</span>
               )}
             </div>
             <div className='text-muted-foreground mt-0.5 text-[11px]'>{endDate ?? '—'}</div>
@@ -146,16 +148,14 @@ export const SessionDetailCard: React.FC<SessionDetailCardProps> = ({
           <div className='bg-accent/40 flex items-center justify-between rounded-lg px-3.5 py-2 text-xs'>
             <div className='text-muted-foreground flex items-center gap-1.5'>
               <Clock className='h-3.5 w-3.5' />
-              <span>Total Session Window:</span>
+              <span>{t('card.totalWindow')}</span>
             </div>
-            <span className='text-foreground font-semibold'>
-              {durationDays} {durationDays === 1 ? 'day' : 'calendar days'}
-            </span>
+            <span className='text-foreground font-semibold'>{t('card.duration', { count: durationDays })}</span>
           </div>
         ) : (
           <div className='bg-muted/40 text-muted-foreground flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs'>
             <Sparkles className='h-3.5 w-3.5 text-amber-500' />
-            <span>Dates must be defined by a Super Admin to activate scheduling.</span>
+            <span>{t('card.needsSuperAdmin')}</span>
           </div>
         )}
       </CardContent>

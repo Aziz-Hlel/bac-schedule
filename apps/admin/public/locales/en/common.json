@@ -1,0 +1,87 @@
+{
+  "actions": {
+    "cancel": "Cancel",
+    "save": "Save changes",
+    "edit": "Edit",
+    "delete": "Delete",
+    "close": "Close",
+    "confirm": "Confirm",
+    "change": "Change",
+    "ok": "Ok",
+    "logOut": "Log out"
+  },
+  "states": {
+    "loading": "Loading...",
+    "noResults": "No results.",
+    "loadFailed": "Failed to load data.",
+    "retry": "Try again",
+    "unexpectedError": "An unexpected error occurred."
+  },
+  "errors": {
+    "unknown": "Unknown error occurred",
+    "api": "API Error",
+    "noResponse": "No response received from server",
+    "requestSetup": "Request setup error"
+  },
+  "table": {
+    "search": "Search",
+    "searchPlaceholder": "Search...",
+    "rowsPerPage": "Rows per page",
+    "pageOf": "Page {{page}} of {{totalPages}}",
+    "firstPage": "Go to first page",
+    "previousPage": "Go to previous page",
+    "nextPage": "Go to next page",
+    "lastPage": "Go to last page",
+    "goToPage": "Go to page {{page}}",
+    "resetFilters": "Reset",
+    "clearFilters": "Clear filters",
+    "noFilterResults": "No results found.",
+    "view": "View",
+    "toggleColumns": "Toggle columns"
+  },
+  "validation": {
+    "invalidEmail": "Invalid email",
+    "invalidPassword": "Invalid password",
+    "emailTooLong": "Email is too long, max {{max}} characters",
+    "passwordTooShort": "Password is too short, min {{min}} characters",
+    "passwordTooLong": "Password is too long, max {{max}} characters",
+    "passwordsMismatch": "Passwords do not match",
+    "minLengthOrEmpty": "Must be at least {{min}} characters or leave empty",
+    "maxLength": "Must be at most {{max}} characters",
+    "urlInvalidOrEmpty": "Please enter a valid URL or leave empty",
+    "urlMinLength": "URL must be at least {{min}} characters",
+    "urlMaxLength": "URL must be at most {{max}} characters"
+  },
+  "toast": {
+    "offline": "You are currently offline. Please check your internet connection."
+  },
+  "dialog": {
+    "confirmTitle": "Are you absolutely sure?",
+    "commandPalette": {
+      "title": "Command Palette",
+      "description": "Search for a command to run..."
+    }
+  },
+  "upload": {
+    "thumbnail": "Thumbnail",
+    "selectImage": "Select an image to upload.",
+    "cropImage": "Crop Image to 9:16",
+    "uploading": "Uploading Media...",
+    "uploaded": "Uploaded Image",
+    "dropzone": "<bold>Click to upload</bold> or drag and drop",
+    "acceptedFormats": "SVG, PNG, JPG or GIF",
+    "removeItem": "remove item {{index}}",
+    "fileError": "file error , probably too big",
+    "fileTooLarge": "File is too large. Max size is {{maxSize}}MB",
+    "failed": "Image upload failed. Please try again.",
+    "errorTitle": "Something Went Wrong",
+    "errorDescription": "Unable to upload image, if the issue persists please contact support"
+  },
+  "inputs": {
+    "time": "Time",
+    "phone": {
+      "searchCountry": "Search country...",
+      "noCountry": "No country found."
+    }
+  }
+}

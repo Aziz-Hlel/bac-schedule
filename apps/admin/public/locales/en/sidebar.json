@@ -1,0 +1,36 @@
+{
+  "groupLabel": "Platform",
+  "nav": {
+    "dashboard": "Dashboard",
+    "overview": "Overview",
+    "stats": "Stats",
+    "users": "Users",
+    "teachers": "Teachers",
+    "classroom": "Classroom",
+    "products": "Products",
+    "notification": "Notification",
+    "products2": "Products2",
+    "settings": "Settings",
+    "profile": "Profile",
+    "systemSettings": "System Settings"
+  },
+  "breadcrumbs": {
+    "label": "breadcrumb",
+    "more": "More",
+    "teachers": "Teachers",
+    "classrooms": "Classrooms",
+    "examCalendar": "Exam Calendar"
+  },
+  "language": {
+    "switchTo": "Switch language to {{language}}",
+    "current": "Language: {{language}}"
+  },
+  "user": {
+    "avatarAlt": "User avatar"
+  },
+  "toggle": "Toggle Sidebar",
+  "mobile": {
+    "title": "Sidebar",
+    "description": "Displays the mobile sidebar."
+  }
+}

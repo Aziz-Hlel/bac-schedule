@@ -1,17 +1,21 @@
+import i18n from '@/i18n';
 import z from 'zod';
 
 export const singUpSchema = z
   .object({
-    email: z.email({ message: 'Invalid email' }).trim().max(255, { message: 'Email is too long, max 255 characters' }),
-    password: z
-      .string({ error: 'Invalid password' })
+    email: z
+      .email({ error: () => i18n.t('common:validation.invalidEmail') })
       .trim()
-      .min(8, { message: 'Password is too short, min 8 characters' })
-      .max(50, { message: 'Password is too long, max 50 characters' }),
+      .max(255, { error: () => i18n.t('common:validation.emailTooLong', { max: 255 }) }),
+    password: z
+      .string({ error: () => i18n.t('common:validation.invalidPassword') })
+      .trim()
+      .min(8, { error: () => i18n.t('common:validation.passwordTooShort', { min: 8 }) })
+      .max(50, { error: () => i18n.t('common:validation.passwordTooLong', { max: 50 }) }),
     confirmPassword: z.string().trim(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
+    error: () => i18n.t('common:validation.passwordsMismatch'),
     path: ['confirmPassword'],
   });
 

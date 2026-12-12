@@ -2,12 +2,11 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Navigate } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
+import { useTranslation } from 'react-i18next';
 import z from 'zod';
 
 import classroomService from '@/Api/service/classroomService';
 import { useCurrentSchool } from '@/contexts/CurrentSchoolContext';
-import { useClassroomStore } from '@/store/useClassroomStore';
-import BreadcrumbHeader from '@/pages/Header';
 
 import { CalendarHeader } from './components/CalendarHeader';
 import { CalendarGrid } from './components/CalendarGrid';
@@ -18,8 +17,8 @@ import { AlertCircle, CalendarX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export const ClassroomExamCalendar: React.FC = () => {
+  const { t } = useTranslation(['classrooms', 'common']);
   const schoolId = useCurrentSchool();
-  const currentClassroom = useClassroomStore((state) => state.currentClassroom);
   const { classroomId } = useParams();
 
   // Validate classroomId uuid format
@@ -88,16 +87,8 @@ export const ClassroomExamCalendar: React.FC = () => {
     return <Navigate to='/classrooms' replace />;
   }
 
-  const breadcrumbs = [
-    { title: 'Classrooms', href: '/classrooms' },
-    ...(currentClassroom ? [{ title: currentClassroom.name }] : []),
-    { title: 'Exam Calendar', href: `/classrooms/${classroomId}/calendar` },
-  ];
-
   return (
     <div className='bg-background flex min-h-screen flex-col'>
-      <BreadcrumbHeader breadcrumbs={breadcrumbs} />
-
       <main className='mx-auto w-full flex-1 space-y-6 p-4 md:p-6 lg:p-8'>
         {isLoading ? (
           <CalendarSkeletons />
@@ -107,13 +98,13 @@ export const ClassroomExamCalendar: React.FC = () => {
               <AlertCircle className='h-5 w-5' />
             </div>
             <div>
-              <p className='text-destructive font-semibold'>Failed to load exam sessions</p>
+              <p className='text-destructive font-semibold'>{t('calendar.error.title')}</p>
               <p className='text-muted-foreground mt-1 text-xs'>
-                {(error as Error)?.message || 'An unexpected error occurred while loading exams.'}
+                {(error as Error)?.message || t('calendar.error.fallback')}
               </p>
             </div>
             <Button variant='outline' size='sm' onClick={() => refetch()}>
-              Try again
+              {t('common:states.retry')}
             </Button>
           </div>
         ) : (
@@ -132,11 +123,8 @@ export const ClassroomExamCalendar: React.FC = () => {
                 <div className='bg-muted text-muted-foreground mb-3 flex h-12 w-12 items-center justify-center rounded-full'>
                   <CalendarX className='h-6 w-6' />
                 </div>
-                <h3 className='text-foreground text-sm font-semibold'>No exam sessions scheduled</h3>
-                <p className='text-muted-foreground mt-1 max-w-sm text-xs'>
-                  There are currently no exams provisioned for this classroom. Click "Edit Classroom Exams" to assign
-                  exams.
-                </p>
+                <h3 className='text-foreground text-sm font-semibold'>{t('calendar.empty.title')}</h3>
+                <p className='text-muted-foreground mt-1 max-w-sm text-xs'>{t('calendar.empty.description')}</p>
                 <Button
                   type='button'
                   variant='outline'
@@ -144,7 +132,7 @@ export const ClassroomExamCalendar: React.FC = () => {
                   onClick={() => setIsEditDialogOpen(true)}
                   className='mt-4 text-xs'
                 >
-                  Assign Exams Now
+                  {t('calendar.empty.assign')}
                 </Button>
               </div>
             ) : (

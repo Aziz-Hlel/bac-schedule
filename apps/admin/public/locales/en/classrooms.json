@@ -1,0 +1,112 @@
+{
+  "breadcrumb": {
+    "fallback": "Classroom"
+  },
+  "overview": {
+    "header": {
+      "title": "Classrooms",
+      "description": "Manage and view all your school classrooms and schedules.",
+      "add": "Add Classroom",
+      "searchPlaceholder": "Search classrooms by name...",
+      "clearSearch": "Clear search",
+      "cardsPerPage": "Cards per page:"
+    },
+    "error": {
+      "title": "Failed to load classrooms",
+      "fallback": "An unexpected error occurred while fetching classroom data."
+    },
+    "emptyState": {
+      "searchTitle": "No matching classrooms found",
+      "searchDescription": "No classrooms matched your search criteria. Try checking for spelling errors or clear the search.",
+      "title": "No classrooms added yet",
+      "description": "Get started by adding your first classroom to begin organizing exam sessions and schedules.",
+      "clearSearch": "Clear search",
+      "add": "Add Classroom"
+    },
+    "card": {
+      "created": "Created {{date}}",
+      "actions": "Classroom actions"
+    },
+    "pagination": {
+      "showingAll_one": "Showing <bold>{{count}}</bold> classroom",
+      "showingAll_other": "Showing <bold>{{count}}</bold> classrooms",
+      "showingRange": "Showing <bold>{{start}}</bold> to <bold>{{end}}</bold> of <bold>{{total}}</bold> classrooms"
+    }
+  },
+  "dialogs": {
+    "add": {
+      "title": "Add Classroom",
+      "description": "Create a new classroom to organize exams and manage schedules.",
+      "nameLabel": "Classroom Name",
+      "namePlaceholder": "e.g. Grade 12 - Section A",
+      "submit": "Create",
+      "success": "Classroom created successfully",
+      "error": "Failed to create classroom"
+    },
+    "edit": {
+      "title": "Edit Classroom",
+      "description": "Update the name or details for this classroom.",
+      "nameLabel": "Classroom Name",
+      "namePlaceholder": "Classroom name",
+      "success": "Classroom updated successfully",
+      "error": "Failed to update classroom"
+    },
+    "delete": {
+      "title": "Delete Classroom",
+      "description": "Are you sure you want to delete <bold>{{name}}</bold>? This action cannot be undone and will permanently remove associated schedules and records.",
+      "success": "Classroom deleted successfully",
+      "error": "Failed to delete classroom"
+    }
+  },
+  "calendar": {
+    "header": {
+      "previousWeek": "Previous Week",
+      "nextWeek": "Next Week",
+      "today": "Today",
+      "examCount_one": "{{count}} exam session scheduled this week",
+      "examCount_other": "{{count}} exam sessions scheduled this week",
+      "editExams": "Edit Classroom Exams"
+    },
+    "grid": {
+      "time": "Time"
+    },
+    "examCard": {
+      "optional": "Optional",
+      "supervisors": "Supervisors ({{count}}):",
+      "noSupervisors": "No supervisors assigned yet"
+    },
+    "roles": {
+      "primaryMale": "Primary Male",
+      "primaryFemale": "Primary Female",
+      "secondary": "Secondary"
+    },
+    "error": {
+      "title": "Failed to load exam sessions",
+      "fallback": "An unexpected error occurred while loading exams."
+    },
+    "empty": {
+      "title": "No exam sessions scheduled",
+      "description": "There are currently no exams provisioned for this classroom. Click \"Edit Classroom Exams\" to assign exams.",
+      "assign": "Assign Exams Now"
+    },
+    "updateExams": {
+      "title": "Update Classroom Exams",
+      "description": "Select the exams to associate with this classroom. Choose entire majors or customize individual exams.",
+      "selectedBadge": "{{selected}} of {{total}} Selected",
+      "searchPlaceholder": "Search subject (e.g. Math, Physics)...",
+      "clearAll": "Clear All",
+      "loading": "Loading term exams...",
+      "majors": "Majors",
+      "majorsAvailable": "({{available}} available)",
+      "noMatchingExams": "No matching exams",
+      "electives": "Elective & Optional Exams",
+      "optional": "Optional",
+      "selectAllElectives": "Select All Electives",
+      "noMatchingElectives": "No matching elective exams",
+      "elective": "Elective",
+      "selectedFooter": "{{selected}} exams selected for this classroom",
+      "success": "Classroom exams updated successfully",
+      "error": "Failed to update classroom exams"
+    }
+  }
+}

@@ -29,6 +29,7 @@ import dayjs from 'dayjs';
 import { BookOpen, Calendar, CheckCircle2, Clock, RotateCcw, Search, Sparkles } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
 import { Controller, useForm, type SubmitHandler } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 interface UpdateClassroomExamsProps {
@@ -42,6 +43,7 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
   currentExams,
   classroomId,
 }) => {
+  const { t } = useTranslation(['classrooms', 'common']);
   const schoolId = useCurrentSchool();
   const queryClient = useQueryClient();
   const [searchQuery, setSearchQuery] = useState('');
@@ -108,11 +110,11 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
       queryClient.invalidateQueries({
         queryKey: ['classrooms', schoolId, classroomId, 'exams'],
       });
-      toast.success('Classroom exams updated successfully');
+      toast.success(t('calendar.updateExams.success'));
       onClose();
     },
     onError: (error: any) => {
-      toast.error(error?.message || 'Failed to update classroom exams');
+      toast.error(error?.message || t('calendar.updateExams.error'));
     },
   });
 
@@ -141,15 +143,20 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
         <DialogHeader className='border-border/60 border-b p-6 pb-4'>
           <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
             <div>
-              <DialogTitle className='text-xl font-semibold tracking-tight'>Update Classroom Exams</DialogTitle>
+              <DialogTitle className='text-xl font-semibold tracking-tight'>
+                {t('calendar.updateExams.title')}
+              </DialogTitle>
               <DialogDescription className='text-muted-foreground mt-1 text-xs'>
-                Select the exams to associate with this classroom. Choose entire majors or customize individual exams.
+                {t('calendar.updateExams.description')}
               </DialogDescription>
             </div>
             <div className='flex items-center gap-2'>
               <Badge variant='secondary' className='px-3 py-1 text-xs font-medium'>
                 <CheckCircle2 className='text-primary mr-1.5 h-3.5 w-3.5' />
-                {(form.watch('examIds') || []).length} of {allExamIds.length} Selected
+                {t('calendar.updateExams.selectedBadge', {
+                  selected: (form.watch('examIds') || []).length,
+                  total: allExamIds.length,
+                })}
               </Badge>
             </div>
           </div>
@@ -159,7 +166,7 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
             <div className='relative max-w-sm flex-1'>
               <Search className='text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4' />
               <Input
-                placeholder='Search subject (e.g. Math, Physics)...'
+                placeholder={t('calendar.updateExams.searchPlaceholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className='h-9 pl-9 text-xs'
@@ -180,14 +187,14 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
               disabled={isLoading || (form.watch('examIds') || []).length === 0}
             >
               <RotateCcw className='h-3.5 w-3.5' />
-              Clear All
+              {t('calendar.updateExams.clearAll')}
             </Button>
           </div>
         </DialogHeader>
 
         {/* Form Body */}
         <form onSubmit={form.handleSubmit(onSubmit)} className='flex h-full min-h-0 flex-1 flex-col space-y-0'>
-          <div className='scrollbar-thin scrollbar-thumb-neutral-300 scrollbar-track-transparent hover:scrollbar-thumb-neutral-400 min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain p-6'>
+          <div className='min-h-0 flex-1 scrollbar-thin scrollbar-thumb-neutral-300 scrollbar-track-transparent space-y-6 overflow-y-auto overscroll-contain p-6 hover:scrollbar-thumb-neutral-400'>
             <FieldGroup>
               <Controller
                 name='examIds'
@@ -227,7 +234,7 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                       {isLoading ? (
                         <div className='flex flex-col items-center justify-center space-y-3 py-16'>
                           <Spinner className='text-primary h-8 w-8' />
-                          <p className='text-muted-foreground text-xs'>Loading term exams...</p>
+                          <p className='text-muted-foreground text-xs'>{t('calendar.updateExams.loading')}</p>
                         </div>
                       ) : (
                         <div className='space-y-6'>
@@ -235,8 +242,12 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                           <div>
                             <div className='mb-3 flex items-center gap-2'>
                               <BookOpen className='text-primary h-4 w-4' />
-                              <h3 className='text-foreground text-sm font-semibold'>Majors</h3>
-                              <span className='text-muted-foreground text-xs'>({majorGroups.length} available)</span>
+                              <h3 className='text-foreground text-sm font-semibold'>
+                                {t('calendar.updateExams.majors')}
+                              </h3>
+                              <span className='text-muted-foreground text-xs'>
+                                {t('calendar.updateExams.majorsAvailable', { available: majorGroups.length })}
+                              </span>
                             </div>
 
                             <div className='grid grid-cols-1 gap-4 md:grid-cols-3'>
@@ -277,7 +288,7 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                                     <div className='mt-3 flex-1 space-y-2'>
                                       {filteredExams.length === 0 ? (
                                         <p className='text-muted-foreground py-2 text-center text-xs'>
-                                          No matching exams
+                                          {t('calendar.updateExams.noMatchingExams')}
                                         </p>
                                       ) : (
                                         filteredExams.map((exam) => {
@@ -330,12 +341,14 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                             <div className='pt-2'>
                               <div className='mb-3 flex items-center gap-2'>
                                 <Sparkles className='h-4 w-4 text-purple-500' />
-                                <h3 className='text-foreground text-sm font-semibold'>Elective & Optional Exams</h3>
+                                <h3 className='text-foreground text-sm font-semibold'>
+                                  {t('calendar.updateExams.electives')}
+                                </h3>
                                 <Badge
                                   variant='outline'
                                   className='border-purple-200 bg-purple-500/10 text-[11px] text-purple-600 dark:border-purple-900 dark:text-purple-400'
                                 >
-                                  Optional
+                                  {t('calendar.updateExams.optional')}
                                 </Badge>
                               </div>
 
@@ -356,7 +369,7 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                                           onCheckedChange={() => toggleGroup(electiveGroup.exams)}
                                         />
                                         <span className='text-foreground text-sm font-semibold'>
-                                          Select All Electives
+                                          {t('calendar.updateExams.selectAllElectives')}
                                         </span>
                                       </label>
                                       <Badge
@@ -370,7 +383,7 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                                     <div className='mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3'>
                                       {filteredElectives.length === 0 ? (
                                         <p className='text-muted-foreground col-span-full py-2 text-center text-xs'>
-                                          No matching elective exams
+                                          {t('calendar.updateExams.noMatchingElectives')}
                                         </p>
                                       ) : (
                                         filteredElectives.map((exam) => {
@@ -397,7 +410,7 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                                                 variant='outline'
                                                 className='text-muted-foreground px-1.5 py-0 text-[10px]'
                                               >
-                                                Elective
+                                                {t('calendar.updateExams.elective')}
                                               </Badge>
                                             </label>
                                           );
@@ -421,12 +434,12 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
           {/* Dialog Sticky Footer */}
           <DialogFooter className='border-border/60 bg-muted/20 flex flex-row items-center justify-between gap-3 border-t p-4'>
             <div className='text-muted-foreground hidden text-xs sm:block'>
-              {(form.watch('examIds') || []).length} exams selected for this classroom
+              {t('calendar.updateExams.selectedFooter', { selected: (form.watch('examIds') || []).length })}
             </div>
             <div className='ml-auto flex items-center gap-2'>
               <DialogClose asChild>
                 <Button type='button' variant='outline' onClick={onClose} disabled={isPending} className='h-9 text-xs'>
-                  Cancel
+                  {t('common:actions.cancel')}
                 </Button>
               </DialogClose>
               <Button
@@ -434,7 +447,7 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                 disabled={isPending}
                 className='bg-primary text-primary-foreground hover:bg-primary/90 h-9 min-w-28 gap-2 text-xs'
               >
-                {isPending ? <Spinner className='h-4 w-4' /> : 'Save Changes'}
+                {isPending ? <Spinner className='h-4 w-4' /> : t('common:actions.save')}
               </Button>
             </div>
           </DialogFooter>

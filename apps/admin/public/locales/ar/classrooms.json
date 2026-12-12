@@ -1,0 +1,120 @@
+{
+  "breadcrumb": {
+    "fallback": "القاعة"
+  },
+  "overview": {
+    "header": {
+      "title": "القاعات",
+      "description": "إدارة وعرض جميع قاعات المدرسة وجداولها.",
+      "add": "إضافة قاعة",
+      "searchPlaceholder": "ابحث عن القاعات بالاسم...",
+      "clearSearch": "مسح البحث",
+      "cardsPerPage": "عدد البطاقات في الصفحة:"
+    },
+    "error": {
+      "title": "تعذّر تحميل القاعات",
+      "fallback": "حدث خطأ غير متوقع أثناء جلب بيانات القاعات."
+    },
+    "emptyState": {
+      "searchTitle": "لا توجد قاعات مطابقة",
+      "searchDescription": "لم تطابق أي قاعة معايير البحث. تحقق من الأخطاء الإملائية أو امسح البحث.",
+      "title": "لم تتم إضافة أي قاعة بعد",
+      "description": "ابدأ بإضافة أول قاعة لتنظيم حصص الامتحانات والجداول.",
+      "clearSearch": "مسح البحث",
+      "add": "إضافة قاعة"
+    },
+    "card": {
+      "created": "أُنشئت في {{date}}",
+      "actions": "إجراءات القاعة"
+    },
+    "pagination": {
+      "showingAll_zero": "لا توجد قاعات",
+      "showingAll_one": "عرض قاعة <bold>واحدة</bold>",
+      "showingAll_two": "عرض <bold>قاعتين</bold>",
+      "showingAll_few": "عرض <bold>{{count}}</bold> قاعات",
+      "showingAll_many": "عرض <bold>{{count}}</bold> قاعة",
+      "showingAll_other": "عرض <bold>{{count}}</bold> قاعة",
+      "showingRange": "عرض <bold>{{start}}</bold> إلى <bold>{{end}}</bold> من أصل <bold>{{total}}</bold> قاعة"
+    }
+  },
+  "dialogs": {
+    "add": {
+      "title": "إضافة قاعة",
+      "description": "أنشئ قاعة جديدة لتنظيم الامتحانات وإدارة الجداول.",
+      "nameLabel": "اسم القاعة",
+      "namePlaceholder": "مثال: السنة الرابعة - القسم أ",
+      "submit": "إنشاء",
+      "success": "تم إنشاء القاعة بنجاح",
+      "error": "تعذّر إنشاء القاعة"
+    },
+    "edit": {
+      "title": "تعديل القاعة",
+      "description": "حدّث اسم هذه القاعة أو تفاصيلها.",
+      "nameLabel": "اسم القاعة",
+      "namePlaceholder": "اسم القاعة",
+      "success": "تم تحديث القاعة بنجاح",
+      "error": "تعذّر تحديث القاعة"
+    },
+    "delete": {
+      "title": "حذف القاعة",
+      "description": "هل أنت متأكد من حذف <bold>{{name}}</bold>؟ لا يمكن التراجع عن هذا الإجراء وسيتم حذف الجداول والسجلات المرتبطة بها نهائيًا.",
+      "success": "تم حذف القاعة بنجاح",
+      "error": "تعذّر حذف القاعة"
+    }
+  },
+  "calendar": {
+    "header": {
+      "previousWeek": "الأسبوع السابق",
+      "nextWeek": "الأسبوع التالي",
+      "today": "اليوم",
+      "examCount_zero": "لا توجد حصص امتحان مبرمجة هذا الأسبوع",
+      "examCount_one": "حصة امتحان واحدة مبرمجة هذا الأسبوع",
+      "examCount_two": "حصتا امتحان مبرمجتان هذا الأسبوع",
+      "examCount_few": "{{count}} حصص امتحان مبرمجة هذا الأسبوع",
+      "examCount_many": "{{count}} حصة امتحان مبرمجة هذا الأسبوع",
+      "examCount_other": "{{count}} حصة امتحان مبرمجة هذا الأسبوع",
+      "editExams": "تعديل امتحانات القاعة"
+    },
+    "grid": {
+      "time": "الوقت"
+    },
+    "examCard": {
+      "optional": "اختياري",
+      "supervisors": "المراقبون ({{count}}):",
+      "noSupervisors": "لم يتم تعيين أي مراقب بعد"
+    },
+    "roles": {
+      "primaryMale": "مراقب رئيسي",
+      "primaryFemale": "مراقبة رئيسية",
+      "secondary": "مراقب ثانوي"
+    },
+    "error": {
+      "title": "تعذّر تحميل حصص الامتحانات",
+      "fallback": "حدث خطأ غير متوقع أثناء تحميل الامتحانات."
+    },
+    "empty": {
+      "title": "لا توجد حصص امتحان مبرمجة",
+      "description": "لا توجد حاليًا امتحانات مخصصة لهذه القاعة. انقر على \"تعديل امتحانات القاعة\" لتعيين الامتحانات.",
+      "assign": "تعيين الامتحانات الآن"
+    },
+    "updateExams": {
+      "title": "تحديث امتحانات القاعة",
+      "description": "اختر الامتحانات التي تريد ربطها بهذه القاعة. اختر شعبًا كاملة أو خصّص امتحانات فردية.",
+      "selectedBadge": "{{selected}} من {{total}} محددة",
+      "searchPlaceholder": "ابحث عن مادة (مثال: رياضيات، فيزياء)...",
+      "clearAll": "مسح الكل",
+      "loading": "جارٍ تحميل امتحانات الدورة...",
+      "majors": "الشعب",
+      "majorsAvailable": "({{available}} متاحة)",
+      "noMatchingExams": "لا توجد امتحانات مطابقة",
+      "electives": "الامتحانات الاختيارية",
+      "optional": "اختياري",
+      "selectAllElectives": "تحديد كل المواد الاختيارية",
+      "noMatchingElectives": "لا توجد امتحانات اختيارية مطابقة",
+      "elective": "اختياري",
+      "selectedFooter": "تم تحديد {{selected}} امتحانًا لهذه القاعة",
+      "success": "تم تحديث امتحانات القاعة بنجاح",
+      "error": "تعذّر تحديث امتحانات القاعة"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "page": {
+    "title": "Teachers",
+    "description": "Manage your teachers and their details here.",
+    "add": "Add teacher"
+  },
+  "table": {
+    "searchPlaceholder": "Search teachers...",
+    "refresh": "Refresh",
+    "empty": "No teachers found.",
+    "total_one": "{{count}} teacher",
+    "total_other": "{{count}} teachers",
+    "columns": {
+      "name": "Name",
+      "publicId": "Public ID",
+      "subject": "Subject",
+      "createdAt": "Created at",
+      "actions": "Actions"
+    },
+    "notATeacher": "Not a teacher"
+  },
+  "form": {
+    "firstName": "First name",
+    "lastName": "Last name",
+    "publicId": "Public ID",
+    "isTeacher": {
+      "title": "Is teacher",
+      "description": "Check this box if the staff member teaches a subject."
+    },
+    "subject": {
+      "label": "Subject",
+      "placeholder": "Select subject"
+    }
+  },
+  "dialogs": {
+    "create": {
+      "title": "Add new teacher",
+      "description": "Fill in the form below to create a new teacher.",
+      "submit": "Add teacher",
+      "pending": "Adding...",
+      "success": "Teacher created successfully",
+      "error": "Failed to create teacher"
+    },
+    "update": {
+      "title": "Edit teacher",
+      "description": "Update the teacher's details below.",
+      "pending": "Saving...",
+      "success": "Teacher updated successfully",
+      "error": "Failed to update teacher"
+    },
+    "delete": {
+      "title": "Delete teacher",
+      "description": "Are you sure you want to delete {{name}}? This action cannot be undone.",
+      "descriptionFallback": "Are you sure you want to delete this teacher? This action cannot be undone.",
+      "pending": "Deleting...",
+      "success": "Teacher deleted successfully",
+      "error": "Failed to delete teacher"
+    }
+  }
+}

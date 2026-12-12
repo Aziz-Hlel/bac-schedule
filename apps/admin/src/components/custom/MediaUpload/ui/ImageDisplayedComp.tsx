@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { FileInput, FileUploader } from '@/components/ui/file-upload';
 import { cn } from '@/lib/utils';
 import type { DropzoneOptions } from 'react-dropzone';
+import { useTranslation } from 'react-i18next';
 import { useFile } from '../context/fileProvider';
 
 type ImageDisplayedCompProps = {
@@ -13,6 +14,7 @@ type ImageDisplayedCompProps = {
 
 export default function ImageDisplayedComp({ maxSizeInBytes, dropZoneConfig, hasErrors }: ImageDisplayedCompProps) {
   const { mediaUrl, handleFileChange, handleRollBack } = useFile();
+  const { t } = useTranslation();
   return (
     <div className='relative flex h-full w-full flex-col justify-start'>
       <div
@@ -22,7 +24,7 @@ export default function ImageDisplayedComp({ maxSizeInBytes, dropZoneConfig, has
 
         <div className='flex justify-end gap-4 px-4 pt-4'>
           <Button onClick={handleRollBack} type='button' variant='outline' className='cursor-pointer'>
-            Cancel
+            {t('actions.cancel')}
           </Button>
           <FileUploader
             value={null}
@@ -33,7 +35,7 @@ export default function ImageDisplayedComp({ maxSizeInBytes, dropZoneConfig, has
           >
             <FileInput>
               <Button type='button' variant='default' className='cursor-pointer'>
-                Change
+                {t('actions.change')}
               </Button>
             </FileInput>
           </FileUploader>

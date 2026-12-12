@@ -1,0 +1,71 @@
+{
+  "header": {
+    "title": "System Settings",
+    "description": "Manage official national exam sessions, duration windows, and system-wide calendar parameters.",
+    "configured": "Configured",
+    "setupRequired": "Setup Required",
+    "edit": "Edit Settings"
+  },
+  "error": {
+    "title": "Failed to load system settings",
+    "fallback": "An unexpected error occurred while fetching the system configuration."
+  },
+  "emptyState": {
+    "title": "No Session Dates Configured",
+    "description": "The official Principal and Retake examination periods have not yet been scheduled. Setting these dates will allow schools and teachers to coordinate exam assignments.",
+    "configure": "Configure Exam Dates"
+  },
+  "sessions": {
+    "principal": {
+      "title": "Principal Session",
+      "stage": "Stage 1",
+      "cardSubtitle": "Primary national baccalaureate exam",
+      "dialogSubtitle": "Primary examination schedule"
+    },
+    "retake": {
+      "title": "Retake Session",
+      "stage": "Stage 2",
+      "cardSubtitle": "Contingency and make-up examination",
+      "dialogSubtitle": "Make-up examination schedule"
+    }
+  },
+  "fields": {
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "startDatePlaceholder": "Select start date",
+    "endDatePlaceholder": "Select end date"
+  },
+  "card": {
+    "status": {
+      "notConfigured": "Not Configured",
+      "upcoming_one": "Starts Tomorrow",
+      "upcoming_other": "Upcoming in {{count}} days",
+      "completed": "Completed",
+      "inProgress": "In Progress"
+    },
+    "notSet": "Not set",
+    "totalWindow": "Total Session Window:",
+    "duration_one": "{{count}} day",
+    "duration_other": "{{count}} calendar days",
+    "needsSuperAdmin": "Dates must be defined by a Super Admin to activate scheduling."
+  },
+  "timeline": {
+    "title": "Examination Calendar Sequence",
+    "description_one": "Overall academic examination timeline spanning {{count}} calendar days from start to finish.",
+    "description_other": "Overall academic examination timeline spanning {{count}} calendar days from start to finish.",
+    "days_one": "{{count}} days",
+    "days_other": "{{count}} days",
+    "interval": "Interval",
+    "overlapWarning": "Overlap warning",
+    "intervalTitle": "Deliberation & Results",
+    "intervalDescription": "Grading window & retake candidate announcements",
+    "orderConfirmed": "Chronological order confirmed: Principal session completes before the retake session commences."
+  },
+  "dialog": {
+    "title": "Edit System Settings",
+    "description": "Configure official start and end dates for both the Principal and Retake examination sessions.",
+    "constraintTitle": "Date Sequence Constraint",
+    "success": "System settings updated successfully",
+    "error": "Failed to update system settings"
+  }
+}

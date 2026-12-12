@@ -2,6 +2,7 @@ import React from 'react';
 import dayjs from 'dayjs';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Edit3 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface CalendarHeaderProps {
   currentWeekStart: dayjs.Dayjs;
@@ -20,6 +21,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
   examCount,
   onEditExams,
 }) => {
+  const { t } = useTranslation('classrooms');
   const currentWeekEnd = currentWeekStart.add(5, 'day'); // Monday to Saturday
   const sameMonth = currentWeekStart.month() === currentWeekEnd.month();
   const sameYear = currentWeekStart.year() === currentWeekEnd.year();
@@ -43,14 +45,20 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
             size='icon'
             onClick={onPrevWeek}
             className='hover:bg-muted h-8 w-8'
-            title='Previous Week'
+            title={t('calendar.header.previousWeek')}
           >
             <ChevronLeft className='h-4 w-4' />
           </Button>
           <Button variant='ghost' size='sm' onClick={onToday} className='hover:bg-muted h-8 px-2.5 text-xs font-medium'>
-            Today
+            {t('calendar.header.today')}
           </Button>
-          <Button variant='ghost' size='icon' onClick={onNextWeek} className='hover:bg-muted h-8 w-8' title='Next Week'>
+          <Button
+            variant='ghost'
+            size='icon'
+            onClick={onNextWeek}
+            className='hover:bg-muted h-8 w-8'
+            title={t('calendar.header.nextWeek')}
+          >
             <ChevronRight className='h-4 w-4' />
           </Button>
         </div>
@@ -61,9 +69,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
           </div>
           <div>
             <h2 className='text-foreground text-sm font-semibold tracking-tight'>{dateRangeText}</h2>
-            <p className='text-muted-foreground text-[11px]'>
-              {examCount} {examCount === 1 ? 'exam session' : 'exam sessions'} scheduled this week
-            </p>
+            <p className='text-muted-foreground text-[11px]'>{t('calendar.header.examCount', { count: examCount })}</p>
           </div>
         </div>
       </div>
@@ -76,7 +82,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
           className='bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer gap-2 shadow-sm transition-colors'
         >
           <Edit3 className='h-4 w-4' />
-          <span>Edit Classroom Exams</span>
+          <span>{t('calendar.header.editExams')}</span>
         </Button>
       </div>
     </div>

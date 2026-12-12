@@ -1,6 +1,7 @@
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field';
 import type { MediaResponse } from '@bac/contracts/schemas/media/MediaResponse';
 import type { DropzoneOptions } from 'react-dropzone';
+import { useTranslation } from 'react-i18next';
 import { Controller, type FieldValues, type Path, type UseFormReturn } from 'react-hook-form';
 import { FileProvider } from './context/fileProvider';
 import CircularProgressBar from './helper/CircularProgressBar ';
@@ -36,6 +37,7 @@ const isString = <T extends FieldValues>(media: unknown, fieldName: Path<T>): me
 
 const MediaUpload_Main = <T extends FieldValues>({ fieldName, mediaErrors, options, form }: ImageUploadProps<T>) => {
   const { currentDisplayed } = useImageUpload();
+  const { t } = useTranslation();
 
   const media = form.getValues(fieldName);
 
@@ -72,12 +74,12 @@ const MediaUpload_Main = <T extends FieldValues>({ fieldName, mediaErrors, optio
       control={form.control}
       render={({ fieldState }) => (
         <Field data-invalid={fieldState.invalid}>
-          <FieldLabel htmlFor={`${fieldName}-input`}>Thumbnail</FieldLabel>
+          <FieldLabel htmlFor={`${fieldName}-input`}>{t('upload.thumbnail')}</FieldLabel>
           <FieldDescription>
-            {currentDisplayed === mediaState.UPLOAD_FILE && 'Select an image to upload.'}
-            {currentDisplayed === mediaState.CROP && 'Crop Image to 9:16'}
-            {currentDisplayed === mediaState.UPLOADING_MEDIA && 'Uploading Media...'}
-            {currentDisplayed === mediaState.READY && 'Uploaded Image'}
+            {currentDisplayed === mediaState.UPLOAD_FILE && t('upload.selectImage')}
+            {currentDisplayed === mediaState.CROP && t('upload.cropImage')}
+            {currentDisplayed === mediaState.UPLOADING_MEDIA && t('upload.uploading')}
+            {currentDisplayed === mediaState.READY && t('upload.uploaded')}
           </FieldDescription>
 
           {currentDisplayed === mediaState.UPLOAD_FILE && (
@@ -89,7 +91,7 @@ const MediaUpload_Main = <T extends FieldValues>({ fieldName, mediaErrors, optio
           {currentDisplayed === mediaState.UPLOADING_MEDIA && (
             <div className='relative flex h-full w-full flex-col justify-start'>
               <div className='mx-auto flex h-full items-center justify-center gap-2'>
-                <span className='-translate-y-0.5'>Loading</span>
+                <span className='-translate-y-0.5'>{t('states.loading')}</span>
                 <CircularProgressBar />
               </div>
             </div>

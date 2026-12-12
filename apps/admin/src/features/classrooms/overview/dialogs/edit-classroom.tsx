@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Controller, useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import classroomService from '@/Api/service/classroomService';
@@ -28,6 +29,7 @@ interface EditClassroomProps {
 }
 
 export const EditClassroomDialog: React.FC<EditClassroomProps> = ({ classroom, onClose }) => {
+  const { t } = useTranslation(['classrooms', 'common']);
   const schoolId = useCurrentSchool();
   const queryClient = useQueryClient();
 
@@ -55,11 +57,11 @@ export const EditClassroomDialog: React.FC<EditClassroomProps> = ({ classroom, o
       queryClient.invalidateQueries({
         queryKey: ['classrooms'],
       });
-      toast.success('Classroom updated successfully');
+      toast.success(t('dialogs.edit.success'));
       onClose();
     },
     onError: (error: any) => {
-      toast.error(error?.message || 'Failed to update classroom');
+      toast.error(error?.message || t('dialogs.edit.error'));
     },
   });
 
@@ -76,8 +78,8 @@ export const EditClassroomDialog: React.FC<EditClassroomProps> = ({ classroom, o
       <DialogContent className='sm:max-w-md'>
         <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-6'>
           <DialogHeader>
-            <DialogTitle>Edit Classroom</DialogTitle>
-            <DialogDescription>Update the name or details for this classroom.</DialogDescription>
+            <DialogTitle>{t('dialogs.edit.title')}</DialogTitle>
+            <DialogDescription>{t('dialogs.edit.description')}</DialogDescription>
           </DialogHeader>
 
           <FieldGroup>
@@ -86,12 +88,12 @@ export const EditClassroomDialog: React.FC<EditClassroomProps> = ({ classroom, o
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor='edit-classroom-name-input'>Classroom Name</FieldLabel>
+                  <FieldLabel htmlFor='edit-classroom-name-input'>{t('dialogs.edit.nameLabel')}</FieldLabel>
                   <Input
                     {...field}
                     id='edit-classroom-name-input'
                     aria-invalid={fieldState.invalid}
-                    placeholder='Classroom name'
+                    placeholder={t('dialogs.edit.namePlaceholder')}
                     autoFocus
                   />
                   {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -103,11 +105,11 @@ export const EditClassroomDialog: React.FC<EditClassroomProps> = ({ classroom, o
           <DialogFooter className='flex flex-row items-center justify-end gap-2'>
             <DialogClose asChild>
               <Button type='button' variant='outline' onClick={onClose} disabled={isPending}>
-                Cancel
+                {t('common:actions.cancel')}
               </Button>
             </DialogClose>
             <Button type='submit' disabled={isPending} className='min-w-28 gap-2'>
-              {isPending ? <Spinner className='h-4 w-4' /> : 'Save Changes'}
+              {isPending ? <Spinner className='h-4 w-4' /> : t('common:actions.save')}
             </Button>
           </DialogFooter>
         </form>

@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent } from 'react';
 import type { Area, Point } from 'react-easy-crop';
 import { toast } from 'sonner';
+import i18n from '@/i18n';
 import { useFile } from '../context/fileProvider';
 import getCroppedImg from '../helper/cropImg.func';
 import compressImage from '../helper/processImage';
@@ -29,10 +30,10 @@ export const useCrop = () => {
       await upload_media(compressedImage.blob);
     } catch (e) {
       console.error(e);
-      toast('Something Went Wrong', {
-        description: 'Unable to upload image, if the issue persists please contact support',
+      toast(i18n.t('common:upload.errorTitle'), {
+        description: i18n.t('common:upload.errorDescription'),
         action: {
-          label: 'Ok',
+          label: i18n.t('common:actions.ok'),
           onClick: () => {},
         },
       });
