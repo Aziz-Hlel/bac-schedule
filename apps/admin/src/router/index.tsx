@@ -1,4 +1,3 @@
-import CalendarMainMain from '@/components/Classroom/calendar/components/calendar-main';
 import { ScrollToTop } from '@/components/helpers/ScrollToTop';
 import SignIn from '@/components/SignIn/SignIn';
 import { APP_DIR } from '@/config/direction';
@@ -52,16 +51,6 @@ export const router = createBrowserRouter([
                         children: [
                           { index: true, element: <ClassroomOverview /> },
                           { path: ':classroomId/calendar/month', element: <ClassroomExamCalendar /> },
-                          {
-                            path: ':classroomId/calendar2',
-                            children: [
-                              { path: 'agenda', element: <CalendarMainMain view='agenda' /> },
-                              { path: 'day', element: <CalendarMainMain view='day' /> },
-                              { path: 'month', element: <CalendarMainMain view='month' /> },
-                              { path: 'week', element: <CalendarMainMain view='week' /> },
-                              { path: 'year', element: <CalendarMainMain view='year' /> },
-                            ],
-                          },
                         ],
                       },
                     ],
