@@ -1,7 +1,13 @@
+import 'dotenv/config';
 import z from 'zod';
 import { dbSchema } from './server/envs.fields';
-import 'dotenv/config';
 
-const schema = z.object(dbSchema);
+const envSchema = z.object(dbSchema);
 
-export const DB_ENV = schema.parse(process.env);
+const validatedEnv = envSchema.safeParse(process.env);
+if (!validatedEnv.success) {
+  const formattedZodError = z.treeifyError(validatedEnv.error);
+  throw new Error('❌ ERROR : Zod validation failed', { cause: formattedZodError });
+}
+
+export const DB_ENV = validatedEnv.data;

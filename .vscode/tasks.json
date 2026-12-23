@@ -14,9 +14,9 @@
       "problemMatcher": []
     },
     {
-      "label": "dev:api",
+      "label": "dev:server",
       "type": "shell",
-      "command": "bun run dev:api; pwsh",
+      "command": "bun run dev:server; pwsh",
       "presentation": {
         "group": "dev",
         "reveal": "always",
@@ -46,7 +46,7 @@
     {
       "label": " LOCAL — All Services",
       "detail": "Run all services locally",
-      "dependsOn": ["local:docker", "dev:admin", "dev:api"],
+      "dependsOn": ["local:docker", "dev:admin", "dev:server"],
       "icon": {
         "color": "terminal.ansiGreen",
         "id": "debug-alt"

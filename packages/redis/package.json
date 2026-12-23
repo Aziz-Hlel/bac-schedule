@@ -1,0 +1,21 @@
+{
+  "name": "@bac/redis",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@bac/env": "workspace:*",
+    "ioredis": "catalog:"
+  },
+  "devDependencies": {
+    "@bac/config": "workspace:*",
+    "@types/node": "catalog:"
+  }
+}

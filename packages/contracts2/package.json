@@ -1,0 +1,21 @@
+{
+  "name": "@bac/contracts2",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": {
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@bac/db2": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@bac/config": "workspace:*",
+    "@types/node": "catalog:"
+  }
+}

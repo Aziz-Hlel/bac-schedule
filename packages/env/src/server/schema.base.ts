@@ -1,5 +1,13 @@
 import z from 'zod';
-import { API_PORT, dbSchema, FIREBASE_CERT, mobileVersionsSchema, redisSchema, smtpSchema } from './envs.fields';
+import {
+  API_PORT,
+  dbSchema,
+  FIREBASE_CERT,
+  jwtSchema,
+  mobileVersionsSchema,
+  redisSchema,
+  smtpSchema,
+} from './envs.fields';
 
 const baseSchema = z.object({
   // APP
@@ -7,6 +15,9 @@ const baseSchema = z.object({
 
   // FIREBASE
   FIREBASE_CERT,
+
+  // JWT
+  ...jwtSchema,
 
   // DB
   ...dbSchema,

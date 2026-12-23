@@ -1,0 +1,6 @@
+{
+  "extends": "@bac/config/tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true
+  }
+}

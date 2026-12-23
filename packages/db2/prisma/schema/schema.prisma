@@ -1,0 +1,56 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../generated"
+  moduleFormat = "esm"
+  runtime      = "nodejs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  USER
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model User {
+  id              String     @id @default(uuid()) @db.Uuid
+  email           String     @unique @db.VarChar(255)
+  password        String?    @db.VarChar(255)
+  role            UserRole   @default(USER)
+  authId          String?    @db.VarChar(255)
+  username        String?    @db.VarChar(255)
+  isEmailVerified Boolean    @default(false)
+  status          UserStatus @default(ACTIVE)
+  lastActiveAt    DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  profile Profile?
+
+  @@unique([authId])
+  @@index([lastActiveAt])
+  @@map("users")
+}
+
+model Profile {
+  id         String  @id @db.Uuid
+  username   String  @db.VarChar(255)
+  phone      String? @db.VarChar(15)
+  occupation String? @db.VarChar(255)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [id], references: [id], onDelete: Cascade)
+
+  @@map("profiles")
+}

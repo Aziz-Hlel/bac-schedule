@@ -15,6 +15,12 @@ export const dbSchema = {
   DB_HOST: z.enum(['localhost', 'db']),
 };
 
+// JWT
+export const jwtSchema = {
+  JWT_ACCESS_SECRET: z.string().trim().min(32, 'JWT_ACCESS_SECRET must be at least 32 chars long'),
+  JWT_REFRESH_SECRET: z.string().trim().min(32, 'JWT_REFRESH_SECRET must be at least 32 chars long'),
+};
+
 // Redis
 export const redisSchema = {
   REDIS_PORT: z.coerce.number().positive(),
@@ -69,14 +75,15 @@ export const corsSchema = {
   ALLOWED_ORIGIN_PATTERNS: z
     .string({ error: 'ALLOWED_ORIGIN_PATTERNS is required in prod environments' })
     .transform((origins) => origins.split(','))
-    .refine(
-      (origins) => {
-        const regexOrigins = /^https:\/\/([a-z0-9-]+\.)+[a-z]{2,}$/i;
-        return origins.every((origin) => regexOrigins.test(origin));
-      },
-      {
-        error: 'ALLOWED_ORIGIN_PATTERNS is invalid, it must follow "https://domain.com,https://domain.com"',
-      },
+    .pipe(
+      z
+        .array(
+          z.url({
+            protocol: /^https?$/, // only http or https
+            error: 'Each origin must be a valid http(s) URL, e.g. "http://localhost:10001"',
+          }),
+        )
+        .min(1, { error: 'ALLOWED_ORIGIN_PATTERNS must contain at least one origin' }),
     ),
 };
 
