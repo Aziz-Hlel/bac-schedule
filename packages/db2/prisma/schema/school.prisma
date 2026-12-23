@@ -1,0 +1,43 @@
+enum CityEnum {
+    SOUSSE
+    TUNIS
+    SFAX
+    BIZERTE
+    KAIROUAN
+    GABES
+    MONASTIR
+    NABEUL
+    BEJA
+    JENDOUBA
+    KEF
+    SILIANA
+    KASSERINE
+    TOZEUR
+    GAFSA
+    MEDENINE
+    TATAOUINE
+    ZAGHOUAN
+    MANOUBA
+    ARIANA
+    BEN_AROUS
+    MAHDIA
+    SIDI_BOUZID
+    KEBILI
+}
+
+
+model School {
+    id String @id @default(uuid()) @db.Uuid
+    name String @db.VarChar(255)
+    publicId String 
+    city CityEnum 
+
+    ownerId String @unique @db.Uuid
+    owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+    classes Classroom[]
+    teachers Teacher[]
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}

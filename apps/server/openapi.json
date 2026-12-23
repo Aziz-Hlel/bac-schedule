@@ -237,6 +237,158 @@
         "required": [
           "uptime"
         ]
+      },
+      "ListSchoolRes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/SchoolRes"
+        },
+        "description": "List of schools"
+      },
+      "SchoolRes": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 255
+          },
+          "publicId": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 50
+          },
+          "city": {
+            "$ref": "#/components/schemas/City"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "publicId",
+          "city",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "City": {
+        "type": "string",
+        "enum": [
+          "SOUSSE",
+          "TUNIS",
+          "SFAX",
+          "BIZERTE",
+          "KAIROUAN",
+          "GABES",
+          "MONASTIR",
+          "NABEUL",
+          "BEJA",
+          "JENDOUBA",
+          "KEF",
+          "SILIANA",
+          "KASSERINE",
+          "TOZEUR",
+          "GAFSA",
+          "MEDENINE",
+          "TATAOUINE",
+          "ZAGHOUAN",
+          "MANOUBA",
+          "ARIANA",
+          "BEN_AROUS",
+          "MAHDIA",
+          "SIDI_BOUZID",
+          "KEBILI"
+        ],
+        "description": "City enum"
+      },
+      "PagePagination": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalElements": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "number",
+          "size",
+          "offset",
+          "pageSize",
+          "totalElements",
+          "totalPages"
+        ]
+      },
+      "CreateSchoolReq": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 255
+          },
+          "publicId": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 50
+          },
+          "city": {
+            "$ref": "#/components/schemas/City"
+          }
+        },
+        "required": [
+          "name",
+          "publicId",
+          "city"
+        ]
+      },
+      "UpdateSchoolReq": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 255
+          },
+          "publicId": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 50
+          },
+          "city": {
+            "$ref": "#/components/schemas/City"
+          }
+        },
+        "required": [
+          "name",
+          "publicId",
+          "city"
+        ]
       }
     },
     "parameters": {}
@@ -519,6 +671,347 @@
                     },
                     "data": {
                       "$ref": "#/components/schemas/HealthRes"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schools": {
+      "get": {
+        "operationId": "listSchools",
+        "summary": "List schools",
+        "description": "Super admin only: get a paginated list of schools. `search` matches the name or the public ID.",
+        "tags": [
+          "Schools"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "required": false,
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 50,
+              "default": 10
+            },
+            "required": false,
+            "name": "size",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            },
+            "required": false,
+            "name": "order",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "search",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "createdAt",
+                "updatedAt",
+                "name"
+              ],
+              "default": "createdAt"
+            },
+            "required": false,
+            "name": "sortBy",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ListSchoolRes"
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/PagePagination"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data",
+                    "pagination"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createSchool",
+        "summary": "Create school",
+        "description": "Create the school of the current user. Fails if they already have one.",
+        "tags": [
+          "Schools"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSchoolReq"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schools/me": {
+      "get": {
+        "operationId": "getMySchool",
+        "summary": "Get my school",
+        "description": "Retrieve the school owned by the current user. Returns 404 if they have not created one yet.",
+        "tags": [
+          "Schools"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/SchoolRes"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schools/{id}": {
+      "get": {
+        "operationId": "getSchoolById",
+        "summary": "Get school by ID",
+        "description": "Retrieve a school by ID. Admins can only access their own school, super admins can access any.",
+        "tags": [
+          "Schools"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/SchoolRes"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateSchool",
+        "summary": "Update school",
+        "description": "Update a school by ID. Admins can only update their own school, super admins can update any.",
+        "tags": [
+          "Schools"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSchoolReq"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteSchool",
+        "summary": "Delete school",
+        "description": "Super admin only: delete a school by ID, with its classrooms, exam sessions and teachers. The owner account is kept.",
+        "tags": [
+          "Schools"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "null"
                     }
                   },
                   "required": [

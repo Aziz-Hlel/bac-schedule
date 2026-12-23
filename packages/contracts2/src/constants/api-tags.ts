@@ -6,4 +6,5 @@
 export const API_TAGS = {
   AUTH: 'Auth',
   HEALTH: 'Health',
+  SCHOOLS: 'Schools',
 } as const;

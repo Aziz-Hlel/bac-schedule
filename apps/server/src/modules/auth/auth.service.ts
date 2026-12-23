@@ -6,7 +6,7 @@
  * jwt.service or token-store.service here, that logic probably belongs in session.service.
  */
 import prisma from '@/db';
-import PrismaExceptionCodes from '@/db/errors/codes';
+import { isUniqueViolation } from '@/db/errors/helper';
 import { ConflictException, UnauthorizedException } from '@/exceptions';
 import logger from '@/logger';
 import { oauthProvider, type OauthIdentity } from '@/oauth';
@@ -16,15 +16,12 @@ import type { LoginInput } from '@bac/contracts2/schemas/auth/login.req';
 import type { MeRes } from '@bac/contracts2/schemas/auth/me.res';
 import type { OauthReq } from '@bac/contracts2/schemas/auth/oauth.req';
 import type { RegisterInput } from '@bac/contracts2/schemas/auth/register.req';
-import { Prisma } from '@bac/db2/prisma';
+import type { Prisma } from '@bac/db2/prisma';
 import { meInclude, MeMapper } from './me.mapper';
 import { passwordService } from './password.service';
 import { sessionService, type SessionAccount } from './session.service';
 
 const sessionAccountSelect = { id: true, role: true, status: true } as const satisfies Prisma.UserSelect;
-
-const isUniqueViolation = (error: unknown) =>
-  error instanceof Prisma.PrismaClientKnownRequestError && error.code === PrismaExceptionCodes.UNIQUE_CONSTRAINT;
 
 class AuthService {
   async register(input: RegisterInput): Promise<AuthTokenRes> {

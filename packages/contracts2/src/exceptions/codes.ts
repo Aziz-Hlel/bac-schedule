@@ -23,6 +23,10 @@ export const ERROR_CODES = {
     NOT_FOUND: 'USER_NOT_FOUND',
     ALREADY_EXISTS: 'USER_ALREADY_EXISTS',
   },
+  SCHOOL: {
+    NOT_FOUND: 'SCHOOL_NOT_FOUND',
+    ALREADY_EXISTS: 'SCHOOL_ALREADY_EXISTS',
+  },
 } as const satisfies Record<string, Record<string, string>>;
 
 export const ALL_ERROR_CODES = Object.values(ERROR_CODES).flatMap((group) => Object.values(group));

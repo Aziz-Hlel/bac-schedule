@@ -1,0 +1,16 @@
+model Teacher{
+  id String @id @default(uuid()) @db.Uuid
+  publicId String @db.VarChar(255)
+  lastName String @db.VarChar(255)
+  firstName String @db.VarChar(255)
+  
+  isTeacher Boolean
+  subject SubjectEnum?
+
+  schoolId String @db.Uuid
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+}
