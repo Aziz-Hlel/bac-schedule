@@ -35,6 +35,9 @@ export const ERROR_CODES = {
     NOT_FOUND: 'CLASSROOM_NOT_FOUND',
     ALREADY_EXISTS: 'CLASSROOM_ALREADY_EXISTS',
   },
+  TEACHER: {
+    NOT_FOUND: 'TEACHER_NOT_FOUND',
+  },
 } as const satisfies Record<string, Record<string, string>>;
 
 export const ALL_ERROR_CODES = Object.values(ERROR_CODES).flatMap((group) => Object.values(group));

@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { schoolResSchema } from './school.res';
+import { schoolSummaryResSchema } from './school-summary.res';
 
-export const listSchoolResSchema = z.array(schoolResSchema).meta({
+export const listSchoolResSchema = z.array(schoolSummaryResSchema).meta({
   id: 'ListSchoolRes',
   description: 'List of schools',
 });

@@ -239,6 +239,90 @@
         ],
         "description": "City enum"
       },
+      "ListClassroomRes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ClassroomSummaryRes"
+        },
+        "description": "List of classrooms"
+      },
+      "ClassroomSummaryRes": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "PagePagination": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalElements": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "number",
+          "size",
+          "offset",
+          "pageSize",
+          "totalElements",
+          "totalPages"
+        ]
+      },
+      "ClassroomRes": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
       "CreateClassroomReq": {
         "type": "object",
         "properties": {
@@ -376,9 +460,32 @@
       "ListSchoolRes": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/SchoolRes"
+          "$ref": "#/components/schemas/SchoolSummaryRes"
         },
         "description": "List of schools"
+      },
+      "CreateSchoolReq": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 255
+          },
+          "publicId": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 50
+          },
+          "city": {
+            "$ref": "#/components/schemas/City"
+          }
+        },
+        "required": [
+          "name",
+          "publicId",
+          "city"
+        ]
       },
       "SchoolRes": {
         "type": "object",
@@ -418,60 +525,6 @@
           "updatedAt"
         ]
       },
-      "PagePagination": {
-        "type": "object",
-        "properties": {
-          "number": {
-            "type": "integer"
-          },
-          "size": {
-            "type": "integer"
-          },
-          "offset": {
-            "type": "integer"
-          },
-          "pageSize": {
-            "type": "integer"
-          },
-          "totalElements": {
-            "type": "integer"
-          },
-          "totalPages": {
-            "type": "integer"
-          }
-        },
-        "required": [
-          "number",
-          "size",
-          "offset",
-          "pageSize",
-          "totalElements",
-          "totalPages"
-        ]
-      },
-      "CreateSchoolReq": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 255
-          },
-          "publicId": {
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 50
-          },
-          "city": {
-            "$ref": "#/components/schemas/City"
-          }
-        },
-        "required": [
-          "name",
-          "publicId",
-          "city"
-        ]
-      },
       "UpdateSchoolReq": {
         "type": "object",
         "properties": {
@@ -493,6 +546,153 @@
           "name",
           "publicId",
           "city"
+        ]
+      },
+      "ListTeacherRes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TeacherSummaryRes"
+        },
+        "description": "List of teachers"
+      },
+      "TeacherSummaryRes": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "firstName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "lastName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Subject"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "firstName",
+          "lastName",
+          "subject"
+        ]
+      },
+      "Subject": {
+        "type": "string",
+        "enum": [
+          "ARABIC",
+          "FRENCH",
+          "ENGLISH",
+          "MATH",
+          "PHYSICS",
+          "BIOLOGY",
+          "TECHNOLOGY",
+          "ALGORITHMS",
+          "COMPUTER_SCIENCE",
+          "HISTORY_GEOGRAPHY",
+          "ECONOMICS",
+          "FINANCE",
+          "PHYLOSOPHY",
+          "SPORT",
+          "SPANISH",
+          "MUSIC",
+          "ITALIAN",
+          "MANDARIN",
+          "GERMAN"
+        ],
+        "description": "Subject enum"
+      },
+      "CreateTeacherReq": {
+        "type": "object",
+        "properties": {
+          "publicId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "firstName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "lastName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "isTeacher": {
+            "type": "boolean"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Subject"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "publicId",
+          "firstName",
+          "lastName",
+          "isTeacher",
+          "subject"
+        ]
+      },
+      "UpdateTeacherReq": {
+        "type": "object",
+        "properties": {
+          "publicId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "firstName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "lastName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "isTeacher": {
+            "type": "boolean"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Subject"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "publicId",
+          "firstName",
+          "lastName",
+          "isTeacher",
+          "subject"
         ]
       }
     },
@@ -757,6 +957,114 @@
       }
     },
     "/api/schools/{schoolId}/classrooms": {
+      "get": {
+        "operationId": "listClassrooms",
+        "summary": "List classrooms",
+        "description": "Get a paginated list of the classrooms of a school. Admins can only do it in their own school, super admins in any. `search` matches the name.",
+        "tags": [
+          "Classrooms"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "schoolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "required": false,
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 50,
+              "default": 10
+            },
+            "required": false,
+            "name": "size",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            },
+            "required": false,
+            "name": "order",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "search",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "createdAt",
+                "updatedAt",
+                "name"
+              ],
+              "default": "createdAt"
+            },
+            "required": false,
+            "name": "sortBy",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ListClassroomRes"
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/PagePagination"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data",
+                    "pagination"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
       "post": {
         "operationId": "createClassroom",
         "summary": "Create classroom",
@@ -816,6 +1124,63 @@
       }
     },
     "/api/schools/{schoolId}/classrooms/{id}": {
+      "get": {
+        "operationId": "getClassroomById",
+        "summary": "Get classroom by ID",
+        "description": "Retrieve a classroom of a school by ID. Admins can only do it in their own school, super admins in any.",
+        "tags": [
+          "Classrooms"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "schoolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ClassroomRes"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
       "put": {
         "operationId": "updateClassroom",
         "summary": "Update classroom",
@@ -857,6 +1222,63 @@
             }
           }
         },
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteClassroom",
+        "summary": "Delete classroom",
+        "description": "Delete a classroom of a school, with its exam sessions. Admins can only do it in their own school, super admins in any.",
+        "tags": [
+          "Classrooms"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "schoolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
         "responses": {
           "2XX": {
             "description": "Success",
@@ -1111,7 +1533,7 @@
                 "updatedAt",
                 "name"
               ],
-              "default": "createdAt"
+              "default": "name"
             },
             "required": false,
             "name": "sortBy",
@@ -1362,6 +1784,243 @@
             "in": "path"
           }
         ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schools/{schoolId}/teachers": {
+      "get": {
+        "operationId": "listTeachers",
+        "summary": "List teachers",
+        "description": "Get a paginated list of the teachers of a school. Admins can only do it in their own school, super admins in any. `search` matches the first name, the last name or the public ID.",
+        "tags": [
+          "Teachers"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "schoolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "required": false,
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 50,
+              "default": 10
+            },
+            "required": false,
+            "name": "size",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            },
+            "required": false,
+            "name": "order",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "search",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "createdAt",
+                "updatedAt",
+                "firstName",
+                "lastName",
+                "subject"
+              ],
+              "default": "createdAt"
+            },
+            "required": false,
+            "name": "sortBy",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ListTeacherRes"
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/PagePagination"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data",
+                    "pagination"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createTeacher",
+        "summary": "Create teacher",
+        "description": "Add a teacher to a school. Admins can only do it in their own school, super admins in any.",
+        "tags": [
+          "Teachers"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "schoolId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTeacherReq"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schools/{schoolId}/teachers/{id}": {
+      "put": {
+        "operationId": "updateTeacher",
+        "summary": "Update teacher",
+        "description": "Update a teacher of a school. Admins can only do it in their own school, super admins in any.",
+        "tags": [
+          "Teachers"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "schoolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTeacherReq"
+              }
+            }
+          }
+        },
         "responses": {
           "2XX": {
             "description": "Success",

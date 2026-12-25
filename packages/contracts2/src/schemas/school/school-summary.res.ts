@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { schoolBaseSchema } from '../../base/school.base-schema';
 
-/** Just enough to show or link to a school, for nesting in other responses. */
+/** Just enough to show or link to a school, for lists and nesting in other responses. */
 export const schoolSummaryResSchema = z
   .object({
     id: schoolBaseSchema.id,

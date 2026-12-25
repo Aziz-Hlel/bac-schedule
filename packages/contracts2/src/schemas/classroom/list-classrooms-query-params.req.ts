@@ -10,7 +10,7 @@ export const listClassroomQueryParamsSchema = z
     sortBy: generateSortByFieldSchema(sortableFields, 'createdAt'),
   })
   .meta({
-    id: 'listClassroomQueryParamsSchema',
+    id: 'ListClassroomQueryParams',
   });
 
 export type ListClassroomQueryParams = z.infer<typeof listClassroomQueryParamsSchema>;

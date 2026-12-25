@@ -4,7 +4,7 @@
 
 
 ## TODO next :
-    - implement the crud without listAll requests for teachers, subjects and classrooms,for the Crud reevaluate like mentioned in the tehnical section
+    - add exam schema,crud,and seed for it with dates n shit then you after normalment exam session
 
 
 
@@ -13,5 +13,4 @@
 
 
 ## TODO Technical :
-    - re evaluate the request query param pattern in the current file "get-schools-query-params.req" so that you can move forwards with other listAll requests, see if the frontend would still need all of those filters, pagination etc, see what sanabor is using currently
 

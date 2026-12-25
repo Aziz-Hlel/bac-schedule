@@ -1,5 +1,5 @@
 import prisma from '@/db';
-import { adminSeedData } from '../data/admin-seed.data';
+import { adminSeedData } from '../data/shared/admin-seed.data';
 
 class AdminSeedService {
   seed = async () => {

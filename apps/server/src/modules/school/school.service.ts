@@ -6,16 +6,18 @@ import { PageMapper } from '@/mapper/page.mapper';
 import type { Principal } from '@/types/api/authRequest';
 import { ERROR_CODES } from '@bac/contracts2/exceptions/codes';
 import type { CreateSchoolReq } from '@bac/contracts2/schemas/school/create-school.req';
-import type { SchoolQueryParamsTypes } from '@bac/contracts2/schemas/school/get-schools-query-params.req';
+import type { ListSchoolQueryParams } from '@bac/contracts2/schemas/school/list-schools-query-params.req';
+import type { SchoolSummaryRes } from '@bac/contracts2/schemas/school/school-summary.res';
 import type { SchoolRes } from '@bac/contracts2/schemas/school/school.res';
 import type { UpdateSchoolReq } from '@bac/contracts2/schemas/school/update-school.req';
 import type { Page } from '@bac/contracts2/types/Page';
 import type { Prisma } from '@bac/db2/prisma';
 import { schoolAccessService } from './school-access.service';
 import { SchoolMapper } from './school.mapper';
+import { schoolSummarySelect } from './school.select';
 
 class SchoolService {
-  listAll = async (query: SchoolQueryParamsTypes['Query']): Promise<Page<SchoolRes>> => {
+  list = async (query: ListSchoolQueryParams): Promise<Page<SchoolSummaryRes>> => {
     const where: Prisma.SchoolWhereInput = {};
 
     if (query.search) {
@@ -30,6 +32,7 @@ class SchoolService {
         orderBy: [{ [query.sortBy]: query.order }, { id: query.order }],
         skip: (query.page - 1) * query.size,
         take: query.size,
+        select: schoolSummarySelect,
       }),
       prisma.school.count({ where }),
     ]);
@@ -37,7 +40,7 @@ class SchoolService {
     return PageMapper.toPageRes({
       query,
       totalElements,
-      data: schools.map(SchoolMapper.toRes),
+      data: schools.map(SchoolMapper.toSummaryRes),
     });
   };
 

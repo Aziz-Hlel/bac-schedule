@@ -21,7 +21,8 @@ class SchoolAccessService {
       });
     }
 
-    if (!schoolPolicy[action](user, school)) {
+    const policy = schoolPolicy[action];
+    if (!policy(user, school)) {
       throw new ForbiddenException('You can only access your own school');
     }
   };

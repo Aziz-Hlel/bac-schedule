@@ -9,4 +9,5 @@ export const API_TAGS = {
   HEALTH: 'Health',
   PROFILES: 'Profiles',
   SCHOOLS: 'Schools',
+  TEACHERS: 'Teachers',
 } as const;

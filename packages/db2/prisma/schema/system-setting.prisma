@@ -2,10 +2,10 @@ model SystemSetting {
   id     Int     @id @default(1)
   isOnly Boolean @unique @default(true)
 
-  principalStartDate DateTime? @db.Date
-  principalEndDate   DateTime? @db.Date
-  retakeStartDate    DateTime? @db.Date
-  retakeEndDate      DateTime? @db.Date
+  principalStartDate DateTime @db.Date
+  principalEndDate   DateTime @db.Date
+  retakeStartDate    DateTime @db.Date
+  retakeEndDate      DateTime @db.Date
 
   updatedAt DateTime @updatedAt
 }

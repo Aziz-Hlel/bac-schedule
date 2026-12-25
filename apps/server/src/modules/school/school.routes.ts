@@ -2,7 +2,7 @@ import { CustomRouter } from '@/openapi/customRouter';
 import { API_TAGS } from '@bac/contracts2/constants/api-tags';
 import { createSchoolReqSchema } from '@bac/contracts2/schemas/school/create-school.req';
 import { schoolIdParamSchema } from '@bac/contracts2/schemas/school/get-school-params.req';
-import { schoolQueryParams } from '@bac/contracts2/schemas/school/get-schools-query-params.req';
+import { listSchoolQueryParamsSchema } from '@bac/contracts2/schemas/school/list-schools-query-params.req';
 import { listSchoolResSchema } from '@bac/contracts2/schemas/school/list-school.res';
 import { schoolResSchema } from '@bac/contracts2/schemas/school/school.res';
 import { updateSchoolReqSchema } from '@bac/contracts2/schemas/school/update-school.req';
@@ -26,13 +26,13 @@ router
     auth: true,
     userRoles: [UserRole.SUPER_ADMIN],
     validate: {
-      query: schoolQueryParams.schema,
+      query: listSchoolQueryParamsSchema,
     },
     responseType: 'paginated',
     response: listSchoolResSchema,
 
     controller: async (req, res) => {
-      const { data, pagination } = await schoolService.listAll(req.query);
+      const { data, pagination } = await schoolService.list(req.query);
 
       res.json({
         message: 'Schools fetched successfully',
