@@ -6,7 +6,7 @@ export const userResSchema = z
     id: userBaseSchema.id,
     email: userBaseSchema.email,
     role: userBaseSchema.role,
-    username: userBaseSchema.username,
+    suggestedUsername: userBaseSchema.suggestedUsername,
     isEmailVerified: userBaseSchema.isEmailVerified,
     status: userBaseSchema.status,
     createdAt: userBaseSchema.createdAt,

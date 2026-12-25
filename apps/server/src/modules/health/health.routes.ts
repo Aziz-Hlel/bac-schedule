@@ -1,19 +1,17 @@
-import { route } from '@/openapi/routeBuilder';
+import { CustomRouter } from '@/openapi/customRouter';
 import { API_TAGS } from '@bac/contracts2/constants/api-tags';
 import { healthResSchema } from '@bac/contracts2/schemas/health/health.res';
-import express from 'express';
 
-const healthRouter = express.Router();
+const router = new CustomRouter('/health');
 
 // GET /api/health
-route()
-  .router(healthRouter)
-  .method('get')
-  .path('/')
-  .openapiPath('/api/health')
-  .operationId('getHealth')
-  .summary('Health check')
-  .tags(API_TAGS.HEALTH)
+router
+  .get('/')
+  .openapi({
+    operationId: 'getHealth',
+    summary: 'Health check',
+    tags: [API_TAGS.HEALTH],
+  })
   .define({
     auth: false,
     userRoles: [],
@@ -28,4 +26,5 @@ route()
     },
   });
 
+const healthRouter = router.getRouter();
 export default healthRouter;

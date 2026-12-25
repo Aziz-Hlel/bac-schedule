@@ -1,4 +1,4 @@
-import { route } from '@/openapi/routeBuilder';
+import { CustomRouter } from '@/openapi/customRouter';
 import { API_TAGS } from '@bac/contracts2/constants/api-tags';
 import { authSessionResSchema } from '@bac/contracts2/schemas/auth/auth-session.res';
 import { loginSchema } from '@bac/contracts2/schemas/auth/login.req';
@@ -6,26 +6,23 @@ import { logoutQuerySchema } from '@bac/contracts2/schemas/auth/logout.req';
 import { meResSchema } from '@bac/contracts2/schemas/auth/me.res';
 import { oauthReqSchema } from '@bac/contracts2/schemas/auth/oauth.req';
 import { registerSchema } from '@bac/contracts2/schemas/auth/register.req';
-import express from 'express';
 import z from 'zod';
 import { authConfig } from './auth.config';
 import { authService } from './auth.service';
 import { isMobileClient, readRefreshToken, sendTokens } from './auth.utils';
 
-const authRouter = express.Router();
+const router = new CustomRouter('/auth');
 
 // POST /api/auth/register
-route()
-  .router(authRouter)
-  .method('post')
-  .path('/register')
-  .openapiPath('/api/auth/register')
-  .operationId('register')
-  .summary('Register')
-  .description(
-    'Create an account and log in. Web clients get the refresh token in an httpOnly cookie, mobile clients (`X-Client: mobile`) get it in the body.',
-  )
-  .tags(API_TAGS.AUTH)
+router
+  .post('/register')
+  .openapi({
+    operationId: 'register',
+    summary: 'Register',
+    description:
+      'Create an account and log in. Web clients get the refresh token in an httpOnly cookie, mobile clients (`X-Client: mobile`) get it in the body.',
+    tags: [API_TAGS.AUTH],
+  })
   .define({
     auth: false,
     userRoles: [],
@@ -46,17 +43,15 @@ route()
   });
 
 // POST /api/auth/login
-route()
-  .router(authRouter)
-  .method('post')
-  .path('/login')
-  .openapiPath('/api/auth/login')
-  .operationId('login')
-  .summary('Login')
-  .description(
-    'Log in with email and password. Web clients get the refresh token in an httpOnly cookie, mobile clients (`X-Client: mobile`) get it in the body.',
-  )
-  .tags(API_TAGS.AUTH)
+router
+  .post('/login')
+  .openapi({
+    operationId: 'login',
+    summary: 'Login',
+    description:
+      'Log in with email and password. Web clients get the refresh token in an httpOnly cookie, mobile clients (`X-Client: mobile`) get it in the body.',
+    tags: [API_TAGS.AUTH],
+  })
   .define({
     auth: false,
     userRoles: [],
@@ -77,17 +72,15 @@ route()
   });
 
 // POST /api/auth/oauth
-route()
-  .router(authRouter)
-  .method('post')
-  .path('/oauth')
-  .openapiPath('/api/auth/oauth')
-  .operationId('oauthLogin')
-  .summary('Login with OAuth')
-  .description(
-    'Log in (or sign up) with a Firebase ID token from Google. Web clients get the refresh token in an httpOnly cookie, mobile clients (`X-Client: mobile`) get it in the body.',
-  )
-  .tags(API_TAGS.AUTH)
+router
+  .post('/oauth')
+  .openapi({
+    operationId: 'oauthLogin',
+    summary: 'Login with OAuth',
+    description:
+      'Log in (or sign up) with a Firebase ID token from Google. Web clients get the refresh token in an httpOnly cookie, mobile clients (`X-Client: mobile`) get it in the body.',
+    tags: [API_TAGS.AUTH],
+  })
   .define({
     auth: false,
     userRoles: [],
@@ -108,17 +101,15 @@ route()
   });
 
 // POST /api/auth/refresh
-route()
-  .router(authRouter)
-  .method('post')
-  .path('/refresh')
-  .openapiPath('/api/auth/refresh')
-  .operationId('refreshTokens')
-  .summary('Refresh tokens')
-  .description(
-    'Rotate the refresh token and get a new access token. Web clients send the refresh token in the cookie, mobile clients (`X-Client: mobile`) send `{ refreshToken }` in the body.',
-  )
-  .tags(API_TAGS.AUTH)
+router
+  .post('/refresh')
+  .openapi({
+    operationId: 'refreshTokens',
+    summary: 'Refresh tokens',
+    description:
+      'Rotate the refresh token and get a new access token. Web clients send the refresh token in the cookie, mobile clients (`X-Client: mobile`) send `{ refreshToken }` in the body.',
+    tags: [API_TAGS.AUTH],
+  })
   .define({
     auth: false,
     userRoles: [],
@@ -139,17 +130,15 @@ route()
   });
 
 // POST /api/auth/logout
-route()
-  .router(authRouter)
-  .method('post')
-  .path('/logout')
-  .openapiPath('/api/auth/logout')
-  .operationId('logout')
-  .summary('Logout')
-  .description(
-    "Revoke the current refresh token, or all of the user's sessions with `?allDevices=true`. Mobile clients (`X-Client: mobile`) send `{ refreshToken }` in the body.",
-  )
-  .tags(API_TAGS.AUTH)
+router
+  .post('/logout')
+  .openapi({
+    operationId: 'logout',
+    summary: 'Logout',
+    description:
+      "Revoke the current refresh token, or all of the user's sessions with `?allDevices=true`. Mobile clients (`X-Client: mobile`) send `{ refreshToken }` in the body.",
+    tags: [API_TAGS.AUTH],
+  })
   .define({
     auth: true,
     userRoles: [],
@@ -177,15 +166,15 @@ route()
   });
 
 // GET /api/auth/me
-route()
-  .router(authRouter)
-  .method('get')
-  .path('/me')
-  .openapiPath('/api/auth/me')
-  .operationId('getMe')
-  .summary('Get current authenticated user')
-  .description('Returns the user and their profile. `profile` is null until it is created.')
-  .tags(API_TAGS.AUTH)
+router
+  .get('/me')
+  .openapi({
+    operationId: 'getMe',
+    summary: 'Get current authenticated user',
+    description:
+      'Returns the user with a summary of their profile and of the school they own. `profile` and `school` are null until they are created.',
+    tags: [API_TAGS.AUTH],
+  })
   .define({
     auth: true,
     userRoles: [],
@@ -202,4 +191,5 @@ route()
     },
   });
 
+const authRouter = router.getRouter();
 export default authRouter;

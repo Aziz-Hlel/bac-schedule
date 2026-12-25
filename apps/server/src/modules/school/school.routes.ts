@@ -1,4 +1,4 @@
-import { route } from '@/openapi/routeBuilder';
+import { CustomRouter } from '@/openapi/customRouter';
 import { API_TAGS } from '@bac/contracts2/constants/api-tags';
 import { createSchoolReqSchema } from '@bac/contracts2/schemas/school/create-school.req';
 import { schoolIdParamSchema } from '@bac/contracts2/schemas/school/get-school-params.req';
@@ -8,22 +8,20 @@ import { schoolResSchema } from '@bac/contracts2/schemas/school/school.res';
 import { updateSchoolReqSchema } from '@bac/contracts2/schemas/school/update-school.req';
 import allAdminRoles from '@bac/contracts2/utils/roles/all-admin-roles';
 import { UserRole } from '@bac/db2/prisma';
-import express from 'express';
 import z from 'zod';
 import { schoolService } from './school.service';
 
-const schoolRouter = express.Router();
+const router = new CustomRouter('/schools');
 
 // GET /api/schools
-route()
-  .router(schoolRouter)
-  .method('get')
-  .path('/')
-  .openapiPath('/api/schools')
-  .operationId('listSchools')
-  .summary('List schools')
-  .description('Super admin only: get a paginated list of schools. `search` matches the name or the public ID.')
-  .tags(API_TAGS.SCHOOLS)
+router
+  .get('/')
+  .openapi({
+    operationId: 'listSchools',
+    summary: 'List schools',
+    description: 'Super admin only: get a paginated list of schools. `search` matches the name or the public ID.',
+    tags: [API_TAGS.SCHOOLS],
+  })
   .define({
     auth: true,
     userRoles: [UserRole.SUPER_ADMIN],
@@ -45,15 +43,14 @@ route()
   });
 
 // POST /api/schools
-route()
-  .router(schoolRouter)
-  .method('post')
-  .path('/')
-  .openapiPath('/api/schools')
-  .operationId('createSchool')
-  .summary('Create school')
-  .description('Create the school of the current user. Fails if they already have one.')
-  .tags(API_TAGS.SCHOOLS)
+router
+  .post('/')
+  .openapi({
+    operationId: 'createSchool',
+    summary: 'Create school',
+    description: 'Create the school of the current user. Fails if they already have one.',
+    tags: [API_TAGS.SCHOOLS],
+  })
   .define({
     auth: true,
     userRoles: [UserRole.ADMIN],
@@ -73,15 +70,14 @@ route()
   });
 
 // GET /api/schools/me
-route()
-  .router(schoolRouter)
-  .method('get')
-  .path('/me')
-  .openapiPath('/api/schools/me')
-  .operationId('getMySchool')
-  .summary('Get my school')
-  .description('Retrieve the school owned by the current user. Returns 404 if they have not created one yet.')
-  .tags(API_TAGS.SCHOOLS)
+router
+  .get('/me')
+  .openapi({
+    operationId: 'getMySchool',
+    summary: 'Get my school',
+    description: 'Retrieve the school owned by the current user. Returns 404 if they have not created one yet.',
+    tags: [API_TAGS.SCHOOLS],
+  })
   .define({
     auth: true,
     userRoles: [],
@@ -99,15 +95,14 @@ route()
   });
 
 // GET /api/schools/:id
-route()
-  .router(schoolRouter)
-  .method('get')
-  .path('/:id')
-  .openapiPath('/api/schools/{id}')
-  .operationId('getSchoolById')
-  .summary('Get school by ID')
-  .description('Retrieve a school by ID. Admins can only access their own school, super admins can access any.')
-  .tags(API_TAGS.SCHOOLS)
+router
+  .get('/:id')
+  .openapi({
+    operationId: 'getSchoolById',
+    summary: 'Get school by ID',
+    description: 'Retrieve a school by ID. Admins can only access their own school, super admins can access any.',
+    tags: [API_TAGS.SCHOOLS],
+  })
   .define({
     auth: true,
     userRoles: [],
@@ -127,15 +122,14 @@ route()
   });
 
 // PUT /api/schools/:id
-route()
-  .router(schoolRouter)
-  .method('put')
-  .path('/:id')
-  .openapiPath('/api/schools/{id}')
-  .operationId('updateSchool')
-  .summary('Update school')
-  .description('Update a school by ID. Admins can only update their own school, super admins can update any.')
-  .tags(API_TAGS.SCHOOLS)
+router
+  .put('/:id')
+  .openapi({
+    operationId: 'updateSchool',
+    summary: 'Update school',
+    description: 'Update a school by ID. Admins can only update their own school, super admins can update any.',
+    tags: [API_TAGS.SCHOOLS],
+  })
   .define({
     auth: true,
     userRoles: allAdminRoles,
@@ -156,17 +150,15 @@ route()
   });
 
 // DELETE /api/schools/:id
-route()
-  .router(schoolRouter)
-  .method('delete')
-  .path('/:id')
-  .openapiPath('/api/schools/{id}')
-  .operationId('deleteSchool')
-  .summary('Delete school')
-  .description(
-    'Super admin only: delete a school by ID, with its classrooms, exam sessions and teachers. The owner account is kept.',
-  )
-  .tags(API_TAGS.SCHOOLS)
+router
+  .delete('/:id')
+  .openapi({
+    operationId: 'deleteSchool',
+    summary: 'Delete school',
+    description:
+      'Super admin only: delete a school by ID, with its classrooms, exam sessions and teachers. The owner account is kept.',
+    tags: [API_TAGS.SCHOOLS],
+  })
   .define({
     auth: true,
     userRoles: [UserRole.SUPER_ADMIN],
@@ -185,4 +177,5 @@ route()
     },
   });
 
+const schoolRouter = router.getRouter();
 export default schoolRouter;

@@ -21,20 +21,21 @@ enum UserStatus {
 }
 
 model User {
-  id              String     @id @default(uuid()) @db.Uuid
-  email           String     @unique @db.VarChar(255)
-  password        String?    @db.VarChar(255)
-  role            UserRole   @default(USER)
-  authId          String?    @db.VarChar(255)
-  username        String?    @db.VarChar(255)
-  isEmailVerified Boolean    @default(false)
-  status          UserStatus @default(ACTIVE)
-  lastActiveAt    DateTime?
+  id                String     @id @default(uuid()) @db.Uuid
+  email             String     @unique @db.VarChar(255)
+  password          String?    @db.VarChar(255)
+  role              UserRole   @default(USER)
+  authId            String?    @db.VarChar(255)
+  /// Name from the OAuth provider, only used to prefill the profile form. The real one is Profile.username.
+  suggestedUsername String?    @db.VarChar(255)
+  isEmailVerified   Boolean    @default(false)
+  status            UserStatus @default(ACTIVE)
+  lastActiveAt      DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  profile Profile?
+  profile     Profile?
   ownedSchool School?
 
   @@unique([authId])

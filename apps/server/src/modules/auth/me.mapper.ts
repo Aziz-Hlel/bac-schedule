@@ -1,17 +1,13 @@
 import type { MeRes } from '@bac/contracts2/schemas/auth/me.res';
-import type { Prisma } from '@bac/db2/prisma';
 import { ProfileMapper } from '../profile/profile.mapper';
+import { SchoolMapper } from '../school/school.mapper';
 import { UserMapper } from '../users/user.mapper';
-
-export const meInclude = {
-  profile: true,
-} as const satisfies Prisma.UserInclude;
-
-type MeUser = Prisma.UserGetPayload<{ include: typeof meInclude }>;
+import type { MeRow } from './me.select';
 
 export class MeMapper {
-  static toRes = (user: MeUser): MeRes => ({
-    user: UserMapper.toRes(user),
-    profile: user.profile ? ProfileMapper.toRes(user.profile) : null,
+  static toRes = (user: MeRow): MeRes => ({
+    user: UserMapper.toSummaryRes(user),
+    profile: user.profile ? ProfileMapper.toSummaryRes(user.profile) : null,
+    school: user.ownedSchool ? SchoolMapper.toSummaryRes(user.ownedSchool) : null,
   });
 }

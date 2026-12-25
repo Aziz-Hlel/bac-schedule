@@ -1,7 +1,7 @@
 import prisma from '@/db';
 import { isUniqueViolation } from '@/db/errors/helper';
 import { escapeLike } from '@/db/escapeLike';
-import { ConflictException, ForbiddenException, NotFoundException } from '@/exceptions';
+import { ConflictException, NotFoundException } from '@/exceptions';
 import { PageMapper } from '@/mapper/page.mapper';
 import type { Principal } from '@/types/api/authRequest';
 import { ERROR_CODES } from '@bac/contracts2/exceptions/codes';
@@ -11,8 +11,8 @@ import type { SchoolRes } from '@bac/contracts2/schemas/school/school.res';
 import type { UpdateSchoolReq } from '@bac/contracts2/schemas/school/update-school.req';
 import type { Page } from '@bac/contracts2/types/Page';
 import type { Prisma } from '@bac/db2/prisma';
+import { schoolAccessService } from './school-access.service';
 import { SchoolMapper } from './school.mapper';
-import { schoolPolicy } from './school.policy';
 
 class SchoolService {
   listAll = async (query: SchoolQueryParamsTypes['Query']): Promise<Page<SchoolRes>> => {
@@ -76,38 +76,17 @@ class SchoolService {
   };
 
   getById = async (id: string, user: Principal): Promise<SchoolRes> => {
-    const school = await prisma.school.findUnique({
+    await schoolAccessService.assertCan('canRead', user, id);
+
+    const school = await prisma.school.findUniqueOrThrow({
       where: { id },
     });
-
-    if (!school) {
-      throw new NotFoundException(`School with id ${id} not found`, {
-        code: ERROR_CODES.SCHOOL.NOT_FOUND,
-      });
-    }
-
-    if (!schoolPolicy.canRead(user, school)) {
-      throw new ForbiddenException('You can only access your own school');
-    }
 
     return SchoolMapper.toRes(school);
   };
 
   update = async (id: string, user: Principal, data: UpdateSchoolReq) => {
-    const school = await prisma.school.findUnique({
-      where: { id },
-      select: { ownerId: true },
-    });
-
-    if (!school) {
-      throw new NotFoundException(`School with id ${id} not found`, {
-        code: ERROR_CODES.SCHOOL.NOT_FOUND,
-      });
-    }
-
-    if (!schoolPolicy.canUpdate(user, school)) {
-      throw new ForbiddenException('You can only update your own school');
-    }
+    await schoolAccessService.assertCan('canUpdate', user, id);
 
     await prisma.school.update({
       where: { id },

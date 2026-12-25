@@ -7,8 +7,13 @@ type SchoolAccess = Pick<School, 'ownerId'>;
 const isOwnerOrSuperAdmin = (user: Principal, school: SchoolAccess) =>
   user.role === UserRole.SUPER_ADMIN || school.ownerId === user.id;
 
-/** Who can do what on a given school. Role-only checks stay in the route's `userRoles`. */
+/**
+ * Who can do what on a given school. Role-only checks stay in the route's `userRoles`.
+ * Don't call it directly, `schoolAccessService.assertCan` loads the school and throws the right error.
+ */
 export const schoolPolicy = {
   canRead: isOwnerOrSuperAdmin,
   canUpdate: isOwnerOrSuperAdmin,
 };
+
+export type SchoolAction = keyof typeof schoolPolicy;

@@ -27,7 +27,7 @@ export const userBaseSchema = {
 
   role: userRoleSchema,
   authId: zodNullableString('Auth ID'),
-  username: zodNullableString('Username', { min: 1 }),
+  suggestedUsername: zodNullableString('Suggested username', { min: 1 }),
   isEmailVerified: z.boolean(),
   status: userStatusSchema,
   lastActiveAt: z.iso.datetime().nullable(),

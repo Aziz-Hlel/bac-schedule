@@ -101,12 +101,22 @@
         "type": "object",
         "properties": {
           "user": {
-            "$ref": "#/components/schemas/UserRes"
+            "$ref": "#/components/schemas/UserSummaryRes"
           },
           "profile": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ProfileRes"
+                "$ref": "#/components/schemas/ProfileSummaryRes"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "school": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SchoolSummaryRes"
               },
               {
                 "type": "null"
@@ -116,11 +126,12 @@
         },
         "required": [
           "user",
-          "profile"
+          "profile",
+          "school"
         ],
-        "description": "Current authenticated user with profile"
+        "description": "Current authenticated user with profile and school"
       },
-      "UserRes": {
+      "UserSummaryRes": {
         "type": "object",
         "properties": {
           "id": {
@@ -135,36 +146,18 @@
           "role": {
             "$ref": "#/components/schemas/UserRole"
           },
-          "username": {
+          "suggestedUsername": {
             "type": [
               "string",
               "null"
             ]
-          },
-          "isEmailVerified": {
-            "type": "boolean"
-          },
-          "status": {
-            "$ref": "#/components/schemas/UserStatus"
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updatedAt": {
-            "type": "string",
-            "format": "date-time"
           }
         },
         "required": [
           "id",
           "email",
           "role",
-          "username",
-          "isEmailVerified",
-          "status",
-          "createdAt",
-          "updatedAt"
+          "suggestedUsername"
         ]
       },
       "UserRole": {
@@ -176,13 +169,113 @@
         ],
         "description": "UserRole enum"
       },
-      "UserStatus": {
+      "ProfileSummaryRes": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "username": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "required": [
+          "id",
+          "username"
+        ]
+      },
+      "SchoolSummaryRes": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 255
+          },
+          "city": {
+            "$ref": "#/components/schemas/City"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "city"
+        ]
+      },
+      "City": {
         "type": "string",
         "enum": [
-          "ACTIVE",
-          "INACTIVE"
+          "SOUSSE",
+          "TUNIS",
+          "SFAX",
+          "BIZERTE",
+          "KAIROUAN",
+          "GABES",
+          "MONASTIR",
+          "NABEUL",
+          "BEJA",
+          "JENDOUBA",
+          "KEF",
+          "SILIANA",
+          "KASSERINE",
+          "TOZEUR",
+          "GAFSA",
+          "MEDENINE",
+          "TATAOUINE",
+          "ZAGHOUAN",
+          "MANOUBA",
+          "ARIANA",
+          "BEN_AROUS",
+          "MAHDIA",
+          "SIDI_BOUZID",
+          "KEBILI"
         ],
-        "description": "UserStatus enum"
+        "description": "City enum"
+      },
+      "CreateClassroomReq": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "UpdateClassroomReq": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "HealthRes": {
+        "type": "object",
+        "properties": {
+          "uptime": {
+            "type": "number",
+            "description": "Seconds since the server started"
+          }
+        },
+        "required": [
+          "uptime"
+        ]
       },
       "ProfileRes": {
         "type": "object",
@@ -226,16 +319,58 @@
           "updatedAt"
         ]
       },
-      "HealthRes": {
+      "CreateProfileReq": {
         "type": "object",
         "properties": {
-          "uptime": {
-            "type": "number",
-            "description": "Seconds since the server started"
+          "username": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "occupation": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
-          "uptime"
+          "username",
+          "phone",
+          "occupation"
+        ]
+      },
+      "UpdateProfileReq": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "occupation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "username",
+          "phone",
+          "occupation"
         ]
       },
       "ListSchoolRes": {
@@ -282,36 +417,6 @@
           "createdAt",
           "updatedAt"
         ]
-      },
-      "City": {
-        "type": "string",
-        "enum": [
-          "SOUSSE",
-          "TUNIS",
-          "SFAX",
-          "BIZERTE",
-          "KAIROUAN",
-          "GABES",
-          "MONASTIR",
-          "NABEUL",
-          "BEJA",
-          "JENDOUBA",
-          "KEF",
-          "SILIANA",
-          "KASSERINE",
-          "TOZEUR",
-          "GAFSA",
-          "MEDENINE",
-          "TATAOUINE",
-          "ZAGHOUAN",
-          "MANOUBA",
-          "ARIANA",
-          "BEN_AROUS",
-          "MAHDIA",
-          "SIDI_BOUZID",
-          "KEBILI"
-        ],
-        "description": "City enum"
       },
       "PagePagination": {
         "type": "object",
@@ -616,7 +721,7 @@
       "get": {
         "operationId": "getMe",
         "summary": "Get current authenticated user",
-        "description": "Returns the user and their profile. `profile` is null until it is created.",
+        "description": "Returns the user with a summary of their profile and of the school they own. `profile` and `school` are null until they are created.",
         "tags": [
           "Auth"
         ],
@@ -651,6 +756,133 @@
         }
       }
     },
+    "/api/schools/{schoolId}/classrooms": {
+      "post": {
+        "operationId": "createClassroom",
+        "summary": "Create classroom",
+        "description": "Add a classroom to a school. Admins can only do it in their own school, super admins in any. Fails if the school already has a classroom with this name.",
+        "tags": [
+          "Classrooms"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "schoolId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateClassroomReq"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schools/{schoolId}/classrooms/{id}": {
+      "put": {
+        "operationId": "updateClassroom",
+        "summary": "Update classroom",
+        "description": "Update a classroom of a school. Admins can only do it in their own school, super admins in any. Fails if the school already has another classroom with this name.",
+        "tags": [
+          "Classrooms"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "schoolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateClassroomReq"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/health": {
       "get": {
         "operationId": "getHealth",
@@ -671,6 +903,137 @@
                     },
                     "data": {
                       "$ref": "#/components/schemas/HealthRes"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/profiles/me": {
+      "get": {
+        "operationId": "getMyProfile",
+        "summary": "Get my profile",
+        "description": "Retrieve the profile of the current user. Returns 404 if they have not created one yet.",
+        "tags": [
+          "Profiles"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ProfileRes"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createMyProfile",
+        "summary": "Create my profile",
+        "description": "Create the profile of the current user. Fails if they already have one.",
+        "tags": [
+          "Profiles"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProfileReq"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ProfileRes"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateMyProfile",
+        "summary": "Update my profile",
+        "description": "Update the profile of the current user. Returns 404 if they have not created one yet.",
+        "tags": [
+          "Profiles"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProfileReq"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ProfileRes"
                     }
                   },
                   "required": [

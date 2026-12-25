@@ -4,14 +4,14 @@ export const adminSeedData = [
   {
     email: 'm.aziz.hlel@gmail.com',
     role: UserRole.SUPER_ADMIN,
-    username: 'Tigana',
+    suggestedUsername: 'Tigana',
     isEmailVerified: true,
     profile: { create: { username: 'Tigana' } },
   },
   {
     email: 'tigana137@gmail.com',
     role: UserRole.ADMIN,
-    username: 'Tigana',
+    suggestedUsername: 'Tigana',
     isEmailVerified: true,
     profile: { create: { username: 'Tigana' } },
   },

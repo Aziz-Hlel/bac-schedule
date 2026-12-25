@@ -4,6 +4,10 @@
  * It verifies credentials, then hands off to the session module to start / end sessions.
  * It never signs JWTs or touches the token store. If you find yourself importing
  * jwt.service or token-store.service here, that logic probably belongs in session.service.
+ *
+ * `getMe` is the one exception to "credentials": it returns what the app needs right after login (user,
+ * profile, school). It only reads, through the selects and mappers of those modules. If it ever needs
+ * rules of its own, move it to a `me` module.
  */
 import prisma from '@/db';
 import { isUniqueViolation } from '@/db/errors/helper';
@@ -17,7 +21,8 @@ import type { MeRes } from '@bac/contracts2/schemas/auth/me.res';
 import type { OauthReq } from '@bac/contracts2/schemas/auth/oauth.req';
 import type { RegisterInput } from '@bac/contracts2/schemas/auth/register.req';
 import type { Prisma } from '@bac/db2/prisma';
-import { meInclude, MeMapper } from './me.mapper';
+import { MeMapper } from './me.mapper';
+import { meSelect } from './me.select';
 import { passwordService } from './password.service';
 import { sessionService, type SessionAccount } from './session.service';
 
@@ -100,7 +105,7 @@ class AuthService {
   async getMe(userId: string): Promise<MeRes> {
     const user = await prisma.user.findUnique({
       where: { id: userId },
-      include: meInclude,
+      select: meSelect,
     });
 
     // Valid token but the account is gone, so treat it as unauthenticated.
@@ -123,7 +128,7 @@ class AuthService {
 
     const userWithEmail = await prisma.user.findUnique({
       where: { email },
-      select: { id: true, authId: true, username: true },
+      select: { id: true, authId: true, suggestedUsername: true },
     });
 
     if (userWithEmail) {
@@ -138,7 +143,7 @@ class AuthService {
         where: { id: userWithEmail.id },
         data: {
           authId,
-          username: userWithEmail.username ?? username,
+          suggestedUsername: userWithEmail.suggestedUsername ?? username,
           // Only ever upgrade it: an unverified token must not undo a previous verification.
           ...(isEmailVerified && { isEmailVerified: true }),
         },
@@ -148,7 +153,7 @@ class AuthService {
 
     try {
       return await prisma.user.create({
-        data: { email, authId, isEmailVerified, username },
+        data: { email, authId, isEmailVerified, suggestedUsername: username },
         select: sessionAccountSelect,
       });
     } catch (error) {
