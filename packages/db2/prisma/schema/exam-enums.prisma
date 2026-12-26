@@ -1,34 +1,44 @@
 enum SubjectEnum {
 
   // LANGUAGES
-  ARABIC
-  FRENCH
-  ENGLISH
+  ARABIC // العربية
+  FRENCH // الفرنسية
+  ENGLISH // الأنقليزية
 
   // SCIENCE
-  MATH
-  PHYSICS
-  BIOLOGY
-  TECHNOLOGY
-  ALGORITHMS
-  COMPUTER_SCIENCE
+  MATH // الرياضيات
+  PHYSICS // العلوم الفيزيائية
+  BIOLOGY // علوم الحياة والأرض (العلوم البيولوجية for SPORT)
+  TECHNOLOGY // التكنولوجيا
+  ALGORITHMS // الخوارزميات والبرمجة
+  COMPUTER_SCIENCE // الإعلامية (أنظمة وتكنولوجيات المعلوماتية for COMPUTER_SCIENCE)
 
 
   // HUMANITIES
-  HISTORY_GEOGRAPHY
-  ECONOMICS
-  FINANCE
-  PHYLOSOPHY
+  HISTORY_GEOGRAPHY // التاريخ والجغرافيا
+  HISTORY // التاريخ
+  GEOGRAPHY // الجغرافيا
+  ISLAMIC_THOUGHT // التفكير الإسلامي
+  ECONOMICS // الاقتصاد
+  FINANCE // التصرف
+  PHILOSOPHY // الفلسفة
 
   // SPORT
-  SPORT
+  SPORT // الاختصاص الرياضي
 
-  // ELECTIVE
-  SPANISH
-  MUSIC
-  ITALIAN
-  MANDARIN
-  GERMAN
+  // ELECTIVE: third foreign language (اللغة الأجنبية الثالثة)
+  SPANISH // الإسبانية
+  ITALIAN // الإيطالية
+  MANDARIN // الصينية
+  GERMAN // الألمانية
+  RUSSIAN // الروسية
+  TURKISH // التركية
+  PORTUGUESE // البرتغالية
+
+  // ELECTIVE: art subjects (المواد الفنية)
+  MUSIC // التربية الموسيقية
+  VISUAL_ARTS // التربية التشكيلية
+  THEATER // التربية المسرحية
 }
 
 enum ElectiveSubjetEnum {
@@ -48,6 +58,7 @@ enum MajorEnum {
   TECHNIQUE
   ECO
   SPORT
+  ELECTIVE
 }
 
 enum TermEnum {

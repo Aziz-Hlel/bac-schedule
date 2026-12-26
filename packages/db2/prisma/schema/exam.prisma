@@ -1,10 +1,9 @@
 
 model Exam {
     id String @id @default(uuid()) @db.Uuid
-    major MajorEnum?
+    major MajorEnum
     subject SubjectEnum 
     term TermEnum
-    isElective Boolean @default(false)
 
     date DateTime @db.Date
     startTime DateTime @db.Time
@@ -13,7 +12,7 @@ model Exam {
     
     examSessions ExamSession[]
 
-    @@index([term,subject,isElective])
+    @@unique([major, term, subject])
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
@@ -29,11 +28,36 @@ model ExamSession {
   examId String @db.Uuid
   exam Exam @relation(fields: [examId], references: [id],onDelete: Cascade)
 
-//   teacherExamSession TeacherExamSession?
-//   teacherExamSession2 TeacherExamSession2[]
+  supervisions ExamSupervision[]
 
   @@unique([classroomId, examId])
   
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+
+enum SupervisorRole {
+  PRIMARY_MALE
+  PRIMARY_FEMALE
+  SECONDARY
+}
+
+model ExamSupervision {
+  id String @id @default(uuid()) @db.Uuid
+
+  supervisorId String @db.Uuid
+  supervisor Teacher @relation(fields: [supervisorId], references: [id], onDelete: Cascade)
+
+  examSessionId String @db.Uuid
+  examSession ExamSession @relation(fields: [examSessionId], references: [id],onDelete: Cascade)
+
+  role SupervisorRole
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([examSessionId, role])
+  @@unique([examSessionId, supervisorId])
+  @@index([supervisorId])
 }
