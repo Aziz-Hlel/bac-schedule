@@ -14,3 +14,8 @@
 
 ## TODO Technical :
 
+
+
+
+## Make a true mini test 
+    - to test out if your algo afterwards really owrking you can give your context to the chat , with the module and exam, and tell it to give you precise number of teaacher with their data/classroom with their data and exams that should provisson and the result of the scheduling in a way that if the lago is correct it has to come up with that result and tell it to make a small test case like few exams and few teachers to not overwhelm the it 

@@ -32,13 +32,16 @@ class TeacherService {
       });
     }
 
+    const orderBy: Prisma.TeacherOrderByWithRelationInput[] = [{ [query.sortBy]: query.order }, { id: query.order }];
+    const skip = (query.page - 1) * query.size;
+    const take = query.size;
+
     const [teachers, totalElements] = await Promise.all([
       prisma.teacher.findMany({
         where,
-        // `id` breaks ties, otherwise teachers with the same value can repeat or go missing between pages.
-        orderBy: [{ [query.sortBy]: query.order }, { id: query.order }],
-        skip: (query.page - 1) * query.size,
-        take: query.size,
+        orderBy,
+        skip,
+        take,
         select: teacherSummarySelect,
       }),
       prisma.teacher.count({ where }),

@@ -25,13 +25,16 @@ class SchoolService {
       where.OR = [{ name: { contains, mode: 'insensitive' } }, { publicId: { contains, mode: 'insensitive' } }];
     }
 
+    const orderBy: Prisma.SchoolOrderByWithRelationInput[] = [{ [query.sortBy]: query.order }, { id: query.order }];
+    const skip = (query.page - 1) * query.size;
+    const take = query.size;
+
     const [schools, totalElements] = await Promise.all([
       prisma.school.findMany({
         where,
-        // `id` breaks ties, otherwise schools with the same value can repeat or go missing between pages.
-        orderBy: [{ [query.sortBy]: query.order }, { id: query.order }],
-        skip: (query.page - 1) * query.size,
-        take: query.size,
+        orderBy,
+        skip,
+        take,
         select: schoolSummarySelect,
       }),
       prisma.school.count({ where }),

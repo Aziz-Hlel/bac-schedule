@@ -349,6 +349,379 @@
           "name"
         ]
       },
+      "ListExamSessionRes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ExamSessionSummaryRes"
+        },
+        "description": "List of exam sessions"
+      },
+      "ExamSessionSummaryRes": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "exam": {
+            "$ref": "#/components/schemas/ExamSummaryRes"
+          },
+          "supervisions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamSupervisionSummaryRes"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "exam",
+          "supervisions"
+        ]
+      },
+      "ExamSummaryRes": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "major": {
+            "$ref": "#/components/schemas/Major"
+          },
+          "subject": {
+            "$ref": "#/components/schemas/Subject"
+          },
+          "term": {
+            "$ref": "#/components/schemas/Term"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "time"
+          }
+        },
+        "required": [
+          "id",
+          "major",
+          "subject",
+          "term",
+          "date",
+          "startTime",
+          "endTime"
+        ]
+      },
+      "Major": {
+        "type": "string",
+        "enum": [
+          "COMPUTER_SCIENCE",
+          "MATH",
+          "SCIENCE",
+          "LETTRE",
+          "TECHNIQUE",
+          "ECO",
+          "SPORT",
+          "ELECTIVE"
+        ],
+        "description": "Major enum"
+      },
+      "Subject": {
+        "type": "string",
+        "enum": [
+          "ARABIC",
+          "FRENCH",
+          "ENGLISH",
+          "MATH",
+          "PHYSICS",
+          "BIOLOGY",
+          "TECHNOLOGY",
+          "ALGORITHMS",
+          "COMPUTER_SCIENCE",
+          "HISTORY_GEOGRAPHY",
+          "HISTORY",
+          "GEOGRAPHY",
+          "ISLAMIC_THOUGHT",
+          "ECONOMICS",
+          "FINANCE",
+          "PHILOSOPHY",
+          "SPORT",
+          "SPANISH",
+          "ITALIAN",
+          "MANDARIN",
+          "GERMAN",
+          "RUSSIAN",
+          "TURKISH",
+          "PORTUGUESE",
+          "MUSIC",
+          "VISUAL_ARTS",
+          "THEATER"
+        ],
+        "description": "Subject enum"
+      },
+      "Term": {
+        "type": "string",
+        "enum": [
+          "PRINCIPAL",
+          "RETAKE"
+        ],
+        "description": "Term enum"
+      },
+      "ExamSupervisionSummaryRes": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "$ref": "#/components/schemas/SupervisorRole"
+          },
+          "supervisor": {
+            "$ref": "#/components/schemas/TeacherSummaryRes"
+          }
+        },
+        "required": [
+          "role",
+          "supervisor"
+        ]
+      },
+      "SupervisorRole": {
+        "type": "string",
+        "enum": [
+          "PRIMARY_MALE",
+          "PRIMARY_FEMALE",
+          "SECONDARY"
+        ],
+        "description": "SupervisorRole enum"
+      },
+      "TeacherSummaryRes": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "firstName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "lastName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Subject"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "firstName",
+          "lastName",
+          "subject"
+        ]
+      },
+      "SetExamSessionsReq": {
+        "type": "object",
+        "properties": {
+          "examIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "examIds"
+        ]
+      },
+      "SetExamSupervisionsReq": {
+        "type": "object",
+        "properties": {
+          "primaryMaleId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "primaryFemaleId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "secondaryId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "primaryMaleId",
+          "primaryFemaleId",
+          "secondaryId"
+        ]
+      },
+      "ListExamRes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ExamSummaryRes"
+        },
+        "description": "List of exams"
+      },
+      "ExamRes": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "major": {
+            "$ref": "#/components/schemas/Major"
+          },
+          "subject": {
+            "$ref": "#/components/schemas/Subject"
+          },
+          "term": {
+            "$ref": "#/components/schemas/Term"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "time"
+          },
+          "timeOfDay": {
+            "$ref": "#/components/schemas/TimeOfDay"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "major",
+          "subject",
+          "term",
+          "date",
+          "startTime",
+          "endTime",
+          "timeOfDay",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "TimeOfDay": {
+        "type": "string",
+        "enum": [
+          "MORNING",
+          "EVENING"
+        ],
+        "description": "TimeOfDay enum"
+      },
+      "CreateExamReq": {
+        "type": "object",
+        "properties": {
+          "major": {
+            "$ref": "#/components/schemas/Major"
+          },
+          "subject": {
+            "$ref": "#/components/schemas/Subject"
+          },
+          "term": {
+            "$ref": "#/components/schemas/Term"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "time"
+          },
+          "timeOfDay": {
+            "$ref": "#/components/schemas/TimeOfDay"
+          }
+        },
+        "required": [
+          "major",
+          "subject",
+          "term",
+          "date",
+          "startTime",
+          "endTime",
+          "timeOfDay"
+        ]
+      },
+      "UpdateExamReq": {
+        "type": "object",
+        "properties": {
+          "major": {
+            "$ref": "#/components/schemas/Major"
+          },
+          "subject": {
+            "$ref": "#/components/schemas/Subject"
+          },
+          "term": {
+            "$ref": "#/components/schemas/Term"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "time"
+          },
+          "timeOfDay": {
+            "$ref": "#/components/schemas/TimeOfDay"
+          }
+        },
+        "required": [
+          "major",
+          "subject",
+          "term",
+          "date",
+          "startTime",
+          "endTime",
+          "timeOfDay"
+        ]
+      },
       "HealthRes": {
         "type": "object",
         "properties": {
@@ -554,66 +927,6 @@
           "$ref": "#/components/schemas/TeacherSummaryRes"
         },
         "description": "List of teachers"
-      },
-      "TeacherSummaryRes": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "firstName": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 255
-          },
-          "lastName": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 255
-          },
-          "subject": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Subject"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "firstName",
-          "lastName",
-          "subject"
-        ]
-      },
-      "Subject": {
-        "type": "string",
-        "enum": [
-          "ARABIC",
-          "FRENCH",
-          "ENGLISH",
-          "MATH",
-          "PHYSICS",
-          "BIOLOGY",
-          "TECHNOLOGY",
-          "ALGORITHMS",
-          "COMPUTER_SCIENCE",
-          "HISTORY_GEOGRAPHY",
-          "ECONOMICS",
-          "FINANCE",
-          "PHYLOSOPHY",
-          "SPORT",
-          "SPANISH",
-          "MUSIC",
-          "ITALIAN",
-          "MANDARIN",
-          "GERMAN"
-        ],
-        "description": "Subject enum"
       },
       "CreateTeacherReq": {
         "type": "object",
@@ -1269,6 +1582,513 @@
             "name": "schoolId",
             "in": "path"
           },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schools/{schoolId}/classrooms/{classroomId}/exam-sessions": {
+      "get": {
+        "operationId": "listClassroomExamSessions",
+        "summary": "List classroom exam sessions",
+        "description": "Get all the exam sessions of a classroom for the current term, with their supervisors, sorted by date and start time. Admins can only do it in their own school, super admins in any.",
+        "tags": [
+          "Exam sessions"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "schoolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "classroomId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ListExamSessionRes"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "setClassroomExamSessions",
+        "summary": "Set classroom exam sessions",
+        "description": "Set the exams of a classroom for the current term. Exams left out are removed with their supervisions, the others keep theirs. Admins can only do it in their own school, super admins in any.",
+        "tags": [
+          "Exam sessions"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "schoolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "classroomId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetExamSessionsReq"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schools/{schoolId}/exam-sessions/{examSessionId}/supervisions": {
+      "put": {
+        "operationId": "setExamSessionSupervisions",
+        "summary": "Set exam session supervisions",
+        "description": "Set the 3 supervisors of an exam session, replacing the current ones. Send `null` to leave a role empty. Admins can only do it in their own school, super admins in any. Fails if a teacher already supervises another exam at the same time.",
+        "tags": [
+          "Exam supervisions"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "schoolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "examSessionId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetExamSupervisionsReq"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exams": {
+      "get": {
+        "operationId": "listExams",
+        "summary": "List exams",
+        "description": "Get a paginated list of exams, for any logged-in user. Can be filtered by `term` and `major`, use the `ELECTIVE` major for elective exams.",
+        "tags": [
+          "Exams"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "required": false,
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 50,
+              "default": 10
+            },
+            "required": false,
+            "name": "size",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            },
+            "required": false,
+            "name": "order",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "date",
+                "createdAt",
+                "updatedAt",
+                "subject",
+                "major"
+              ],
+              "default": "date"
+            },
+            "required": false,
+            "name": "sortBy",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "$ref": "#/components/schemas/Term"
+            },
+            "required": false,
+            "description": "Term enum",
+            "name": "term",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "$ref": "#/components/schemas/Major"
+            },
+            "required": false,
+            "description": "Major enum",
+            "name": "major",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ListExamRes"
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/PagePagination"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data",
+                    "pagination"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createExam",
+        "summary": "Create exam",
+        "description": "Super admin only: create an exam. Fails if the major already has an exam for this subject in the same term.",
+        "tags": [
+          "Exams"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateExamReq"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exams/{id}": {
+      "get": {
+        "operationId": "getExamById",
+        "summary": "Get exam by ID",
+        "description": "Retrieve an exam by ID, for any logged-in user.",
+        "tags": [
+          "Exams"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ExamRes"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateExam",
+        "summary": "Update exam",
+        "description": "Super admin only: update an exam by ID. Fails if the major already has another exam for this subject in the same term.",
+        "tags": [
+          "Exams"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateExamReq"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteExam",
+        "summary": "Delete exam",
+        "description": "Super admin only: delete an exam by ID, with its exam sessions in every school.",
+        "tags": [
+          "Exams"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
           {
             "schema": {
               "type": "string",

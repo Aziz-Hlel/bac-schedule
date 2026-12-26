@@ -6,6 +6,9 @@
 export const API_TAGS = {
   AUTH: 'Auth',
   CLASSROOMS: 'Classrooms',
+  EXAMS: 'Exams',
+  EXAM_SESSIONS: 'Exam sessions',
+  EXAM_SUPERVISIONS: 'Exam supervisions',
   HEALTH: 'Health',
   PROFILES: 'Profiles',
   SCHOOLS: 'Schools',

@@ -14,7 +14,6 @@ import type { Prisma } from '@bac/db2/prisma';
 import { ClassroomMapper } from './classroom.mapper';
 import { classroomSummarySelect } from './classroom.select';
 
-/** Access to the school is checked before, by the `canAccessSchool` middleware on the routes. */
 class ClassroomService {
   list = async (schoolId: string, query: ListClassroomQueryParams): Promise<Page<ClassroomSummaryRes>> => {
     const where: Prisma.ClassroomWhereInput = { schoolId };
@@ -23,13 +22,16 @@ class ClassroomService {
       where.name = { contains: escapeLike(query.search), mode: 'insensitive' };
     }
 
+    const orderBy: Prisma.ClassroomOrderByWithRelationInput[] = [{ [query.sortBy]: query.order }, { id: query.order }];
+    const skip = (query.page - 1) * query.size;
+    const take = query.size;
+
     const [classrooms, totalElements] = await Promise.all([
       prisma.classroom.findMany({
         where,
-        // `id` breaks ties, otherwise classrooms with the same value can repeat or go missing between pages.
-        orderBy: [{ [query.sortBy]: query.order }, { id: query.order }],
-        skip: (query.page - 1) * query.size,
-        take: query.size,
+        orderBy,
+        skip,
+        take,
         select: classroomSummarySelect,
       }),
       prisma.classroom.count({ where }),
@@ -43,7 +45,6 @@ class ClassroomService {
   };
 
   getById = async (id: string, schoolId: string): Promise<ClassroomRes> => {
-    // `schoolId` in the filter: a classroom of another school is treated as not found.
     const classroom = await prisma.classroom.findUnique({
       where: { id, schoolId },
     });
@@ -73,7 +74,6 @@ class ClassroomService {
 
   update = async (id: string, schoolId: string, data: UpdateClassroomReq) => {
     try {
-      // `schoolId` in the filter: a classroom of another school is treated as not found.
       const { count } = await prisma.classroom.updateMany({
         where: { id, schoolId },
         data,
@@ -93,7 +93,6 @@ class ClassroomService {
   };
 
   delete = async (id: string, schoolId: string) => {
-    // `deleteMany` returns a count instead of throwing when the school has no such classroom.
     const { count } = await prisma.classroom.deleteMany({
       where: { id, schoolId },
     });

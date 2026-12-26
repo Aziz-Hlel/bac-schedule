@@ -38,6 +38,16 @@ export const ERROR_CODES = {
   TEACHER: {
     NOT_FOUND: 'TEACHER_NOT_FOUND',
   },
+  EXAM: {
+    NOT_FOUND: 'EXAM_NOT_FOUND',
+    ALREADY_EXISTS: 'EXAM_ALREADY_EXISTS',
+  },
+  EXAM_SESSION: {
+    NOT_FOUND: 'EXAM_SESSION_NOT_FOUND',
+  },
+  EXAM_SUPERVISION: {
+    TEACHER_BUSY: 'EXAM_SUPERVISION_TEACHER_BUSY',
+  },
 } as const satisfies Record<string, Record<string, string>>;
 
 export const ALL_ERROR_CODES = Object.values(ERROR_CODES).flatMap((group) => Object.values(group));
