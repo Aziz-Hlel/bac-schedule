@@ -2,9 +2,31 @@ import prisma from '@/db';
 import { ConflictException, NotFoundException } from '@/exceptions';
 import { ERROR_CODES } from '@bac/contracts2/exceptions/codes';
 import type { SetExamSupervisionsReq } from '@bac/contracts2/schemas/exam-supervision/set-exam-supervisions.req';
-import { SupervisorRole, type Exam } from '@bac/db2/prisma';
+import type { TeacherSupervisionRes } from '@bac/contracts2/schemas/exam-supervision/teacher-supervision.res';
+import { SupervisorRole, type Exam, type Prisma } from '@bac/db2/prisma';
+import { ExamSupervisionMapper } from './exam-supervision.mapper';
+import { teacherSupervisionSelect } from './exam-supervision.select';
 
 class ExamSupervisionService {
+  listForTeacher = async (teacherId: string, schoolId: string): Promise<TeacherSupervisionRes[]> => {
+    await this.assertTeachersInSchool([teacherId], schoolId);
+
+    const where: Prisma.ExamSupervisionWhereInput = { supervisorId: teacherId };
+    const orderBy: Prisma.ExamSupervisionOrderByWithRelationInput[] = [
+      { examSession: { exam: { date: 'asc' } } },
+      { examSession: { exam: { startTime: 'asc' } } },
+      { id: 'asc' },
+    ];
+
+    const supervisions = await prisma.examSupervision.findMany({
+      where,
+      orderBy,
+      select: teacherSupervisionSelect,
+    });
+
+    return supervisions.map(ExamSupervisionMapper.toTeacherSupervisionRes);
+  };
+
   setForSession = async (examSessionId: string, schoolId: string, data: SetExamSupervisionsReq) => {
     const roles = [
       { role: SupervisorRole.PRIMARY_MALE, supervisorId: data.primaryMaleId },

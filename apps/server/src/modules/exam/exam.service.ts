@@ -6,10 +6,13 @@ import { ERROR_CODES } from '@bac/contracts2/exceptions/codes';
 import type { CreateExamReq } from '@bac/contracts2/schemas/exam/create-exam.req';
 import type { ExamSummaryRes } from '@bac/contracts2/schemas/exam/exam-summary.res';
 import type { ExamRes } from '@bac/contracts2/schemas/exam/exam.res';
+import type { ListExamByMajorRes } from '@bac/contracts2/schemas/exam/list-exam-by-major.res';
+import type { ListExamByMajorQueryParams } from '@bac/contracts2/schemas/exam/list-exams-by-major-query-params.req';
 import type { ListExamQueryParams } from '@bac/contracts2/schemas/exam/list-exams-query-params.req';
 import type { UpdateExamReq } from '@bac/contracts2/schemas/exam/update-exam.req';
 import type { Page } from '@bac/contracts2/types/Page';
 import type { Prisma } from '@bac/db2/prisma';
+import { systemSettingService } from '../system-setting/system-setting.service';
 import { ExamMapper } from './exam.mapper';
 import { examSummarySelect } from './exam.select';
 
@@ -42,6 +45,38 @@ class ExamService {
       totalElements,
       data: exams.map(ExamMapper.toSummaryRes),
     });
+  };
+
+  /** All the exams of a term, in timetable order for each major. */
+  listByMajor = async (query: ListExamByMajorQueryParams): Promise<ListExamByMajorRes> => {
+    const term = query.term ?? (await systemSettingService.getCurrentTerm());
+
+    const where: Prisma.ExamWhereInput = { term };
+    const orderBy: Prisma.ExamOrderByWithRelationInput[] = [{ date: 'asc' }, { startTime: 'asc' }, { id: 'asc' }];
+
+    const exams = await prisma.exam.findMany({
+      where,
+      orderBy,
+      select: examSummarySelect,
+    });
+
+    // Start with every major, so the ones without exams get an empty list.
+    const examsByMajor: ListExamByMajorRes = {
+      COMPUTER_SCIENCE: [],
+      MATH: [],
+      SCIENCE: [],
+      LETTRE: [],
+      TECHNIQUE: [],
+      ECO: [],
+      SPORT: [],
+      ELECTIVE: [],
+    };
+
+    for (const exam of exams) {
+      examsByMajor[exam.major].push(ExamMapper.toSummaryRes(exam));
+    }
+
+    return examsByMajor;
   };
 
   getById = async (id: string): Promise<ExamRes> => {

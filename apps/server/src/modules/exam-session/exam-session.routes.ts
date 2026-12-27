@@ -16,7 +16,7 @@ router
     operationId: 'listClassroomExamSessions',
     summary: 'List classroom exam sessions',
     description:
-      'Get all the exam sessions of a classroom for the current term, with their supervisors, sorted by date and start time. Admins can only do it in their own school, super admins in any.',
+      'Get all the exam sessions of a classroom, for both terms, with their supervisors, sorted by date and start time. Admins can only do it in their own school, super admins in any.',
     tags: [API_TAGS.EXAM_SESSIONS],
   })
   .define({

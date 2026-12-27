@@ -4,6 +4,8 @@ import { classroomSchoolParamsSchema } from '@bac/contracts2/schemas/classroom/c
 import { classroomResSchema } from '@bac/contracts2/schemas/classroom/classroom.res';
 import { createClassroomReqSchema } from '@bac/contracts2/schemas/classroom/create-classroom.req';
 import { classroomIdParamSchema } from '@bac/contracts2/schemas/classroom/get-classroom-params.req';
+import { listClassroomExamSessionCountsQueryParamsSchema } from '@bac/contracts2/schemas/classroom/list-classroom-exam-session-counts-query-params.req';
+import { listClassroomExamSessionCountsResSchema } from '@bac/contracts2/schemas/classroom/list-classroom-exam-session-counts.res';
 import { listClassroomResSchema } from '@bac/contracts2/schemas/classroom/list-classroom.res';
 import { listClassroomQueryParamsSchema } from '@bac/contracts2/schemas/classroom/list-classrooms-query-params.req';
 import { updateClassroomReqSchema } from '@bac/contracts2/schemas/classroom/update-classroom.req';
@@ -36,6 +38,38 @@ router
 
     controller: async (req, res) => {
       const { data, pagination } = await classroomService.list(req.params.schoolId, req.query);
+
+      res.json({
+        message: 'Classrooms fetched successfully',
+        data,
+        pagination,
+      });
+    },
+  });
+
+// GET /api/schools/:schoolId/classrooms/exam-session-counts
+router
+  .get('/exam-session-counts')
+  .openapi({
+    operationId: 'listClassroomExamSessionCounts',
+    summary: 'List classrooms with exam session counts',
+    description:
+      'Get a paginated list of the classrooms of a school, with their number of exam sessions for each major. Uses the current term if `term` is not set. Admins can only do it in their own school, super admins in any. `search` matches the name.',
+    tags: [API_TAGS.CLASSROOMS, API_TAGS.EXAM_SESSIONS],
+  })
+  .define({
+    auth: true,
+    userRoles: [],
+    middlewares: [canAccessSchool('canRead')],
+    validate: {
+      params: classroomSchoolParamsSchema,
+      query: listClassroomExamSessionCountsQueryParamsSchema,
+    },
+    responseType: 'paginated',
+    response: listClassroomExamSessionCountsResSchema,
+
+    controller: async (req, res) => {
+      const { data, pagination } = await classroomService.listWithExamSessionCounts(req.params.schoolId, req.query);
 
       res.json({
         message: 'Classrooms fetched successfully',

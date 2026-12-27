@@ -295,6 +295,91 @@
           "totalPages"
         ]
       },
+      "ListClassroomExamSessionCountsRes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ClassroomExamSessionCountsRes"
+        },
+        "description": "List of classrooms with their number of exam sessions for each major"
+      },
+      "ClassroomExamSessionCountsRes": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "examSessionCounts": {
+            "$ref": "#/components/schemas/ExamSessionCounts"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "examSessionCounts"
+        ]
+      },
+      "ExamSessionCounts": {
+        "type": "object",
+        "properties": {
+          "COMPUTER_SCIENCE": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "MATH": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "SCIENCE": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "LETTRE": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "TECHNIQUE": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ECO": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "SPORT": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ELECTIVE": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "description": "Number of exam sessions for each major",
+        "required": [
+          "COMPUTER_SCIENCE",
+          "MATH",
+          "SCIENCE",
+          "LETTRE",
+          "TECHNIQUE",
+          "ECO",
+          "SPORT",
+          "ELECTIVE"
+        ]
+      },
+      "Term": {
+        "type": "string",
+        "enum": [
+          "PRINCIPAL",
+          "RETAKE"
+        ],
+        "description": "Term enum"
+      },
       "ClassroomRes": {
         "type": "object",
         "properties": {
@@ -465,14 +550,6 @@
         ],
         "description": "Subject enum"
       },
-      "Term": {
-        "type": "string",
-        "enum": [
-          "PRINCIPAL",
-          "RETAKE"
-        ],
-        "description": "Term enum"
-      },
       "ExamSupervisionSummaryRes": {
         "type": "object",
         "properties": {
@@ -578,12 +655,107 @@
           "secondaryId"
         ]
       },
+      "ListTeacherSupervisionRes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TeacherSupervisionRes"
+        },
+        "description": "List of the supervisions of a teacher"
+      },
+      "TeacherSupervisionRes": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "role": {
+            "$ref": "#/components/schemas/SupervisorRole"
+          },
+          "classroom": {
+            "$ref": "#/components/schemas/ClassroomSummaryRes"
+          },
+          "exam": {
+            "$ref": "#/components/schemas/ExamSummaryRes"
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "classroom",
+          "exam"
+        ]
+      },
       "ListExamRes": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/ExamSummaryRes"
         },
         "description": "List of exams"
+      },
+      "ListExamByMajorRes": {
+        "type": "object",
+        "properties": {
+          "COMPUTER_SCIENCE": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamSummaryRes"
+            }
+          },
+          "MATH": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamSummaryRes"
+            }
+          },
+          "SCIENCE": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamSummaryRes"
+            }
+          },
+          "LETTRE": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamSummaryRes"
+            }
+          },
+          "TECHNIQUE": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamSummaryRes"
+            }
+          },
+          "ECO": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamSummaryRes"
+            }
+          },
+          "SPORT": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamSummaryRes"
+            }
+          },
+          "ELECTIVE": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamSummaryRes"
+            }
+          }
+        },
+        "description": "List of exams for each major",
+        "required": [
+          "COMPUTER_SCIENCE",
+          "MATH",
+          "SCIENCE",
+          "LETTRE",
+          "TECHNIQUE",
+          "ECO",
+          "SPORT",
+          "ELECTIVE"
+        ]
       },
       "ExamRes": {
         "type": "object",
@@ -928,6 +1100,80 @@
         },
         "description": "List of teachers"
       },
+      "TeacherRes": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "publicId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "firstName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "lastName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "gender": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Gender"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "isTeacher": {
+            "type": "boolean"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Subject"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "publicId",
+          "firstName",
+          "lastName",
+          "gender",
+          "isTeacher",
+          "subject",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "Gender": {
+        "type": "string",
+        "enum": [
+          "MALE",
+          "FEMALE"
+        ],
+        "description": "Gender enum"
+      },
       "CreateTeacherReq": {
         "type": "object",
         "properties": {
@@ -945,6 +1191,16 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 255
+          },
+          "gender": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Gender"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "isTeacher": {
             "type": "boolean"
@@ -964,6 +1220,7 @@
           "publicId",
           "firstName",
           "lastName",
+          "gender",
           "isTeacher",
           "subject"
         ]
@@ -986,6 +1243,16 @@
             "minLength": 1,
             "maxLength": 255
           },
+          "gender": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Gender"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "isTeacher": {
             "type": "boolean"
           },
@@ -1004,6 +1271,7 @@
           "publicId",
           "firstName",
           "lastName",
+          "gender",
           "isTeacher",
           "subject"
         ]
@@ -1436,6 +1704,126 @@
         }
       }
     },
+    "/api/schools/{schoolId}/classrooms/exam-session-counts": {
+      "get": {
+        "operationId": "listClassroomExamSessionCounts",
+        "summary": "List classrooms with exam session counts",
+        "description": "Get a paginated list of the classrooms of a school, with their number of exam sessions for each major. Uses the current term if `term` is not set. Admins can only do it in their own school, super admins in any. `search` matches the name.",
+        "tags": [
+          "Classrooms",
+          "Exam sessions"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "schoolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "required": false,
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 50,
+              "default": 10
+            },
+            "required": false,
+            "name": "size",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            },
+            "required": false,
+            "name": "order",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "search",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "createdAt",
+                "updatedAt",
+                "name"
+              ],
+              "default": "createdAt"
+            },
+            "required": false,
+            "name": "sortBy",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "$ref": "#/components/schemas/Term"
+            },
+            "required": false,
+            "description": "Term enum",
+            "name": "term",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ListClassroomExamSessionCountsRes"
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/PagePagination"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data",
+                    "pagination"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/schools/{schoolId}/classrooms/{id}": {
       "get": {
         "operationId": "getClassroomById",
@@ -1622,7 +2010,7 @@
       "get": {
         "operationId": "listClassroomExamSessions",
         "summary": "List classroom exam sessions",
-        "description": "Get all the exam sessions of a classroom for the current term, with their supervisors, sorted by date and start time. Admins can only do it in their own school, super admins in any.",
+        "description": "Get all the exam sessions of a classroom, for both terms, with their supervisors, sorted by date and start time. Admins can only do it in their own school, super admins in any.",
         "tags": [
           "Exam sessions"
         ],
@@ -1811,6 +2199,65 @@
         }
       }
     },
+    "/api/schools/{schoolId}/teachers/{teacherId}/supervisions": {
+      "get": {
+        "operationId": "listTeacherSupervisions",
+        "summary": "List teacher supervisions",
+        "description": "Get all the exam supervisions of a teacher, for both terms, sorted by date and start time. Admins can only do it in their own school, super admins in any.",
+        "tags": [
+          "Exam supervisions"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "schoolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "teacherId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ListTeacherSupervisionRes"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/exams": {
       "get": {
         "operationId": "listExams",
@@ -1957,6 +2404,56 @@
                     },
                     "data": {
                       "type": "null"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exams/by-major": {
+      "get": {
+        "operationId": "listExamsByMajor",
+        "summary": "List exams by major",
+        "description": "Get all the exams of a term grouped by major, for any logged-in user. Uses the current term if `term` is not set. Every major is in the response, with an empty list if it has no exams.",
+        "tags": [
+          "Exams"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "$ref": "#/components/schemas/Term"
+            },
+            "required": false,
+            "description": "Term enum",
+            "name": "term",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ListExamByMajorRes"
                     }
                   },
                   "required": [
@@ -2800,6 +3297,63 @@
       }
     },
     "/api/schools/{schoolId}/teachers/{id}": {
+      "get": {
+        "operationId": "getTeacherById",
+        "summary": "Get teacher by ID",
+        "description": "Retrieve a teacher of a school by ID. Admins can only do it in their own school, super admins in any.",
+        "tags": [
+          "Teachers"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "schoolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/TeacherRes"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
       "put": {
         "operationId": "updateTeacher",
         "summary": "Update teacher",
@@ -2841,6 +3395,63 @@
             }
           }
         },
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteTeacher",
+        "summary": "Delete teacher",
+        "description": "Delete a teacher of a school, with their exam supervisions. Admins can only do it in their own school, super admins in any.",
+        "tags": [
+          "Teachers"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "schoolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
         "responses": {
           "2XX": {
             "description": "Success",

@@ -5,6 +5,7 @@ import { teacherIdParamSchema } from '@bac/contracts2/schemas/teacher/get-teache
 import { listTeacherResSchema } from '@bac/contracts2/schemas/teacher/list-teacher.res';
 import { listTeacherQueryParamsSchema } from '@bac/contracts2/schemas/teacher/list-teachers-query-params.req';
 import { teacherSchoolParamsSchema } from '@bac/contracts2/schemas/teacher/teacher-school-params.req';
+import { teacherResSchema } from '@bac/contracts2/schemas/teacher/teacher.res';
 import { updateTeacherReqSchema } from '@bac/contracts2/schemas/teacher/update-teacher.req';
 import z from 'zod';
 import canAccessSchool from '../school/middlewares/canAccessSchool';
@@ -40,6 +41,36 @@ router
         message: 'Teachers fetched successfully',
         data,
         pagination,
+      });
+    },
+  });
+
+// GET /api/schools/:schoolId/teachers/:id
+router
+  .get('/:id')
+  .openapi({
+    operationId: 'getTeacherById',
+    summary: 'Get teacher by ID',
+    description:
+      'Retrieve a teacher of a school by ID. Admins can only do it in their own school, super admins in any.',
+    tags: [API_TAGS.TEACHERS],
+  })
+  .define({
+    auth: true,
+    userRoles: [],
+    middlewares: [canAccessSchool('canRead')],
+    validate: {
+      params: teacherIdParamSchema,
+    },
+    response: teacherResSchema,
+
+    controller: async (req, res) => {
+      const { id, schoolId } = req.params;
+      const data = await teacherService.getById(id, schoolId);
+
+      res.json({
+        message: 'Teacher fetched successfully',
+        data,
       });
     },
   });
@@ -98,6 +129,38 @@ router
 
       res.json({
         message: 'Teacher updated successfully',
+        data,
+      });
+    },
+  });
+
+// DELETE /api/schools/:schoolId/teachers/:id
+// ! Deleting a teacher also deletes their supervisions, without a warning
+// you can add a confirmation in the front or an api to get the number of supervisions the teacher has before deleting to warn the admin
+router
+  .delete('/:id')
+  .openapi({
+    operationId: 'deleteTeacher',
+    summary: 'Delete teacher',
+    description:
+      'Delete a teacher of a school, with their exam supervisions. Admins can only do it in their own school, super admins in any.',
+    tags: [API_TAGS.TEACHERS],
+  })
+  .define({
+    auth: true,
+    userRoles: [],
+    middlewares: [canAccessSchool('canUpdate')],
+    validate: {
+      params: teacherIdParamSchema,
+    },
+    response: z.null(),
+
+    controller: async (req, res) => {
+      const { id, schoolId } = req.params;
+      const data = await teacherService.delete(id, schoolId);
+
+      res.status(204).json({
+        message: 'Teacher deleted successfully',
         data,
       });
     },

@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { examBaseSchema } from '../../base/exam.base-schema';
 
-/** Just enough to show an exam in a timetable, for lists and nesting in other responses. */
 export const examSummaryResSchema = z
   .object({
     id: examBaseSchema.id,

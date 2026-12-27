@@ -4,15 +4,18 @@ import { escapeLike } from '@/db/escapeLike';
 import { ConflictException, NotFoundException } from '@/exceptions';
 import { PageMapper } from '@/mapper/page.mapper';
 import { ERROR_CODES } from '@bac/contracts2/exceptions/codes';
+import type { ClassroomExamSessionCountsRes } from '@bac/contracts2/schemas/classroom/classroom-exam-session-counts.res';
 import type { ClassroomSummaryRes } from '@bac/contracts2/schemas/classroom/classroom-summary.res';
 import type { ClassroomRes } from '@bac/contracts2/schemas/classroom/classroom.res';
 import type { CreateClassroomReq } from '@bac/contracts2/schemas/classroom/create-classroom.req';
+import type { ListClassroomExamSessionCountsQueryParams } from '@bac/contracts2/schemas/classroom/list-classroom-exam-session-counts-query-params.req';
 import type { ListClassroomQueryParams } from '@bac/contracts2/schemas/classroom/list-classrooms-query-params.req';
 import type { UpdateClassroomReq } from '@bac/contracts2/schemas/classroom/update-classroom.req';
 import type { Page } from '@bac/contracts2/types/Page';
 import type { Prisma } from '@bac/db2/prisma';
+import { systemSettingService } from '../system-setting/system-setting.service';
 import { ClassroomMapper } from './classroom.mapper';
-import { classroomSummarySelect } from './classroom.select';
+import { classroomExamSessionCountsSelect, classroomSummarySelect } from './classroom.select';
 
 class ClassroomService {
   list = async (schoolId: string, query: ListClassroomQueryParams): Promise<Page<ClassroomSummaryRes>> => {
@@ -41,6 +44,40 @@ class ClassroomService {
       query,
       totalElements,
       data: classrooms.map(ClassroomMapper.toSummaryRes),
+    });
+  };
+
+  listWithExamSessionCounts = async (
+    schoolId: string,
+    query: ListClassroomExamSessionCountsQueryParams,
+  ): Promise<Page<ClassroomExamSessionCountsRes>> => {
+    const term = query.term ?? (await systemSettingService.getCurrentTerm());
+
+    const where: Prisma.ClassroomWhereInput = { schoolId };
+
+    if (query.search) {
+      where.name = { contains: escapeLike(query.search), mode: 'insensitive' };
+    }
+
+    const orderBy: Prisma.ClassroomOrderByWithRelationInput[] = [{ [query.sortBy]: query.order }, { id: query.order }];
+    const skip = (query.page - 1) * query.size;
+    const take = query.size;
+
+    const [classrooms, totalElements] = await Promise.all([
+      prisma.classroom.findMany({
+        where,
+        orderBy,
+        skip,
+        take,
+        select: classroomExamSessionCountsSelect(term),
+      }),
+      prisma.classroom.count({ where }),
+    ]);
+
+    return PageMapper.toPageRes({
+      query,
+      totalElements,
+      data: classrooms.map(ClassroomMapper.toExamSessionCountsRes),
     });
   };
 

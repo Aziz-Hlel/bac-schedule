@@ -3,7 +3,9 @@ import { API_TAGS } from '@bac/contracts2/constants/api-tags';
 import { createExamReqSchema } from '@bac/contracts2/schemas/exam/create-exam.req';
 import { examResSchema } from '@bac/contracts2/schemas/exam/exam.res';
 import { examIdParamSchema } from '@bac/contracts2/schemas/exam/get-exam-params.req';
+import { listExamByMajorResSchema } from '@bac/contracts2/schemas/exam/list-exam-by-major.res';
 import { listExamResSchema } from '@bac/contracts2/schemas/exam/list-exam.res';
+import { listExamByMajorQueryParamsSchema } from '@bac/contracts2/schemas/exam/list-exams-by-major-query-params.req';
 import { listExamQueryParamsSchema } from '@bac/contracts2/schemas/exam/list-exams-query-params.req';
 import { updateExamReqSchema } from '@bac/contracts2/schemas/exam/update-exam.req';
 import { UserRole } from '@bac/db2/prisma';
@@ -38,6 +40,34 @@ router
         message: 'Exams fetched successfully',
         data,
         pagination,
+      });
+    },
+  });
+
+// GET /api/exams/by-major
+router
+  .get('/by-major')
+  .openapi({
+    operationId: 'listExamsByMajor',
+    summary: 'List exams by major',
+    description:
+      'Get all the exams of a term grouped by major, for any logged-in user. Uses the current term if `term` is not set. Every major is in the response, with an empty list if it has no exams.',
+    tags: [API_TAGS.EXAMS],
+  })
+  .define({
+    auth: true,
+    userRoles: [],
+    validate: {
+      query: listExamByMajorQueryParamsSchema,
+    },
+    response: listExamByMajorResSchema,
+
+    controller: async (req, res) => {
+      const data = await examService.listByMajor(req.query);
+
+      res.json({
+        message: 'Exams fetched successfully',
+        data,
       });
     },
   });

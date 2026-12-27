@@ -6,6 +6,7 @@ export const createTeacherReqSchema = z
     publicId: teacherBaseSchema.publicId,
     firstName: teacherBaseSchema.firstName,
     lastName: teacherBaseSchema.lastName,
+    gender: teacherBaseSchema.gender,
     isTeacher: teacherBaseSchema.isTeacher,
     subject: teacherBaseSchema.subject,
   })

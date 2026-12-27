@@ -1,8 +1,15 @@
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
 model Teacher{
   id String @id @default(uuid()) @db.Uuid
   publicId String @db.VarChar(255)
   lastName String @db.VarChar(255)
   firstName String @db.VarChar(255)
+  gender Gender?
   
   isTeacher Boolean
   subject SubjectEnum?
