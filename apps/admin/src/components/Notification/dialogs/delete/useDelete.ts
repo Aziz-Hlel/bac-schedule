@@ -1,5 +1,5 @@
-import { ApiError } from '@/Api/ApiError';
-import eventService from '@/Api/service/eventService';
+import { ApiError } from '@/api2/ApiError';
+import eventService from '@/api2/service/eventService';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { isAxiosError } from 'axios';
 import { toast } from 'sonner';

@@ -1093,6 +1093,65 @@
           "city"
         ]
       },
+      "SystemSettingRes": {
+        "type": "object",
+        "properties": {
+          "principalStartDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "principalEndDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "retakeStartDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "retakeEndDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "principalStartDate",
+          "principalEndDate",
+          "retakeStartDate",
+          "retakeEndDate",
+          "updatedAt"
+        ]
+      },
+      "UpdateSystemSettingReq": {
+        "type": "object",
+        "properties": {
+          "principalStartDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "principalEndDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "retakeStartDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "retakeEndDate": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "principalStartDate",
+          "principalEndDate",
+          "retakeStartDate",
+          "retakeEndDate"
+        ]
+      },
       "ListTeacherRes": {
         "type": "array",
         "items": {
@@ -3101,6 +3160,91 @@
             "in": "path"
           }
         ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system-settings": {
+      "get": {
+        "operationId": "getSystemSettings",
+        "summary": "Get system settings",
+        "description": "Admins only: retrieve the dates of the principal and retake sessions, shared by every school. Returns 404 if they have not been set yet.",
+        "tags": [
+          "System settings"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/SystemSettingRes"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateSystemSettings",
+        "summary": "Update system settings",
+        "description": "Super admin only: set the dates of the principal and retake sessions, for every school. Creates the settings if they have not been set yet.",
+        "tags": [
+          "System settings"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSystemSettingReq"
+              }
+            }
+          }
+        },
         "responses": {
           "2XX": {
             "description": "Success",

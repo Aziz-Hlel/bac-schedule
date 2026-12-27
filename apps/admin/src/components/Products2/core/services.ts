@@ -1,4 +1,4 @@
-import productService from '@/Api/service/productService';
+import productService from '@/api2/service/productService';
 import { createProductRequestSchema } from '@bac/contracts/schemas/product/createProductRequest';
 import { updateProductRequestSchema } from '@bac/contracts/schemas/product/updateProductRequest';
 import { ProductStatus } from '@bac/contracts/types/enums/enums';

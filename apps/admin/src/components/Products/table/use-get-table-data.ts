@@ -1,4 +1,4 @@
-import productService from '@/Api/service/productService';
+import productService from '@/api2/service/productService';
 import type { Pageable } from '@bac/contracts/types/page/Pageable';
 import { useQuery } from '@tanstack/react-query';
 import type { TableRowType } from './tableDeclarations/typesAndFieldsDeclaration';

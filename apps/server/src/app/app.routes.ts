@@ -7,6 +7,7 @@ import examRouter from '@/modules/exam/exam.routes';
 import healthRouter from '@/modules/health/health.routes';
 import profileRouter from '@/modules/profile/profile.routes';
 import schoolRouter from '@/modules/school/school.routes';
+import systemSettingRouter from '@/modules/system-setting/system-setting.routes';
 import teacherRouter from '@/modules/teacher/teacher.routes';
 import { Router } from 'express';
 
@@ -22,5 +23,6 @@ appRoutes.use('/schools/:schoolId/classrooms/:classroomId/exam-sessions', examSe
 appRoutes.use('/schools/:schoolId/exam-sessions/:examSessionId/supervisions', examSupervisionRouter);
 appRoutes.use('/schools/:schoolId/teachers', teacherRouter);
 appRoutes.use('/schools/:schoolId/teachers/:teacherId/supervisions', teacherSupervisionRouter);
+appRoutes.use('/system-settings', systemSettingRouter);
 
 export default appRoutes;

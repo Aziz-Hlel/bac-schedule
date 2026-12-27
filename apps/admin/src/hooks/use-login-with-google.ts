@@ -1,4 +1,5 @@
-import firebaseService from '@/Api/service/firebaseService';
+import { getApiErrorMessage } from '@/api/errors';
+import firebaseService from '@/api/firebaseService';
 import { useAuthStore } from '@/store/useAuthStore';
 import type { UseFormReturn } from 'react-hook-form';
 import { useNavigate } from 'react-router';
@@ -12,15 +13,15 @@ const useLoginWithGoogle = (form: UseFormReturn<{ email: string; password: strin
 
     if (googleLoginResponse.success === false) {
       form.setError(...googleLoginResponse.error);
-      throw new Error('Failed to sign in with firebase');
-
-      // throw new Error('Failed to sign in with Google: ' + JSON.stringify(googleLoginResponse.error, null, 2));
+      return;
     }
-    const idToken = googleLoginResponse.data;
 
-    await oAuthSignIn({ token: idToken });
-
-    navigate('/profile');
+    try {
+      await oAuthSignIn({ provider: 'google', token: googleLoginResponse.data });
+      navigate('/profile');
+    } catch (error) {
+      form.setError('root', { message: getApiErrorMessage(error, 'Failed to sign in with Google.') });
+    }
   };
 
   return { loginWithGoogle };

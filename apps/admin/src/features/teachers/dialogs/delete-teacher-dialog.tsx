@@ -1,3 +1,4 @@
+import type { TeacherSummaryRes } from '@/api/generated';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -10,13 +11,12 @@ import {
 } from '@/components/ui/alert-dialog';
 import { buttonVariants } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
-import type { TeacherResponse } from '@bac/contracts/schemas/teacher/teacherResponse';
 import { useDeleteTeacher } from '../hooks/use-delete-teacher';
 import { getTeacherFullName } from '../utils/teacher-name';
 import { useTranslation } from 'react-i18next';
 
 interface DeleteTeacherDialogProps {
-  teacher: TeacherResponse | null;
+  teacher: TeacherSummaryRes | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }

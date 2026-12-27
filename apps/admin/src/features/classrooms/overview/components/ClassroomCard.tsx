@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
-import type { ClassResponse } from '@bac/contracts/schemas/class/classResponse';
+import type { ClassroomExamSessionCountsRes, ClassroomSummaryRes } from '@/api/generated';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
@@ -11,12 +11,12 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useClassroomStore } from '@/store/useClassroomStore';
-import { MoreVertical, Pencil, Trash2, Calendar, DoorOpen, Building, DoorClosed } from 'lucide-react';
+import { MoreVertical, Pencil, Trash2, CalendarDays, DoorOpen, DoorClosed } from 'lucide-react';
 
 interface ClassroomCardProps {
-  classroom: ClassResponse;
-  onEdit?: (classroom: ClassResponse) => void;
-  onDelete?: (classroom: ClassResponse) => void;
+  classroom: ClassroomExamSessionCountsRes;
+  onEdit?: (classroom: ClassroomSummaryRes) => void;
+  onDelete?: (classroom: ClassroomSummaryRes) => void;
 }
 
 export const ClassroomCard: React.FC<ClassroomCardProps> = ({ classroom, onEdit, onDelete }) => {
@@ -24,11 +24,7 @@ export const ClassroomCard: React.FC<ClassroomCardProps> = ({ classroom, onEdit,
   const navigate = useNavigate();
   const setCurrentClassroom = useClassroomStore((state) => state.setCurrentClassroom);
 
-  const formattedDate = new Intl.DateTimeFormat('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  }).format(new Date(classroom.createdAt));
+  const examCount = Object.values(classroom.examSessionCounts).reduce((total, count) => total + count, 0);
 
   const handleCardClick = () => {
     setCurrentClassroom(classroom);
@@ -52,8 +48,8 @@ export const ClassroomCard: React.FC<ClassroomCardProps> = ({ classroom, onEdit,
               {classroom.name}
             </h3>
             <div className='text-muted-foreground flex items-center gap-1.5 pt-1 text-xs'>
-              <Calendar className='h-3.5 w-3.5 shrink-0 opacity-70' />
-              <span className='truncate'>{t('overview.card.created', { date: formattedDate })}</span>
+              <CalendarDays className='h-3.5 w-3.5 shrink-0 opacity-70' />
+              <span className='truncate'>{t('overview.card.examCount', { count: examCount })}</span>
             </div>
           </div>
         </div>

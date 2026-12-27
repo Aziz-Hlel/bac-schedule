@@ -24,8 +24,13 @@
       "add": "إضافة قاعة"
     },
     "card": {
-      "created": "أُنشئت في {{date}}",
-      "actions": "إجراءات القاعة"
+      "actions": "إجراءات القاعة",
+      "examCount_zero": "لا توجد امتحانات",
+      "examCount_one": "امتحان واحد",
+      "examCount_two": "امتحانان",
+      "examCount_few": "{{count}} امتحانات",
+      "examCount_many": "{{count}} امتحانًا",
+      "examCount_other": "{{count}} امتحان"
     },
     "pagination": {
       "showingAll_zero": "لا توجد قاعات",
@@ -42,7 +47,7 @@
       "title": "إضافة قاعة",
       "description": "أنشئ قاعة جديدة لتنظيم الامتحانات وإدارة الجداول.",
       "nameLabel": "اسم القاعة",
-      "namePlaceholder": "مثال: السنة الرابعة - القسم أ",
+      "namePlaceholder": "مثال: A1",
       "submit": "إنشاء",
       "success": "تم إنشاء القاعة بنجاح",
       "error": "تعذّر إنشاء القاعة"

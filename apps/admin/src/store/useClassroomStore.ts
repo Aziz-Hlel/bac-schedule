@@ -1,12 +1,12 @@
-import type { ClassResponse } from '@bac/contracts/schemas/class/classResponse';
+import type { ClassroomSummaryRes } from '@/api/generated';
 import { create } from 'zustand';
 
 type ClassroomStore = {
-  currentClassroom: ClassResponse | null;
-  setCurrentClassroom: (classroom: ClassResponse) => void;
+  currentClassroom: ClassroomSummaryRes | null;
+  setCurrentClassroom: (classroom: ClassroomSummaryRes) => void;
 };
 
 export const useClassroomStore = create<ClassroomStore>((set) => ({
   currentClassroom: null,
-  setCurrentClassroom: (classroom: ClassResponse) => set({ currentClassroom: classroom }),
+  setCurrentClassroom: (classroom: ClassroomSummaryRes) => set({ currentClassroom: classroom }),
 }));

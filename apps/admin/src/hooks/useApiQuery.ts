@@ -1,7 +1,7 @@
 import type { Pageable } from '@bac/contracts/types/page/Pageable';
 import { useQuery } from '@tanstack/react-query';
 import type { AxiosRequestConfig } from 'axios';
-import { apiService } from '../Api/apiService';
+import { apiService } from '../api2/apiService';
 
 interface UseApiOptions {
   url: string;

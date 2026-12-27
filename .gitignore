@@ -8,6 +8,7 @@ dist
 build
 *.tsbuildinfo
 **/generated
+!apps/admin/src/api/generated
 
 # Environment variables
 **/.env

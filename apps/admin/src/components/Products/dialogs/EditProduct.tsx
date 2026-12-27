@@ -1,4 +1,4 @@
-import productService from '@/Api/service/productService';
+import productService from '@/api2/service/productService';
 import ImageUpload from '@/components/custom/ImageUpload/comp/ImageUpload';
 import InputNumberForm from '@/components/custom/InputNumberForm/InputNumberForm';
 import SelectForm from '@/components/custom/SelectForm/SelectForm';
@@ -98,7 +98,7 @@ const EditProduct = () => {
             <DialogDescription className='text-center'>Fill the form below to update the product.</DialogDescription>
             <Separator />
           </DialogHeader>
-          <div className='scrollbar-thin scrollbar-thumb-neutral-300 scrollbar-track-transparent hover:scrollbar-thumb-neutral-400 min-h-0 flex-1 overflow-y-auto overscroll-contain pr-2'>
+          <div className='min-h-0 flex-1 scrollbar-thin scrollbar-thumb-neutral-300 scrollbar-track-transparent overflow-y-auto overscroll-contain pr-2 hover:scrollbar-thumb-neutral-400'>
             <FieldGroup>
               <Controller
                 name='name'
@@ -130,7 +130,7 @@ const EditProduct = () => {
                       aria-invalid={fieldState.invalid}
                       aria-rowcount={3}
                       placeholder='Description'
-                      className='scrollbar-thin scrollbar-thumb-neutral-300 scrollbar-track-transparent hover:scrollbar-thumb-neutral-400 max-h-42 overscroll-contain'
+                      className='max-h-42 scrollbar-thin scrollbar-thumb-neutral-300 scrollbar-track-transparent overscroll-contain hover:scrollbar-thumb-neutral-400'
                     />
                     <FieldError errors={[fieldState.error]} />
                   </Field>

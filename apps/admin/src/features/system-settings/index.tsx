@@ -3,7 +3,7 @@ import { AlertCircle, BookOpen, CalendarClock, RefreshCw } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import systemSettingService from '@/Api/service/systemSettingService';
+import systemSettingService from '@/api2/service/systemSettingService';
 import { Button } from '@/components/ui/button';
 import BreadcrumbHeader from '@/pages/Header';
 

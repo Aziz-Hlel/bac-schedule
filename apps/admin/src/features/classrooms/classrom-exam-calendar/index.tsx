@@ -5,7 +5,8 @@ import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 import z from 'zod';
 
-import classroomService from '@/Api/service/classroomService';
+import { getApiErrorMessage } from '@/api/errors';
+import { listClassroomExamSessionsOptions } from '@/api/generated/@tanstack/react-query.gen';
 import { useCurrentSchool } from '@/contexts/CurrentSchoolContext';
 
 import { CalendarHeader } from './components/CalendarHeader';
@@ -35,9 +36,8 @@ export const ClassroomExamCalendar: React.FC = () => {
 
   // Fetch classroom exams
   const { data, isLoading, isError, error, refetch } = useQuery({
-    queryKey: ['classrooms', schoolId, validClassroomId, 'exams'],
-    queryFn: () => classroomService.getExams({ schoolId, id: validClassroomId }),
-    enabled: Boolean(schoolId && validClassroomId),
+    ...listClassroomExamSessionsOptions({ path: { schoolId, classroomId: validClassroomId } }),
+    enabled: parsed.success,
   });
 
   const examSessions = useMemo(() => data?.data ?? [], [data]);
@@ -100,7 +100,7 @@ export const ClassroomExamCalendar: React.FC = () => {
             <div>
               <p className='text-destructive font-semibold'>{t('calendar.error.title')}</p>
               <p className='text-muted-foreground mt-1 text-xs'>
-                {(error as Error)?.message || t('calendar.error.fallback')}
+                {getApiErrorMessage(error, t('calendar.error.fallback'))}
               </p>
             </div>
             <Button variant='outline' size='sm' onClick={() => refetch()}>

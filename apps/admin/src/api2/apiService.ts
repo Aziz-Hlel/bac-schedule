@@ -1,7 +1,8 @@
 import { AxiosError, type AxiosInstance, type AxiosRequestConfig } from 'axios';
 import axios from 'axios';
 import ENV from '../config/env.variables';
-import { jwtTokenManager } from './token/JwtTokenManager.class';
+import { refreshAccessToken } from '@/api/client';
+import { tokenManager } from '@/api/token-manager';
 import { apiErrorResponseSchema, type ApiErrorResponse, type ApiResponse } from '../types/api/ApiResponse';
 import toastWrapper from '@/utils/toastWrapper';
 import { ApiError } from './ApiError';
@@ -35,8 +36,8 @@ class ApiService {
 
   private setupInterceptors(): void {
     this.api.interceptors.request.use(
-      async (config) => {
-        const token = await jwtTokenManager.getAccessToken();
+      (config) => {
+        const token = tokenManager.getAccessToken();
         if (token) {
           config.headers = config.headers ?? {};
           config.headers.Authorization = `Bearer ${token}`;
@@ -61,7 +62,7 @@ class ApiService {
         if (status === 401) {
           // Already retried once → hard fail
           if (originalRequest.__retry) {
-            jwtTokenManager.clearTokens();
+            tokenManager.clearAccessToken();
             window.location.href = '/signin';
             return Promise.reject(error);
           }
@@ -91,7 +92,7 @@ class ApiService {
             return this.api(originalRequest);
           } catch (refreshError) {
             this.processQueue(refreshError, null);
-            jwtTokenManager.clearTokens();
+            tokenManager.clearAccessToken();
             window.location.href = '/signin';
             return Promise.reject(refreshError);
           } finally {
@@ -126,7 +127,7 @@ class ApiService {
 
   // Refresh access token
   private async refreshAccessToken(): Promise<string> {
-    const newAccessToken = await jwtTokenManager.refreshAccessToken();
+    const newAccessToken = await refreshAccessToken();
     if (!newAccessToken) {
       throw new Error('Failed to refresh access token');
     }

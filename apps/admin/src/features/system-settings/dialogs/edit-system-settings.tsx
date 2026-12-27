@@ -6,7 +6,7 @@ import { Controller, useForm, type SubmitHandler } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import systemSettingService from '@/Api/service/systemSettingService';
+import systemSettingService from '@/api2/service/systemSettingService';
 import type { SystemSettingResponse } from '@bac/contracts/schemas/systemSetting/systemSettingResponse';
 import {
   updateSystemSettingInputSchema,

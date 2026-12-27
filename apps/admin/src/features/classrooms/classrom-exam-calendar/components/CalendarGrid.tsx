@@ -1,4 +1,4 @@
-import type { ExamSessionRes } from '@bac/contracts/schemas/examSession/response';
+import type { ExamSessionSummaryRes } from '@/api/generated';
 import dayjs from 'dayjs';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +7,7 @@ import { ExamCard } from './ExamCard';
 
 interface CalendarGridProps {
   weekDays: dayjs.Dayjs[];
-  examSessions: ExamSessionRes[];
+  examSessions: ExamSessionSummaryRes[];
 }
 
 export const CalendarGrid: React.FC<CalendarGridProps> = ({ weekDays, examSessions }) => {
@@ -20,7 +20,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({ weekDays, examSessio
 
   // Group exams by day (YYYY-MM-DD)
   const examsByDate = React.useMemo(() => {
-    const map = new Map<string, ExamSessionRes[]>();
+    const map = new Map<string, ExamSessionSummaryRes[]>();
     for (const session of examSessions) {
       const examDateStr = dayjs(session.exam.date).format('YYYY-MM-DD');
       if (!map.has(examDateStr)) {
@@ -103,7 +103,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({ weekDays, examSessio
 
                 {/* Exam Cards placed proportionally */}
                 {daySessions.map((session) => (
-                  <ExamCard key={session.sessionId || session.exam.id} session={session} />
+                  <ExamCard key={session.id} session={session} />
                 ))}
               </div>
             );

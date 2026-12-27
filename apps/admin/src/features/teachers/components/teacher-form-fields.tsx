@@ -10,13 +10,14 @@ import {
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import type { CreateTeacherRequest } from '@bac/contracts/schemas/teacher/createTeacherRequest';
-import { SubjectEnum } from '@bac/contracts/types/enums/enums';
+import { formatEnumLabel } from '@/utils/formatEnumLabel';
+import { Gender, SubjectEnum } from '@bac/contracts2/enums/index';
+import type { CreateTeacherReq } from '@bac/contracts2/schemas/teacher/create-teacher.req';
 import { Controller, useWatch, type UseFormReturn } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 interface TeacherFormFieldsProps {
-  form: UseFormReturn<CreateTeacherRequest>;
+  form: UseFormReturn<CreateTeacherReq>;
   formId: string;
 }
 
@@ -80,6 +81,29 @@ export const TeacherFormFields = ({ form, formId }: TeacherFormFieldsProps) => {
       />
 
       <Controller
+        name='gender'
+        control={form.control}
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor={`${formId}-gender`}>{t('form.gender.label')}</FieldLabel>
+            <Select value={field.value ?? ''} onValueChange={field.onChange}>
+              <SelectTrigger id={`${formId}-gender`} aria-invalid={fieldState.invalid}>
+                <SelectValue placeholder={t('form.gender.placeholder')} />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.values(Gender).map((gender) => (
+                  <SelectItem key={gender} value={gender}>
+                    {t(`form.gender.options.${gender}`)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+          </Field>
+        )}
+      />
+
+      <Controller
         name='isTeacher'
         control={form.control}
         render={({ field, fieldState }) => (
@@ -117,7 +141,7 @@ export const TeacherFormFields = ({ form, formId }: TeacherFormFieldsProps) => {
               <SelectContent>
                 {Object.values(SubjectEnum).map((subject) => (
                   <SelectItem key={subject} value={subject}>
-                    {subject}
+                    {formatEnumLabel(subject)}
                   </SelectItem>
                 ))}
               </SelectContent>

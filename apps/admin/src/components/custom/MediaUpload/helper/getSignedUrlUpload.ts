@@ -1,4 +1,4 @@
-import { mediaService } from '@/Api/service/mediaService';
+import { mediaService } from '@/api2/service/mediaService';
 import type { IMimeType } from '@bac/contracts/schemas/media/IMimeType';
 
 import axios from 'axios';

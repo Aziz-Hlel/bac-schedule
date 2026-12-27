@@ -1,4 +1,4 @@
-import eventService from '@/Api/service/eventService';
+import eventService from '@/api2/service/eventService';
 import { Button } from '@/components/ui/button';
 import { DialogClose, DialogFooter } from '@/components/ui/dialog';
 import { FieldGroup } from '@/components/ui/field';
@@ -64,7 +64,7 @@ const UpdateDialogInner = ({ selectedRow }: { selectedRow: TableRowType }) => {
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className='flex h-full flex-col space-y-6'>
-      <div className='scrollbar-thin scrollbar-thumb-neutral-300 scrollbar-track-transparent hover:scrollbar-thumb-neutral-400 min-h-0 flex-1 overflow-y-auto overscroll-contain pr-2'>
+      <div className='min-h-0 flex-1 scrollbar-thin scrollbar-thumb-neutral-300 scrollbar-track-transparent overflow-y-auto overscroll-contain pr-2 hover:scrollbar-thumb-neutral-400'>
         <FieldGroup>
           <FormUI
             form={form}

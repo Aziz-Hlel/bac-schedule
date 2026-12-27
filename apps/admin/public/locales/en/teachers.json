@@ -12,17 +12,23 @@
     "total_other": "{{count}} teachers",
     "columns": {
       "name": "Name",
-      "publicId": "Public ID",
       "subject": "Subject",
-      "createdAt": "Created at",
       "actions": "Actions"
     },
-    "notATeacher": "Not a teacher"
+    "noSubject": "No subject"
   },
   "form": {
     "firstName": "First name",
     "lastName": "Last name",
     "publicId": "Public ID",
+    "gender": {
+      "label": "Gender",
+      "placeholder": "Select gender",
+      "options": {
+        "MALE": "Male",
+        "FEMALE": "Female"
+      }
+    },
     "isTeacher": {
       "title": "Is teacher",
       "description": "Check this box if the staff member teaches a subject."

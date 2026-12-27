@@ -1,4 +1,4 @@
-import firebaseService from '@/Api/service/firebaseService';
+import { getApiErrorMessage } from '@/api/errors';
 import { useAuthStore } from '@/store/useAuthStore';
 import { singUpSchema, type SignUpRequestSchema } from '@/types/auth/SignUpRequestDto';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -12,28 +12,15 @@ const useSignUpForm = () => {
   const signUp = useAuthStore((state) => state.register);
 
   const navigate = useNavigate();
-  const onSubmit = async (data: SignUpRequestSchema) => {
+  const onSubmit = async ({ email, password }: SignUpRequestSchema) => {
     try {
-      // const response = await register(data);
-      const firebaseResponse = await firebaseService.createUserWithEmailAndPassword(data.email, data.password);
-
-      if (firebaseResponse.success === false) {
-        form.setError(...firebaseResponse.error);
-        throw new Error('Failed to create user with firebase');
-      }
-
-      const idToken = firebaseResponse.data;
-
-      await signUp({ token: idToken });
-
-      // !
-      // if (signUpResponse.success === false) throw new Error('Failed to create user with backend');
-
+      await signUp({ email, password });
       navigate('/profile');
     } catch (error) {
-      console.log(error);
+      form.setError('root', { message: getApiErrorMessage(error, 'Failed to create your account.') });
     }
   };
+
   return {
     form,
     onSubmit,

@@ -1,19 +1,10 @@
+import type { SupervisorRole } from '@/api/generated';
 import dayjs from 'dayjs';
 import type { ParseKeys } from 'i18next';
-import type { TeacherResponse } from '@bac/contracts/schemas/teacher/teacherResponse';
-import type { SupervisorRole } from '@bac/contracts/types/enums/enums';
-
-export type SupervisorWithRole = TeacherResponse & { role: SupervisorRole };
 
 export const CALENDAR_START_HOUR = 8; // 8 AM
 export const CALENDAR_END_HOUR = 17; // 5 PM
 export const TOTAL_MINUTES = (CALENDAR_END_HOUR - CALENDAR_START_HOUR) * 60; // 9 hours = 540 minutes
-
-export const ROLE_ORDER: Record<SupervisorRole, number> = {
-  PRIMARY_MALE: 1,
-  PRIMARY_FEMALE: 2,
-  SECONDARY: 3,
-};
 
 /** `classrooms` namespace keys for each role's label. */
 export const ROLE_LABELS: Record<SupervisorRole, ParseKeys<'classrooms'>> = {
@@ -41,29 +32,8 @@ export const ROLE_COLORS: Record<SupervisorRole, { badge: string; text: string; 
 };
 
 /**
- * Sorts supervisors: PRIMARY_MALE -> PRIMARY_FEMALE -> SECONDARY
+ * Formats a subject or major enum to a human-readable title (e.g. COMPUTER_SCIENCE -> Computer Science)
  */
-export function sortSupervisors(supervisors: SupervisorWithRole[] = []): SupervisorWithRole[] {
-  return [...supervisors].sort((a, b) => {
-    const orderA = ROLE_ORDER[a.role] ?? 99;
-    const orderB = ROLE_ORDER[b.role] ?? 99;
-    if (orderA !== orderB) return orderA - orderB;
-    return `${a.lastName} ${a.firstName}`.localeCompare(`${b.lastName} ${b.firstName}`);
-  });
-}
-
-/**
- * Formats a subject enum to a human-readable title (e.g. COMPUTER_SCIENCE -> Computer Science)
- */
-export function formatSubject(subject: string): string {
-  if (!subject) return '';
-  return subject
-    .toLowerCase()
-    .split('_')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-}
-
 /**
  * Parses time string (e.g. "08:30", "08:30:00", or ISO string) to minutes from midnight
  */

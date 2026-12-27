@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSelectedRow } from '../context/selected-row-provider';
-import userService from '@/Api/service/userService';
+import userService from '@/api2/service/userService';
 import { toast } from 'sonner';
 import { Spinner } from '@/components/ui/spinner';
 import { Button } from '@/components/ui/button';

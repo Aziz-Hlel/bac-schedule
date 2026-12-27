@@ -43,27 +43,6 @@ const apiRoutes = {
     presignedUrl: () => '/media/presigned-url' as const,
   },
 
-  classroom: {
-    create: (schoolId: string) => `/schools/${schoolId}/classrooms` as const,
-    update: (schoolId: string, id: string) => `/schools/${schoolId}/classrooms/${id}` as const,
-    getPage: (schoolId: string) => `/schools/${schoolId}/classrooms` as const,
-    getById: (schoolId: string, id: string) => `/schools/${schoolId}/classrooms/${id}` as const,
-    delete: (schoolId: string, id: string) => `/schools/${schoolId}/classrooms/${id}` as const,
-    exams: (schoolId: string, id: string) => `/schools/${schoolId}/classrooms/${id}/exams` as const,
-  },
-
-  teachers: {
-    create: (schoolId: string) => `/schools/${schoolId}/teachers` as const,
-    update: (schoolId: string, id: string) => `/schools/${schoolId}/teachers/${id}` as const,
-    getPage: (schoolId: string) => `/schools/${schoolId}/teachers` as const,
-    getById: (schoolId: string, id: string) => `/schools/${schoolId}/teachers/${id}` as const,
-    delete: (schoolId: string, id: string) => `/schools/${schoolId}/teachers/${id}` as const,
-  },
-
-  exams: {
-    getCurrentTermExams: () => '/exams/term/current' as const,
-  },
-
   systemSetting: {
     get: () => '/system-settings' as const,
     update: () => '/system-settings' as const,

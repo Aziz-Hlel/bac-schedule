@@ -1,4 +1,4 @@
-import notificationService from '@/Api/service/notificationService';
+import notificationService from '@/api2/service/notificationService';
 import type { Pageable } from '@bac/contracts/types/page/Pageable';
 import { useQuery } from '@tanstack/react-query';
 import { MODULE_NAME } from '../core/core';

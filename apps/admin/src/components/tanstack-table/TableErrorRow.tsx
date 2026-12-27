@@ -1,4 +1,4 @@
-import { getApiErrorMessage } from '@/Api/errors';
+import { getApiErrorMessage } from '@/api/errors';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../ui/button';
 import { TableCell, TableRow } from '../ui/table';

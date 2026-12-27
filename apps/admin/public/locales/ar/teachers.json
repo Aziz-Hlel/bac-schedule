@@ -16,17 +16,23 @@
     "total_other": "{{count}} أستاذ",
     "columns": {
       "name": "الاسم",
-      "publicId": "المعرّف العام",
       "subject": "المادة",
-      "createdAt": "تاريخ الإنشاء",
       "actions": "الإجراءات"
     },
-    "notATeacher": "ليس أستاذًا"
+    "noSubject": "بدون مادة"
   },
   "form": {
     "firstName": "الاسم",
     "lastName": "اللقب",
     "publicId": "المعرّف العام",
+    "gender": {
+      "label": "الجنس",
+      "placeholder": "اختر الجنس",
+      "options": {
+        "MALE": "ذكر",
+        "FEMALE": "أنثى"
+      }
+    },
     "isTeacher": {
       "title": "أستاذ",
       "description": "حدّد هذا المربع إذا كان الموظف يدرّس مادة."

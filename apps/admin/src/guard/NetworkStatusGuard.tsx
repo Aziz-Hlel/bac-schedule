@@ -1,4 +1,4 @@
-import apiRoutes from '@/Api/routes/routes';
+import apiRoutes from '@/api2/routes/routes';
 import ENV from '@/config/env.variables';
 import i18n from '@/i18n';
 import toastWrapper from '@/utils/toastWrapper';

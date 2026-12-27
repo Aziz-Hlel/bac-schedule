@@ -1,6 +1,9 @@
 import { UserRole, type Prisma } from '@bac/db2/prisma';
 import { genUuid } from '../helper/generateUuid';
 
+/** Same password for every dev admin, to log in without Google. */
+export const devAdminPassword = 'Password123!';
+
 const devAdminSeedData = {
   admin1: {
     id: genUuid('admin1'),

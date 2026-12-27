@@ -5,10 +5,16 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import classroomService from '@/Api/service/classroomService';
+import { getApiErrorMessage } from '@/api/errors';
+import type { ClassroomSummaryRes } from '@/api/generated';
+import { updateClassroomMutation } from '@/api/generated/@tanstack/react-query.gen';
+import { tagKey } from '@/api/query-keys';
 import { useCurrentSchool } from '@/contexts/CurrentSchoolContext';
-import type { ClassResponse } from '@bac/contracts/schemas/class/classResponse';
-import { updateClassRequestSchema, type UpdateClassRequest } from '@bac/contracts/schemas/class/updateClassRequest';
+import { API_TAGS } from '@bac/contracts2/constants/api-tags';
+import {
+  updateClassroomReqSchema,
+  type UpdateClassroomReq,
+} from '@bac/contracts2/schemas/classroom/update-classroom.req';
 import {
   Dialog,
   DialogClose,
@@ -24,7 +30,7 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 
 interface EditClassroomProps {
-  classroom: ClassResponse;
+  classroom: ClassroomSummaryRes;
   onClose: () => void;
 }
 
@@ -33,8 +39,8 @@ export const EditClassroomDialog: React.FC<EditClassroomProps> = ({ classroom, o
   const schoolId = useCurrentSchool();
   const queryClient = useQueryClient();
 
-  const form = useForm<UpdateClassRequest>({
-    resolver: zodResolver(updateClassRequestSchema),
+  const form = useForm<UpdateClassroomReq>({
+    resolver: zodResolver(updateClassroomReqSchema),
     defaultValues: {
       name: classroom.name,
     },
@@ -47,27 +53,20 @@ export const EditClassroomDialog: React.FC<EditClassroomProps> = ({ classroom, o
   }, [classroom, form]);
 
   const { mutateAsync, isPending } = useMutation({
-    mutationFn: (data: UpdateClassRequest) =>
-      classroomService.update({
-        schoolId,
-        id: classroom.id,
-        data,
-      }),
+    ...updateClassroomMutation(),
     onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ['classrooms'],
-      });
+      queryClient.invalidateQueries({ queryKey: tagKey(API_TAGS.CLASSROOMS) });
       toast.success(t('dialogs.edit.success'));
       onClose();
     },
-    onError: (error: any) => {
-      toast.error(error?.message || t('dialogs.edit.error'));
+    onError: (error) => {
+      toast.error(getApiErrorMessage(error, t('dialogs.edit.error')));
     },
   });
 
-  const onSubmit: SubmitHandler<UpdateClassRequest> = async (data) => {
+  const onSubmit: SubmitHandler<UpdateClassroomReq> = async (data) => {
     try {
-      await mutateAsync(data);
+      await mutateAsync({ path: { schoolId, id: classroom.id }, body: data });
     } catch {
       // Handled in onError
     }

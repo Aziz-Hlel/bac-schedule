@@ -1,68 +1,53 @@
-import { getApiErrorMessage } from '@/Api/errors';
-import teacherService from '@/Api/service/teacherService';
+import { getApiErrorMessage } from '@/api/errors';
+import type { TeacherRes } from '@/api/generated';
+import { updateTeacherMutation } from '@/api/generated/@tanstack/react-query.gen';
+import { tagKey } from '@/api/query-keys';
 import { useCurrentSchool } from '@/contexts/CurrentSchoolContext';
-import type { TeacherResponse } from '@bac/contracts/schemas/teacher/teacherResponse';
-import {
-  updateTeacherRequestSchema,
-  type UpdateTeacherRequest,
-} from '@bac/contracts/schemas/teacher/updateTeacherRequest';
+import { API_TAGS } from '@bac/contracts2/constants/api-tags';
+import { updateTeacherReqSchema, type UpdateTeacherReq } from '@bac/contracts2/schemas/teacher/update-teacher.req';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { TEACHERS_QUERY_KEY } from './use-teachers';
 
-export type UpdateTeacherFormValues = UpdateTeacherRequest;
-
-const toDefaultValues = (teacher: TeacherResponse): UpdateTeacherFormValues => {
-  const base = {
-    publicId: teacher.publicId,
-    firstName: teacher.firstName,
-    lastName: teacher.lastName,
-  };
-
-  return teacher.isTeacher && teacher.subject
-    ? { ...base, isTeacher: true, subject: teacher.subject }
-    : { ...base, isTeacher: false, subject: null };
-};
+const toDefaultValues = (teacher: TeacherRes): UpdateTeacherReq => ({
+  publicId: teacher.publicId,
+  firstName: teacher.firstName,
+  lastName: teacher.lastName,
+  gender: teacher.gender,
+  isTeacher: teacher.isTeacher,
+  subject: teacher.subject,
+});
 
 interface UseUpdateTeacherOptions {
-  teacher: TeacherResponse;
-  open: boolean;
+  teacher: TeacherRes;
   onSuccess?: () => void;
 }
 
-export const useUpdateTeacher = ({ teacher, open, onSuccess }: UseUpdateTeacherOptions) => {
+export const useUpdateTeacher = ({ teacher, onSuccess }: UseUpdateTeacherOptions) => {
   const { t } = useTranslation('teachers');
   const schoolId = useCurrentSchool();
   const queryClient = useQueryClient();
 
-  const form = useForm<UpdateTeacherFormValues>({
-    resolver: zodResolver(updateTeacherRequestSchema),
+  const form = useForm<UpdateTeacherReq>({
+    resolver: zodResolver(updateTeacherReqSchema),
     defaultValues: toDefaultValues(teacher),
   });
 
-  useEffect(() => {
-    if (open) {
-      form.reset(toDefaultValues(teacher));
-    }
-  }, [open, teacher, form]);
-
   const mutation = useMutation({
-    mutationFn: teacherService.update,
+    ...updateTeacherMutation(),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: TEACHERS_QUERY_KEY });
+      await queryClient.invalidateQueries({ queryKey: tagKey(API_TAGS.TEACHERS) });
       toast.success(t('dialogs.update.success'));
       onSuccess?.();
     },
-    onError: (err) => {
-      toast.error(getApiErrorMessage(err, t('dialogs.update.error')));
+    onError: (error) => {
+      toast.error(getApiErrorMessage(error, t('dialogs.update.error')));
     },
   });
 
-  const onSubmit = (values: UpdateTeacherFormValues) => mutation.mutate({ schoolId, id: teacher.id, data: values });
+  const onSubmit = (values: UpdateTeacherReq) => mutation.mutate({ path: { schoolId, id: teacher.id }, body: values });
 
   return {
     form,

@@ -1,3 +1,4 @@
+import type { TeacherSummaryRes } from '@/api/generated';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -7,8 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import dayjs from '@/utils/dayjsConfig';
-import type { TeacherResponse } from '@bac/contracts/schemas/teacher/teacherResponse';
+import { formatEnumLabel } from '@/utils/formatEnumLabel';
 import type { ColumnDef } from '@tanstack/react-table';
 import type { TFunction } from 'i18next';
 import { MoreHorizontal, SquarePen, Trash2 } from 'lucide-react';
@@ -16,15 +16,15 @@ import { getTeacherFullName, getTeacherInitials } from '../utils/teacher-name';
 
 interface GetTeachersColumnsOptions {
   t: TFunction<['teachers', 'common']>;
-  onEditTeacher: (teacher: TeacherResponse) => void;
-  onDeleteTeacher: (teacher: TeacherResponse) => void;
+  onEditTeacher: (teacher: TeacherSummaryRes) => void;
+  onDeleteTeacher: (teacher: TeacherSummaryRes) => void;
 }
 
 export const getTeachersColumns = ({
   t,
   onEditTeacher,
   onDeleteTeacher,
-}: GetTeachersColumnsOptions): ColumnDef<TeacherResponse>[] => [
+}: GetTeachersColumnsOptions): ColumnDef<TeacherSummaryRes>[] => [
   {
     id: 'name',
     header: t('table.columns.name'),
@@ -43,26 +43,16 @@ export const getTeachersColumns = ({
     },
   },
   {
-    accessorKey: 'publicId',
-    header: t('table.columns.publicId'),
-    cell: ({ row }) => <span className='text-muted-foreground font-mono text-xs'>{row.original.publicId}</span>,
-  },
-  {
     accessorKey: 'subject',
     header: t('table.columns.subject'),
     cell: ({ row }) =>
-      row.original.isTeacher && row.original.subject ? (
-        <Badge variant='secondary'>{row.original.subject}</Badge>
+      row.original.subject ? (
+        <Badge variant='secondary'>{formatEnumLabel(row.original.subject)}</Badge>
       ) : (
         <Badge variant='outline' className='text-muted-foreground'>
-          {t('table.notATeacher')}
+          {t('table.noSubject')}
         </Badge>
       ),
-  },
-  {
-    accessorKey: 'createdAt',
-    header: t('table.columns.createdAt'),
-    cell: ({ row }) => <span className='text-muted-foreground'>{dayjs(row.original.createdAt).format('LL')}</span>,
   },
   {
     id: 'actions',

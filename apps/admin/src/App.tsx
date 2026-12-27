@@ -15,7 +15,7 @@ const App = () => {
     <ThemeProvider defaultTheme='dark' storageKey='vite-ui-theme'>
       <div dir={dir}>
         <QueryClientProvider client={queryClient}>
-          <Toaster />
+          <Toaster richColors position='top-right' />
           <NetworkStatusGuard>
             <AuthProvider>
               <RouterProvider router={router} />

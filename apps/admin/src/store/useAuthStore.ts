@@ -1,128 +1,97 @@
-import { authService } from '@/Api/service/authService';
-import { jwtTokenManager } from '@/Api/token/JwtTokenManager.class';
-import type { FirebaseSignInRequestDto } from '@/types/auth/SignInRequestDto';
-import type { AuthResponse } from '@bac/contracts/schemas/auth/authResponse';
+import { refreshAccessToken, setOnUnauthorized } from '@/api/client';
+import {
+  getMe,
+  login,
+  logout,
+  oauthLogin,
+  register,
+  type LoginInput,
+  type MeRes,
+  type OauthReq,
+  type RegisterInput,
+} from '@/api/generated';
+import { tokenManager } from '@/api/token-manager';
+import queryClient from '@/config/react-query';
 import { create } from 'zustand';
 
 type AuthStatus = 'idle' | 'loading' | 'authenticated' | 'unauthenticated';
 
 type AuthStore = {
   status: AuthStatus;
-  currentUser: null | AuthResponse;
+  currentUser: MeRes | null;
+  /** The school of the logged-in admin. A super admin has none. */
   currentSchool: string | null;
   bootstrap: () => Promise<void>;
-  login: (payload: FirebaseSignInRequestDto) => Promise<void>;
-  register: (payload: FirebaseSignInRequestDto) => Promise<void>;
-  oAuthLogin: (payload: FirebaseSignInRequestDto) => Promise<void>;
-  logout: () => void;
+  /** These throw the server's error when they fail, see `getApiErrorMessage`. */
+  login: (credentials: LoginInput) => Promise<void>;
+  register: (credentials: RegisterInput) => Promise<void>;
+  oAuthLogin: (payload: OauthReq) => Promise<void>;
+  logout: () => Promise<void>;
 };
 
-const fetchCurrentUser = async (): Promise<AuthResponse | null> => {
-  try {
-    const response = await authService.me();
-    return response.success ? response.data : null;
-  } catch (error) {
-    console.log('something went wrong while fetching current user', error);
-    return null;
-  }
-};
+export const useAuthStore = create<AuthStore>((set) => {
+  const endSession = () => {
+    tokenManager.clearAccessToken();
+    // The cache belongs to the user who is leaving.
+    queryClient.clear();
+    set({ status: 'unauthenticated', currentUser: null, currentSchool: null });
+  };
 
-const loginFunc = async (payload: FirebaseSignInRequestDto) => {
-  try {
-    const response = await authService.signIn(payload);
-    return response.success ? response.data : null;
-  } catch (error) {
-    console.log('something went wrong while logging in', error);
-    return null;
-  }
-};
-
-const oAuthLoginFunc = async (payload: FirebaseSignInRequestDto) => {
-  try {
-    const response = await authService.oAuthSignIn(payload);
-    return response.success ? response.data : null;
-  } catch (error) {
-    console.log('something went wrong while logging in with oAuth', error);
-    return null;
-  }
-};
-
-export const useAuthStore = create<AuthStore>((set) => ({
-  status: 'idle',
-  currentUser: null,
-  currentSchool: '04a16076-5025-581b-bc55-c805fb8402f1',
-
-  bootstrap: async () => {
+  const startSession = async (getAccessToken: () => Promise<string | null>) => {
     set({ status: 'loading' });
 
-    const token = await jwtTokenManager.getAccessToken();
+    try {
+      const accessToken = await getAccessToken();
+      if (!accessToken) return endSession();
 
-    if (!token) {
-      set({ status: 'unauthenticated' });
-      return;
+      tokenManager.setAccessToken(accessToken);
+
+      const { data } = await getMe({ throwOnError: true });
+      const me = data.data;
+
+      set({ status: 'authenticated', currentUser: me, currentSchool: me.school?.id ?? null });
+    } catch (error) {
+      endSession();
+      throw error;
     }
+  };
 
-    const user = await fetchCurrentUser();
-    if (!user) {
-      set({ status: 'unauthenticated' });
-      return;
-    }
-    set({ status: 'authenticated', currentUser: user });
-  },
+  setOnUnauthorized(endSession);
 
-  register: async (payload: FirebaseSignInRequestDto) => {
-    set({ status: 'loading' });
+  return {
+    status: 'idle',
+    currentUser: null,
+    currentSchool: null,
 
-    const signUpResponse = await loginFunc(payload);
+    bootstrap: async () => {
+      try {
+        await startSession(refreshAccessToken);
+      } catch (error) {
+        console.error('Failed to restore the session', error);
+      }
+    },
 
-    if (!signUpResponse) {
-      set({ status: 'unauthenticated' });
-      return;
-    }
+    login: (credentials) =>
+      startSession(async () => {
+        const { data } = await login({ body: credentials, throwOnError: true });
+        return data.data.accessToken;
+      }),
 
-    const user = await fetchCurrentUser();
+    register: (credentials) =>
+      startSession(async () => {
+        const { data } = await register({ body: credentials, throwOnError: true });
+        return data.data.accessToken;
+      }),
 
-    set({ currentUser: user });
-    await jwtTokenManager.refreshAccessToken();
-    set({ status: 'authenticated' });
-  },
+    oAuthLogin: (payload) =>
+      startSession(async () => {
+        const { data } = await oauthLogin({ body: payload, throwOnError: true });
+        return data.data.accessToken;
+      }),
 
-  login: async (payload: FirebaseSignInRequestDto) => {
-    set({ status: 'loading' });
-
-    const signInResponse = await loginFunc(payload);
-
-    if (!signInResponse) {
-      set({ status: 'unauthenticated' });
-      return;
-    }
-
-    const user = await fetchCurrentUser();
-
-    set({ currentUser: user });
-    await jwtTokenManager.refreshAccessToken();
-    set({ status: 'authenticated' });
-  },
-
-  oAuthLogin: async (payload: FirebaseSignInRequestDto) => {
-    set({ status: 'loading' });
-
-    const signInResponse = await oAuthLoginFunc(payload);
-
-    if (!signInResponse) {
-      set({ status: 'unauthenticated' });
-      return;
-    }
-
-    const user = await fetchCurrentUser();
-
-    set({ currentUser: user });
-    await jwtTokenManager.refreshAccessToken();
-    set({ status: 'authenticated' });
-  },
-
-  logout: () => {
-    jwtTokenManager.clearTokens();
-    set({ status: 'unauthenticated' });
-  },
-}));
+    logout: async () => {
+      await logout();
+      endSession();
+    },
+  };
+});

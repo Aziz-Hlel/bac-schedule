@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useUser } from '@/contexts/user-sessions-context';
-import PERMISSION_SCORE from '@bac/contracts/utils/PermissionScore';
+import PERMISSION_SCORE from '@/utils/permissionScore';
 import type { Row } from '@tanstack/react-table';
 import React, { Fragment } from 'react';
 import { useSelectedRow } from '../../context/selected-row-provider';
@@ -32,7 +32,7 @@ type RowActionState = {
 };
 
 const ActionsColumn = ({ row }: { row: Row<TableRowType> }) => {
-  const userRole = useUser().userRole;
+  const userRole = useUser().user.role;
   const { handleDialogChange, setCurrentRow } = useSelectedRow();
 
   const canActOnUser = PERMISSION_SCORE[userRole] >= PERMISSION_SCORE.ADMIN;

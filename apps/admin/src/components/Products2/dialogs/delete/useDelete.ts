@@ -1,4 +1,4 @@
-import { ApiError } from '@/Api/ApiError';
+import { ApiError } from '@/api2/ApiError';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { isAxiosError } from 'axios';
 import { toast } from 'sonner';

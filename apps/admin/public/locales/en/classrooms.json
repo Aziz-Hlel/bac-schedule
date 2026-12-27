@@ -24,8 +24,10 @@
       "add": "Add Classroom"
     },
     "card": {
-      "created": "Created {{date}}",
-      "actions": "Classroom actions"
+      "actions": "Classroom actions",
+      "examCount_zero": "No exams",
+      "examCount_one": "{{count}} exam",
+      "examCount_other": "{{count}} exams"
     },
     "pagination": {
       "showingAll_one": "Showing <bold>{{count}}</bold> classroom",
@@ -38,7 +40,7 @@
       "title": "Add Classroom",
       "description": "Create a new classroom to organize exams and manage schedules.",
       "nameLabel": "Classroom Name",
-      "namePlaceholder": "e.g. Grade 12 - Section A",
+      "namePlaceholder": "e.g. A1",
       "submit": "Create",
       "success": "Classroom created successfully",
       "error": "Failed to create classroom"

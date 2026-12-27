@@ -12,8 +12,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Controller, useForm, type SubmitHandler } from 'react-hook-form';
 import { useSelectedRow } from '../context/selected-row-provider';
 
-import { ApiError } from '@/Api/ApiError';
-import productService from '@/Api/service/productService';
+import { ApiError } from '@/api2/ApiError';
+import productService from '@/api2/service/productService';
 import ImageUpload from '@/components/custom/ImageUpload/comp/ImageUpload';
 import InputNumberForm from '@/components/custom/InputNumberForm/InputNumberForm';
 import SelectForm from '@/components/custom/SelectForm/SelectForm';
@@ -104,7 +104,7 @@ const AddProduct = () => {
             <DialogTitle className='bg-__tw_debug'>Create Product</DialogTitle>
             <DialogDescription>Fill the form below to create a new product.</DialogDescription>
           </DialogHeader>
-          <div className='scrollbar-thin scrollbar-thumb-neutral-300 scrollbar-track-transparent hover:scrollbar-thumb-neutral-400 min-h-0 flex-1 overflow-y-auto overscroll-contain pr-2'>
+          <div className='min-h-0 flex-1 scrollbar-thin scrollbar-thumb-neutral-300 scrollbar-track-transparent overflow-y-auto overscroll-contain pr-2 hover:scrollbar-thumb-neutral-400'>
             <FieldGroup>
               <Controller
                 name='name'

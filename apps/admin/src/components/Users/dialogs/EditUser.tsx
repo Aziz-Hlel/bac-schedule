@@ -1,4 +1,4 @@
-import userService from '@/Api/service/userService';
+import userService from '@/api2/service/userService';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -30,7 +30,7 @@ import {
   updateUserProfileRequestSchema,
   type UpdateUserProfileRequest,
 } from '@bac/contracts/schemas/profile/updateUserProfileRequest';
-import PERMISSION_SCORE from '@bac/contracts/utils/PermissionScore';
+import PERMISSION_SCORE from '@/utils/permissionScore';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Controller, useForm, type SubmitHandler } from 'react-hook-form';
@@ -43,7 +43,7 @@ const EditUser = () => {
   if (!currentRow) throw new Error('No user selected');
   const queryClient = useQueryClient();
 
-  const { userRole: role } = useUser();
+  const { role } = useUser().user;
 
   const { mutateAsync, isPending } = useMutation({
     mutationKey: ['users', 'update'],

@@ -11,7 +11,7 @@ import {
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import productService from '@/Api/service/productService';
+import productService from '@/api2/service/productService';
 
 const DeleteProduct = () => {
   const { handleCancel, openDialog, currentRow } = useSelectedRow();

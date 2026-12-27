@@ -3,9 +3,12 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Trans, useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import classroomService from '@/Api/service/classroomService';
+import { getApiErrorMessage } from '@/api/errors';
+import type { ClassroomSummaryRes } from '@/api/generated';
+import { deleteClassroomMutation } from '@/api/generated/@tanstack/react-query.gen';
+import { tagKey } from '@/api/query-keys';
 import { useCurrentSchool } from '@/contexts/CurrentSchoolContext';
-import type { ClassResponse } from '@bac/contracts/schemas/class/classResponse';
+import { API_TAGS } from '@bac/contracts2/constants/api-tags';
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -19,7 +22,7 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 
 interface DeleteClassroomProps {
-  classroom: ClassResponse;
+  classroom: ClassroomSummaryRes;
   onClose: () => void;
 }
 
@@ -29,26 +32,20 @@ export const DeleteClassroomDialog: React.FC<DeleteClassroomProps> = ({ classroo
   const queryClient = useQueryClient();
 
   const { mutateAsync, isPending } = useMutation({
-    mutationFn: () =>
-      classroomService.delete({
-        schoolId,
-        id: classroom.id,
-      }),
+    ...deleteClassroomMutation(),
     onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ['classrooms'],
-      });
+      queryClient.invalidateQueries({ queryKey: tagKey(API_TAGS.CLASSROOMS) });
       toast.success(t('dialogs.delete.success'));
       onClose();
     },
-    onError: (error: any) => {
-      toast.error(error?.message || t('dialogs.delete.error'));
+    onError: (error) => {
+      toast.error(getApiErrorMessage(error, t('dialogs.delete.error')));
     },
   });
 
   const handleDelete = async () => {
     try {
-      await mutateAsync();
+      await mutateAsync({ path: { schoolId, id: classroom.id } });
     } catch {
       // Handled in onError
     }

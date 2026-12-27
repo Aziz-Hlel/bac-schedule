@@ -20,9 +20,9 @@ export function createExpressApp() {
 
   app.use(cookieParser());
 
-  app.use(securityMiddleware());
-
   app.use(corsMiddleware());
+
+  app.use(securityMiddleware());
 
   app.use(pinoHttpLoggerMiddleware);
 

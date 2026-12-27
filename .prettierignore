@@ -35,3 +35,6 @@ tmp/
 # .vscode/
 .idea/
 .DS_Store
+
+# Generated API client
+apps/admin/src/api/generated

@@ -1,5 +1,7 @@
-import classroomService from '@/Api/service/classroomService';
-import { examService } from '@/Api/service/examsService';
+import { getApiErrorMessage } from '@/api/errors';
+import type { ExamSessionSummaryRes, ExamSummaryRes } from '@/api/generated';
+import { listExamsByMajorOptions, setClassroomExamSessionsMutation } from '@/api/generated/@tanstack/react-query.gen';
+import { tagKey } from '@/api/query-keys';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -16,13 +18,11 @@ import { FieldError, FieldGroup } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { useCurrentSchool } from '@/contexts/CurrentSchoolContext';
+import { API_TAGS } from '@bac/contracts2/constants/api-tags';
 import {
-  updateClassroomExamReqSchema,
-  type UpdateClassroomExamReq,
-} from '@bac/contracts/schemas/class/updateClassroomExamReq';
-import type { CurrentTermExams } from '@bac/contracts/schemas/exam/CurrentTermExamsRes';
-import type { ExamResponse } from '@bac/contracts/schemas/exam/examResponse';
-import type { ExamSessionRes } from '@bac/contracts/schemas/examSession/response';
+  setExamSessionsReqSchema,
+  type SetExamSessionsReq,
+} from '@bac/contracts2/schemas/exam-session/set-exam-sessions.req';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
@@ -31,10 +31,11 @@ import React, { useMemo, useState } from 'react';
 import { Controller, useForm, type SubmitHandler } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import { formatEnumLabel } from '@/utils/formatEnumLabel';
 
 interface UpdateClassroomExamsProps {
   onClose: () => void;
-  currentExams: ExamSessionRes[];
+  currentExams: ExamSessionSummaryRes[];
   classroomId: string;
 }
 
@@ -48,93 +49,59 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
   const queryClient = useQueryClient();
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Initial default values from current exams
-  const defaultValues: UpdateClassroomExamReq = useMemo(
-    () => ({
-      examIds: currentExams.map((session) => session.exam.id),
-    }),
-    [currentExams],
-  );
+  // Every exam of the current term, grouped by major
+  const { data, isLoading, isError, error } = useQuery(listExamsByMajorOptions());
+  const examsByMajor = data?.data;
 
-  const form = useForm<UpdateClassroomExamReq>({
-    resolver: zodResolver(updateClassroomExamReqSchema),
-    defaultValues,
+  const { majorGroups, electiveExams, allExamIds } = useMemo(() => {
+    const { ELECTIVE: electiveExams = [], ...majors } = examsByMajor ?? {};
+    const majorGroups = Object.entries(majors).map(([name, exams]) => ({ name, exams }));
+    const allExamIds = [...majorGroups.flatMap((major) => major.exams), ...electiveExams].map((exam) => exam.id);
+
+    return { majorGroups, electiveExams, allExamIds };
+  }, [examsByMajor]);
+
+  // `currentExams` has both terms, but only the exams of the current term can be saved.
+  const values: SetExamSessionsReq | undefined = useMemo(() => {
+    if (!examsByMajor) return undefined;
+
+    const currentTermIds = new Set(allExamIds);
+    return { examIds: currentExams.map((session) => session.exam.id).filter((id) => currentTermIds.has(id)) };
+  }, [examsByMajor, allExamIds, currentExams]);
+
+  const form = useForm<SetExamSessionsReq>({
+    resolver: zodResolver(setExamSessionsReqSchema),
+    defaultValues: { examIds: [] },
+    values,
   });
-
-  // Fetch all exams for current term (majors + electives)
-  const { data: termExamsRes, isLoading } = useQuery({
-    queryKey: ['exams', 'term', 'current'],
-    queryFn: () => examService.getCurrentTermExams(),
-  });
-
-  const termExamsData: CurrentTermExams[] = useMemo(() => {
-    return termExamsRes?.data ?? [];
-  }, [termExamsRes]);
-
-  // Separate regular majors from Electives
-  const { majorGroups, electiveGroup } = useMemo(() => {
-    const majors: CurrentTermExams[] = [];
-    let electives: CurrentTermExams | null = null;
-
-    for (const group of termExamsData) {
-      if (group.name === 'Electives') {
-        electives = group;
-      } else {
-        majors.push(group);
-      }
-    }
-
-    return { majorGroups: majors, electiveGroup: electives };
-  }, [termExamsData]);
-
-  // All available exam IDs
-  const allExamIds = useMemo(() => {
-    const ids: string[] = [];
-    for (const group of termExamsData) {
-      for (const exam of group.exams) {
-        ids.push(exam.id);
-      }
-    }
-    return ids;
-  }, [termExamsData]);
 
   // Mutation to update classroom exams
   const { mutateAsync, isPending } = useMutation({
-    mutationFn: (data: UpdateClassroomExamReq) =>
-      classroomService.updateExams({
-        schoolId,
-        id: classroomId,
-        data,
-      }),
+    ...setClassroomExamSessionsMutation(),
     onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ['classrooms', schoolId, classroomId, 'exams'],
-      });
+      queryClient.invalidateQueries({ queryKey: tagKey(API_TAGS.EXAM_SESSIONS) });
+      queryClient.invalidateQueries({ queryKey: tagKey(API_TAGS.CLASSROOMS) });
       toast.success(t('calendar.updateExams.success'));
       onClose();
     },
-    onError: (error: any) => {
-      toast.error(error?.message || t('calendar.updateExams.error'));
+    onError: (error) => {
+      toast.error(getApiErrorMessage(error, t('calendar.updateExams.error')));
     },
   });
 
-  const onSubmit: SubmitHandler<UpdateClassroomExamReq> = async (data) => {
+  const onSubmit: SubmitHandler<SetExamSessionsReq> = async (data) => {
     try {
-      await mutateAsync(data);
+      await mutateAsync({ path: { schoolId, classroomId }, body: data });
     } catch {
       // Handled in onError
     }
   };
 
   // Filter helper for search
-  const filterExams = (exams: ExamResponse[]) => {
+  const filterExams = (exams: ExamSummaryRes[]) => {
     if (!searchQuery.trim()) return exams;
     const query = searchQuery.trim().toLowerCase();
-    return exams.filter((exam) => exam.subject.toLowerCase().includes(query));
-  };
-
-  const formatSubjectName = (subject: string) => {
-    return subject.replace(/_/g, ' ');
+    return exams.filter((exam) => formatEnumLabel(exam.subject).toLowerCase().includes(query));
   };
 
   return (
@@ -213,7 +180,7 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                     field.onChange(Array.from(next));
                   };
 
-                  const toggleGroup = (exams: ExamResponse[]) => {
+                  const toggleGroup = (exams: ExamSummaryRes[]) => {
                     const groupExamIds = exams.map((e) => e.id);
                     const allSelected = groupExamIds.every((id) => selectedSet.has(id));
                     const next = new Set(selectedSet);
@@ -236,6 +203,10 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                           <Spinner className='text-primary h-8 w-8' />
                           <p className='text-muted-foreground text-xs'>{t('calendar.updateExams.loading')}</p>
                         </div>
+                      ) : isError ? (
+                        <p className='text-destructive py-16 text-center text-sm'>
+                          {getApiErrorMessage(error, t('common:states.loadFailed'))}
+                        </p>
                       ) : (
                         <div className='space-y-6'>
                           {/* Majors Grid */}
@@ -262,7 +233,7 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
 
                                 return (
                                   <div
-                                    key={major.id || major.name}
+                                    key={major.name}
                                     className='border-border bg-card/60 hover:border-border/80 flex flex-col rounded-xl border p-4 shadow-xs transition-all duration-200'
                                   >
                                     {/* Major Header with Select All Checkbox */}
@@ -272,8 +243,8 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                                           checked={isIndeterminate ? 'indeterminate' : isAllSelected}
                                           onCheckedChange={() => toggleGroup(major.exams)}
                                         />
-                                        <span className='text-foreground text-sm font-semibold capitalize'>
-                                          {major.name.toLowerCase()}
+                                        <span className='text-foreground text-sm font-semibold'>
+                                          {formatEnumLabel(major.name)}
                                         </span>
                                       </label>
                                       <Badge
@@ -307,23 +278,19 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                                                   checked={isChecked}
                                                   onCheckedChange={() => toggleExam(exam.id)}
                                                 />
-                                                <span className='truncate font-medium capitalize'>
-                                                  {formatSubjectName(exam.subject.toLowerCase())}
+                                                <span className='truncate font-medium'>
+                                                  {formatEnumLabel(exam.subject)}
                                                 </span>
                                               </div>
                                               <div className='text-muted-foreground flex shrink-0 items-center gap-2 text-[11px]'>
-                                                {exam.date && (
-                                                  <span className='flex items-center gap-1'>
-                                                    <Calendar className='h-3 w-3' />
-                                                    {dayjs(exam.date).format('MMM D')}
-                                                  </span>
-                                                )}
-                                                {exam.startTime && exam.endTime && (
-                                                  <span className='flex items-center gap-1'>
-                                                    <Clock className='h-3 w-3' />
-                                                    {exam.startTime} - {exam.endTime}
-                                                  </span>
-                                                )}
+                                                <span className='flex items-center gap-1'>
+                                                  <Calendar className='h-3 w-3' />
+                                                  {dayjs(exam.date).format('MMM D')}
+                                                </span>
+                                                <span className='flex items-center gap-1'>
+                                                  <Clock className='h-3 w-3' />
+                                                  {exam.startTime} - {exam.endTime}
+                                                </span>
                                               </div>
                                             </label>
                                           );
@@ -337,7 +304,7 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                           </div>
 
                           {/* Optional / Elective Exams Section */}
-                          {electiveGroup && electiveGroup.exams.length > 0 && (
+                          {electiveExams.length > 0 && (
                             <div className='pt-2'>
                               <div className='mb-3 flex items-center gap-2'>
                                 <Sparkles className='h-4 w-4 text-purple-500' />
@@ -353,8 +320,8 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                               </div>
 
                               {(() => {
-                                const filteredElectives = filterExams(electiveGroup.exams);
-                                const electiveIds = electiveGroup.exams.map((e) => e.id);
+                                const filteredElectives = filterExams(electiveExams);
+                                const electiveIds = electiveExams.map((e) => e.id);
                                 const selectedElectivesCount = electiveIds.filter((id) => selectedSet.has(id)).length;
                                 const isAllElectivesSelected =
                                   electiveIds.length > 0 && selectedElectivesCount === electiveIds.length;
@@ -366,7 +333,7 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                                       <label className='flex cursor-pointer items-center gap-2.5 select-none'>
                                         <Checkbox
                                           checked={isElectivesIndeterminate ? 'indeterminate' : isAllElectivesSelected}
-                                          onCheckedChange={() => toggleGroup(electiveGroup.exams)}
+                                          onCheckedChange={() => toggleGroup(electiveExams)}
                                         />
                                         <span className='text-foreground text-sm font-semibold'>
                                           {t('calendar.updateExams.selectAllElectives')}
@@ -376,7 +343,7 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                                         variant={selectedElectivesCount > 0 ? 'default' : 'outline'}
                                         className='h-5 bg-purple-600 px-2 text-[11px] font-medium text-white hover:bg-purple-600'
                                       >
-                                        {selectedElectivesCount}/{electiveGroup.exams.length}
+                                        {selectedElectivesCount}/{electiveExams.length}
                                       </Badge>
                                     </div>
 
@@ -402,8 +369,8 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
                                                   checked={isChecked}
                                                   onCheckedChange={() => toggleExam(exam.id)}
                                                 />
-                                                <span className='truncate font-medium capitalize'>
-                                                  {formatSubjectName(exam.subject.toLowerCase())}
+                                                <span className='truncate font-medium'>
+                                                  {formatEnumLabel(exam.subject)}
                                                 </span>
                                               </div>
                                               <Badge
@@ -444,7 +411,8 @@ export const UpdateClassroomExamsDialog: React.FC<UpdateClassroomExamsProps> = (
               </DialogClose>
               <Button
                 type='submit'
-                disabled={isPending}
+                // Saving replaces the whole list, so never do it before the exams are loaded.
+                disabled={isPending || !examsByMajor}
                 className='bg-primary text-primary-foreground hover:bg-primary/90 h-9 min-w-28 gap-2 text-xs'
               >
                 {isPending ? <Spinner className='h-4 w-4' /> : t('common:actions.save')}

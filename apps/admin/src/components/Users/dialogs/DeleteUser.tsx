@@ -9,7 +9,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import userService from '@/Api/service/userService';
+import userService from '@/api2/service/userService';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 

@@ -12,7 +12,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { useSelectedRow } from '../../context/selected-row-provider';
 
-import notificationService from '@/Api/service/notificationService';
+import notificationService from '@/api2/service/notificationService';
 import { Button } from '@/components/ui/button';
 import { FieldGroup } from '@/components/ui/field';
 import { Spinner } from '@/components/ui/spinner';
@@ -88,7 +88,7 @@ const CreateDialog = () => {
             <DialogTitle className='bg-__tw_debug'>{TableData.AddDialog.title}</DialogTitle>
             <DialogDescription>{TableData.AddDialog.description}</DialogDescription>
           </DialogHeader>
-          <div className='scrollbar-thin scrollbar-thumb-neutral-300 scrollbar-track-transparent hover:scrollbar-thumb-neutral-400 min-h-0 flex-1 overflow-y-auto overscroll-contain pr-2'>
+          <div className='min-h-0 flex-1 scrollbar-thin scrollbar-thumb-neutral-300 scrollbar-track-transparent overflow-y-auto overscroll-contain pr-2 hover:scrollbar-thumb-neutral-400'>
             <FieldGroup>
               <FormUI form={form} initMedia={null} />
             </FieldGroup>

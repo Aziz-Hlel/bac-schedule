@@ -1,9 +1,8 @@
-import type { TeacherResponse } from '@bac/contracts/schemas/teacher/teacherResponse';
+import type { TeacherSummaryRes } from '@/api/generated';
 
-export const getTeacherFullName = (teacher: TeacherResponse): string =>
-  [teacher.firstName, teacher.lastName].filter(Boolean).join(' ').trim() || teacher.publicId;
+type TeacherName = Pick<TeacherSummaryRes, 'firstName' | 'lastName'>;
 
-export const getTeacherInitials = (teacher: TeacherResponse): string => {
-  const initials = [teacher.firstName?.[0], teacher.lastName?.[0]].filter(Boolean).join('').toUpperCase();
-  return initials || teacher.publicId.slice(0, 2).toUpperCase();
-};
+export const getTeacherFullName = ({ firstName, lastName }: TeacherName): string => `${firstName} ${lastName}`;
+
+export const getTeacherInitials = ({ firstName, lastName }: TeacherName): string =>
+  `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase();

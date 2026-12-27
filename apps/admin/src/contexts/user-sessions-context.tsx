@@ -1,9 +1,9 @@
+import type { MeRes } from '@/api/generated';
 import { useAuthStore } from '@/store/useAuthStore';
-import type { UserProfileResponse } from '@bac/contracts/schemas/profile/UserProfileResponse';
 import { createContext, useContext } from 'react';
 import { Outlet } from 'react-router';
 
-const UserSessionContext = createContext<UserProfileResponse | undefined>(undefined);
+const UserSessionContext = createContext<MeRes | undefined>(undefined);
 
 export function UserSessionProvider() {
   const currentUser = useAuthStore((state) => state.currentUser);
@@ -17,7 +17,7 @@ export function UserSessionProvider() {
   );
 }
 
-export const useUser = (): UserProfileResponse => {
+export const useUser = (): MeRes => {
   const user = useContext(UserSessionContext);
 
   if (user === undefined) {

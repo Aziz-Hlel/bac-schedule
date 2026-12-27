@@ -12,5 +12,6 @@ export const API_TAGS = {
   HEALTH: 'Health',
   PROFILES: 'Profiles',
   SCHOOLS: 'Schools',
+  SYSTEM_SETTINGS: 'System settings',
   TEACHERS: 'Teachers',
 } as const;

@@ -4,9 +4,11 @@ import { Button } from '@/components/ui/button';
 import { useAuthStore } from '@/store/useAuthStore';
 
 const Profile = () => {
-  const user = useAuthStore((state) => state.currentUser);
+  const currentUser = useAuthStore((state) => state.currentUser);
   const logout = useAuthStore((state) => state.logout);
-  if (!user) return <>User is either null or undefined</>;
+  if (!currentUser) return <>User is either null or undefined</>;
+
+  const { user, profile } = currentUser;
 
   return (
     <>
@@ -28,11 +30,11 @@ const Profile = () => {
               </div>
               <div className='flex items-end space-x-2'>
                 <Label className='text-xl'>Username : </Label>
-                <p>{user.username}</p>
+                <p>{profile?.username ?? user.suggestedUsername}</p>
               </div>
               <div className='flex items-end space-x-2'>
                 <Label className='text-xl'>Role : </Label>
-                <p>{user.userRole}</p>
+                <p>{user.role}</p>
               </div>
             </div>
           </CardContent>

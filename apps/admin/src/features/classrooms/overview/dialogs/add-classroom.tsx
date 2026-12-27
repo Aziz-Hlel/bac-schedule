@@ -5,9 +5,15 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import classroomService from '@/Api/service/classroomService';
+import { getApiErrorMessage } from '@/api/errors';
+import { createClassroomMutation } from '@/api/generated/@tanstack/react-query.gen';
+import { tagKey } from '@/api/query-keys';
 import { useCurrentSchool } from '@/contexts/CurrentSchoolContext';
-import { createClassRequestSchema, type CreateClassRequest } from '@bac/contracts/schemas/class/createClassRequest';
+import { API_TAGS } from '@bac/contracts2/constants/api-tags';
+import {
+  createClassroomReqSchema,
+  type CreateClassroomReq,
+} from '@bac/contracts2/schemas/classroom/create-classroom.req';
 import {
   Dialog,
   DialogClose,
@@ -31,35 +37,29 @@ export const AddClassroomDialog: React.FC<AddClassroomProps> = ({ onClose }) => 
   const schoolId = useCurrentSchool();
   const queryClient = useQueryClient();
 
-  const form = useForm<CreateClassRequest>({
-    resolver: zodResolver(createClassRequestSchema),
+  const form = useForm<CreateClassroomReq>({
+    resolver: zodResolver(createClassroomReqSchema),
     defaultValues: {
       name: '',
     },
   });
 
   const { mutateAsync, isPending } = useMutation({
-    mutationFn: (data: CreateClassRequest) =>
-      classroomService.create({
-        schoolId,
-        data,
-      }),
+    ...createClassroomMutation(),
     onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ['classrooms'],
-      });
+      queryClient.invalidateQueries({ queryKey: tagKey(API_TAGS.CLASSROOMS) });
       toast.success(t('dialogs.add.success'));
       form.reset();
       onClose();
     },
-    onError: (error: any) => {
-      toast.error(error?.message || t('dialogs.add.error'));
+    onError: (error) => {
+      toast.error(getApiErrorMessage(error, t('dialogs.add.error')));
     },
   });
 
-  const onSubmit: SubmitHandler<CreateClassRequest> = async (data) => {
+  const onSubmit: SubmitHandler<CreateClassroomReq> = async (data) => {
     try {
-      await mutateAsync(data);
+      await mutateAsync({ path: { schoolId }, body: data });
     } catch {
       // Handled in onError
     }

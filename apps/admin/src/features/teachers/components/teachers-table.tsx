@@ -1,3 +1,4 @@
+import type { TeacherSummaryRes } from '@/api/generated';
 import TableBodyComp from '@/components/tanstack-table/TableBodyComp';
 import TableErrorRow from '@/components/tanstack-table/TableErrorRow';
 import TableHeadersComp from '@/components/tanstack-table/TableHeadersComp';
@@ -7,7 +8,6 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableHeader } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
-import type { TeacherResponse } from '@bac/contracts/schemas/teacher/teacherResponse';
 import { getCoreRowModel, useReactTable } from '@tanstack/react-table';
 import { useDebounce } from '@uidotdev/usehooks';
 import { ChevronLeft, ChevronRight, RefreshCw, Search } from 'lucide-react';
@@ -24,8 +24,8 @@ export const TeachersTable = () => {
   const [size, setSize] = useState(10);
   const [searchInput, setSearchInput] = useState('');
 
-  const [teacherToEdit, setTeacherToEdit] = useState<TeacherResponse | null>(null);
-  const [teacherToDelete, setTeacherToDelete] = useState<TeacherResponse | null>(null);
+  const [teacherToEdit, setTeacherToEdit] = useState<TeacherSummaryRes | null>(null);
+  const [teacherToDelete, setTeacherToDelete] = useState<TeacherSummaryRes | null>(null);
 
   const debouncedSearch = useDebounce(searchInput, 300);
 
@@ -164,7 +164,7 @@ export const TeachersTable = () => {
       {/* Edit teacher dialog */}
       {teacherToEdit && (
         <UpdateTeacherDialog
-          teacher={teacherToEdit}
+          teacherId={teacherToEdit.id}
           open={Boolean(teacherToEdit)}
           onOpenChange={(open) => {
             if (!open) setTeacherToEdit(null);

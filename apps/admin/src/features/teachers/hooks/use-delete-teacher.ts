@@ -1,10 +1,11 @@
-import { getApiErrorMessage } from '@/Api/errors';
-import teacherService from '@/Api/service/teacherService';
+import { getApiErrorMessage } from '@/api/errors';
+import { deleteTeacherMutation } from '@/api/generated/@tanstack/react-query.gen';
+import { tagKey } from '@/api/query-keys';
 import { useCurrentSchool } from '@/contexts/CurrentSchoolContext';
+import { API_TAGS } from '@bac/contracts2/constants/api-tags';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { TEACHERS_QUERY_KEY } from './use-teachers';
 
 interface UseDeleteTeacherOptions {
   onSuccess?: () => void;
@@ -16,18 +17,18 @@ export const useDeleteTeacher = ({ onSuccess }: UseDeleteTeacherOptions = {}) =>
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    mutationFn: teacherService.delete,
+    ...deleteTeacherMutation(),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: TEACHERS_QUERY_KEY });
+      await queryClient.invalidateQueries({ queryKey: tagKey(API_TAGS.TEACHERS) });
       toast.success(t('dialogs.delete.success'));
       onSuccess?.();
     },
-    onError: (err) => {
-      toast.error(getApiErrorMessage(err, t('dialogs.delete.error')));
+    onError: (error) => {
+      toast.error(getApiErrorMessage(error, t('dialogs.delete.error')));
     },
   });
 
-  const deleteTeacher = (id: string) => mutation.mutate({ schoolId, id });
+  const deleteTeacher = (id: string) => mutation.mutate({ path: { schoolId, id } });
 
   return {
     deleteTeacher,

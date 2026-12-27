@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import classroomService from '@/Api/service/classroomService';
+import { getApiErrorMessage } from '@/api/errors';
+import type { ClassroomSummaryRes } from '@/api/generated';
+import { listClassroomExamSessionCountsOptions } from '@/api/generated/@tanstack/react-query.gen';
 import { useCurrentSchool } from '@/contexts/CurrentSchoolContext';
-import type { ClassResponse } from '@bac/contracts/schemas/class/classResponse';
 import { ClassroomCard } from './components/ClassroomCard';
 import { ClassroomHeader } from './components/ClassroomHeader';
 import { ClassroomPagination } from './components/ClassroomPagination';
@@ -23,8 +24,8 @@ const ClassroomOverview: React.FC = () => {
   const [debouncedSearch, setDebouncedSearch] = useState<string>('');
 
   const [isAddOpen, setIsAddOpen] = useState<boolean>(false);
-  const [editingClassroom, setEditingClassroom] = useState<ClassResponse | null>(null);
-  const [deletingClassroom, setDeletingClassroom] = useState<ClassResponse | null>(null);
+  const [editingClassroom, setEditingClassroom] = useState<ClassroomSummaryRes | null>(null);
+  const [deletingClassroom, setDeletingClassroom] = useState<ClassroomSummaryRes | null>(null);
 
   // Debounce search query changes
   useEffect(() => {
@@ -37,19 +38,16 @@ const ClassroomOverview: React.FC = () => {
   }, [search]);
 
   // Query classroom page
-  const { data, isLoading, isError, error } = useQuery({
-    queryKey: ['classrooms', schoolId, page, pageSize, debouncedSearch],
-    queryFn: () =>
-      classroomService.getPage({
-        schoolId,
-        searchParams: {
-          page,
-          size: pageSize,
-          ...(debouncedSearch ? { search: debouncedSearch } : {}),
-        },
-      }),
-    enabled: Boolean(schoolId),
-  });
+  const { data, isLoading, isError, error } = useQuery(
+    listClassroomExamSessionCountsOptions({
+      path: { schoolId },
+      query: {
+        page,
+        size: pageSize,
+        ...(debouncedSearch ? { search: debouncedSearch } : {}),
+      },
+    }),
+  );
 
   const classrooms = data?.data ?? [];
   const pagination = data?.pagination;
@@ -86,7 +84,7 @@ const ClassroomOverview: React.FC = () => {
         ) : isError ? (
           <div className='border-destructive/30 bg-destructive/5 text-destructive rounded-xl border p-6 text-center text-sm'>
             <p className='font-semibold'>{t('overview.error.title')}</p>
-            <p className='mt-1 text-xs opacity-80'>{(error as Error)?.message || t('overview.error.fallback')}</p>
+            <p className='mt-1 text-xs opacity-80'>{getApiErrorMessage(error, t('overview.error.fallback'))}</p>
           </div>
         ) : classrooms.length === 0 ? (
           <ClassroomEmptyState isSearchActive={Boolean(debouncedSearch)} onClearSearch={handleClearSearch} />

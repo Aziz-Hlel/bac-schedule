@@ -30,9 +30,13 @@ const rawEnv = ENV_schema.parse(import.meta.env);
 
 const BASE_URL = rawEnv.VITE_API_URL;
 
+// The generated paths already start with /api.
+const SERVER_URL = BASE_URL.replace(/\/api\/?$/, '');
+
 const ENV = {
   ...rawEnv,
   BASE_URL,
+  SERVER_URL,
 };
 
 export default ENV;

@@ -21,8 +21,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Controller, useForm, type SubmitHandler } from 'react-hook-form';
 import { useSelectedRow } from '../context/selected-row-provider';
 
-import { ApiError } from '@/Api/ApiError';
-import userService from '@/Api/service/userService';
+import { ApiError } from '@/api2/ApiError';
+import userService from '@/api2/service/userService';
 import { Button } from '@/components/ui/button';
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
@@ -36,13 +36,13 @@ import {
   type CreateUserProfileRequest,
   type CreateUserProfileSchemaOutput,
 } from '@bac/contracts/schemas/profile/createUserProfileRequest';
-import PERMISSION_SCORE from '@bac/contracts/utils/PermissionScore';
+import PERMISSION_SCORE from '@/utils/permissionScore';
 import { toast } from 'sonner';
 
 const AddUser = () => {
   const { handleCancel, openDialog } = useSelectedRow();
   const queryClient = useQueryClient();
-  const { userRole: role } = useUser();
+  const { role } = useUser().user;
 
   const { mutateAsync, isPending } = useMutation({
     mutationKey: ['users', 'create'],

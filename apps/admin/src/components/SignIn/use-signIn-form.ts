@@ -1,4 +1,4 @@
-import firebaseService from '@/Api/service/firebaseService';
+import { getApiErrorMessage } from '@/api/errors';
 import { useAuthStore } from '@/store/useAuthStore';
 import { type SignInRequestDto, singInSchema } from '@/types/auth/SignInRequestDto';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -14,31 +14,12 @@ const useSignInForm = () => {
 
   const navigate = useNavigate();
 
-  const onSubmit = async (data: SignInRequestDto) => {
+  const onSubmit = async ({ email, password }: SignInRequestDto) => {
     try {
-      const firebaseResponse = await firebaseService.signInWithEmailAndPassword(data.email, data.password);
-
-      if (firebaseResponse.success === false) {
-        form.setError(...firebaseResponse.error);
-        throw new Error('Failed to sign in with firebase');
-      }
-
-      const idToken = firebaseResponse.data;
-
-      await signIn({
-        token: idToken,
-      });
-
-      // if (response.success === false) {
-      //   if (response.status === 500) {
-      //     form.setError('root', { message: 'Server error. Please try again later.' });
-      //   }
-      //   throw new Error('Failed to sign in with backend');
-      // }
-
+      await signIn({ email, password });
       navigate('/profile');
     } catch (error) {
-      console.log(error);
+      form.setError('root', { message: getApiErrorMessage(error, 'Failed to sign in.') });
     }
   };
 
